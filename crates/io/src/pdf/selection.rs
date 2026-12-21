@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! An embedded, empty Type 3 font for the selection plane. Visible glyphs remain paths.
 //! No source font programs are copied into this font; each code has a Unicode mapping.
 use std::collections::BTreeSet;
@@ -44,7 +44,7 @@ impl SelectionFont {
         let mut differences = String::new();
         let mut procs = String::new();
         let mut cmap = String::from(
-            "/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /MostImageUnicode def\n/CMapType 2 def\n1 begincodespacerange\n<00> <FF>\nendcodespacerange\n",
+            "/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /AcbrnImageUnicode def\n/CMapType 2 def\n1 begincodespacerange\n<00> <FF>\nendcodespacerange\n",
         );
         // PDF permits at most 100 entries in each bfchar block.
         let chars: Vec<_> = self.chars.iter().take(count).collect();

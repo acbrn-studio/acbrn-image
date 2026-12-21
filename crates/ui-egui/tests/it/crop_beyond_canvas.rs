@@ -1,8 +1,8 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Crop tool: while a frame is edited, the canvas shows the layers' pixels past its edges, as
 //! Photoshop's crop preview does.
 //!
-//! A crop with Delete Cropped Pixels off keeps what it cut away, but Most Image drew only the
+//! A crop with Delete Cropped Pixels off keeps what it cut away, but A.CBRN! Image drew only the
 //! canvas, so a frame couldn't be pulled back out over those pixels by eye. Photoshop (measured on
 //! 25.4) grows the view to every layer's bounds and the frame once the frame is pressed: the
 //! hidden pixels under the shield, transparency as the checkerboard, until ↵ or Esc.

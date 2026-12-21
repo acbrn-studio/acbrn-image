@@ -1,7 +1,7 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
-# Most Image Documentation
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+# A.CBRN! Image Documentation
 
-Most Image is a native image editor written in Rust. This book is the maintained entry point for installation, architecture, formats, automation, development, and security documentation.
+A.CBRN! Image is a native image editor written in Rust. This book is the maintained entry point for installation, architecture, formats, automation, development, and security documentation.
 
 The repository's existing `docs/` directory remains authoritative for detailed design notes, parity reports, UI conventions, release procedures, and the complete control-protocol method reference. The book links to those documents instead of copying them.
 
@@ -17,8 +17,8 @@ The repository's existing `docs/` directory remains authoritative for detailed d
 
 Coding agents should read the following in order:
 
-1. [`AGENTS.md`](https://github.com/mapachstudio/most-image/blob/main/AGENTS.md) for repository rules and verification gates.
-2. [`README.md`](https://github.com/mapachstudio/most-image/blob/main/README.md) for product scope and current entry points.
+1. [`AGENTS.md`](https://github.com/acbrn-studio/acbrn-image/blob/main/AGENTS.md) for repository rules and verification gates.
+2. [`README.md`](https://github.com/acbrn-studio/acbrn-image/blob/main/README.md) for product scope and current entry points.
 3. [`book/src/architecture/`](architecture/overview.md) for crate boundaries and command flow.
 4. [`book/src/automation/`](automation/overview.md) before driving the CLI, control protocol, or MCP server.
 5. [`book/src/security/`](security/overview.md) before changing a parser, file I/O, automation, MCP, the control server, command execution, or serialization/deserialization.

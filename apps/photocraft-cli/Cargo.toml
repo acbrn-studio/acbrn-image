@@ -1,7 +1,7 @@
-# Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 [package]
 name = "photocraft-cli"
-description = "Headless Most Image: convert, inspect, run commands, batch, MCP server"
+description = "Headless A.CBRN! Image: convert, inspect, run commands, batch, MCP server"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -23,7 +23,7 @@ name = "photocraft_cli"
 path = "src/lib.rs"
 
 [[bin]]
-name = "most-image-cli"
+name = "acbrn-image-cli"
 path = "src/main.rs"
 
 [[example]]

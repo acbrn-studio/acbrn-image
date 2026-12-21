@@ -18,7 +18,7 @@
 # (Datoteka, Uređivanje, Slika ...), commands are imperatives (Otvori…, Sačuvaj kao…), tools read
 # "Alatka …" (Alatka četkica, Alatka za pomeranje), presets are "šabloni", patterns "šare" and
 # swatches "uzorci boja". Serbian quotation marks „…“ around names. Product and technology names
-# (Most Image, ArtCraft, Camera Raw, OpenType, Lab ...) stay as they are; RGB/CMYK stay as they
+# (A.CBRN! Image, ArtCraft, Camera Raw, OpenType, Lab ...) stay as they are; RGB/CMYK stay as they
 # are; the trailing "…" of dialog commands is kept. A count that is not an @plural entry is kept
 # out of noun agreement ("Broj: {n}", "slojeva: {n}") so every number reads correctly.
 
@@ -146,7 +146,7 @@
 # Actions: a step dialog holds a suspended recording (#7365)
 # Paragraph direction (TYPE-218-2)
 # Print preview image (#8236)
-# Most Image release checks.
+# A.CBRN! Image release checks.
 # Color panel menu: modes, copy commands and colour ramps (#6000)
 
 # Pen draft after a refused commit (#7648)
@@ -902,9 +902,9 @@
 	Timeline	Vremenska linija
 	Tool Presets	Šabloni alatki
 	Tools	Alatke
-	About Most Image	O programu Most Image
-	Most Image Website	Veb-sajt Most Image-a
-	Most Image on GitHub	Most Image na GitHub-u
+	About A.CBRN! Image	O programu A.CBRN! Image
+	A.CBRN! Image Website	Veb-sajt A.CBRN! Image-a
+	A.CBRN! Image on GitHub	A.CBRN! Image na GitHub-u
 	ArtCraft Website	Veb-sajt ArtCraft-a
 	Join the ArtCraft Discord…	Pridružite se ArtCraft Discord zajednici…
 	Report an Issue…	Prijavi problem…
@@ -964,7 +964,7 @@
 	All Caps	Sve velika slova
 	All Slices	Svi isečci
 	All User Slices	Svi korisnički isečci
-	All shortcuts reset to Most Image defaults.	Sve prečice su vraćene na podrazumevane vrednosti Most Image-a.
+	All shortcuts reset to A.CBRN! Image defaults.	Sve prečice su vraćene na podrazumevane vrednosti A.CBRN! Image-a.
 	Alt	Alt
 	Always use pressure for opacity	Uvek koristi pritisak za neprozirnost
 	Always use pressure for size	Uvek koristi pritisak za veličinu
@@ -1444,9 +1444,9 @@
 	Perspective Warp is not active	Perspektivno krivljenje nije aktivno
 	Perspective Warp: draw planes along the image's perspective, then switch to Warp	Perspektivno krivljenje: nacrtajte ravni duž perspektive slike, a zatim pređite na krivljenje
 	Photo Filter	Foto-filter
-	Most Image	Most Image
-	Most Image Manages Colors	Most Image upravlja bojama
-	Most Image — an open-source, native image editor written in Rust.	Most Image — izvorni uređivač slika otvorenog koda, napisan u Rust-u.
+	A.CBRN! Image	A.CBRN! Image
+	A.CBRN! Image Manages Colors	A.CBRN! Image upravlja bojama
+	A.CBRN! Image — an open-source, native image editor written in Rust.	A.CBRN! Image — izvorni uređivač slika otvorenog koda, napisan u Rust-u.
 	Pin Depth:	Dubina čiode:
 	Pixel Length:	Dužina u pikselima:
 	Pixels/Centimeter	Piksela/centimetar
@@ -1522,11 +1522,11 @@
 	Import Shortcuts…	Uvezi prečice…
 	Load a keyboard shortcut set saved as .kys	Učitaj skup prečica sačuvan kao .kys
 	Imported {n} shortcuts from {file}. Click OK to keep them.	Uvezeno {n} prečica iz {file}. Kliknite U redu da ih zadržite.
-	{n} commands are not in Most Image.	{n} komandi ne postoji u Most Image-u.
+	{n} commands are not in A.CBRN! Image.	{n} komandi ne postoji u A.CBRN! Image-u.
 	Keyboard shortcuts imported	Prečice na tastaturi su uvezene
 	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	Ovde se koristi vaš skup prečica {set}: {n} prečica se razlikuje od podrazumevanih. Uređivanje › Prečice na tastaturi ih prikazuje; Vrati sve na podrazumevano poništava ovo.
 	Import keyboard shortcuts?	Uvesti prečice na tastaturi?
-	Most Image found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from Most Image's. Import it?	Most Image je na ovom računaru pronašao vaš skup prečica {set} iz drugog uređivača slika: {n} prečica se razlikuje od Most Image-ovih. Uvesti ga?
+	A.CBRN! Image found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from A.CBRN! Image's. Import it?	A.CBRN! Image je na ovom računaru pronašao vaš skup prečica {set} iz drugog uređivača slika: {n} prečica se razlikuje od A.CBRN! Image-ovih. Uvesti ga?
 	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	Uređivanje › Prečice na tastaturi › Vrati sve na podrazumevano poništava uvoz.
 	Don't Import	Nemoj uvesti
 	The keyboard shortcut set was not imported: {error}	Skup prečica nije uvezen: {error}
@@ -1749,7 +1749,7 @@
 	Current Tool	Tekuća alatka
 	Custom Shape Tool	Alatka za prilagođeni oblik
 	Cyans	Cijan
-	Default Most Image Size	Podrazumevana veličina Most Image-a
+	Default A.CBRN! Image Size	Podrazumevana veličina A.CBRN! Image-a
 	Delete Workspace	Obriši radni prostor
 	Diamond	Romb
 	Dimensions:	Dimenzije:
@@ -1863,7 +1863,7 @@
 	Pen Tool	Alatka pero
 	Convert Point Tool	Alatka za pretvaranje tačke
 	Photo	Fotografija
-	Most Image website	Veb-sajt Most Image-a
+	A.CBRN! Image website	Veb-sajt A.CBRN! Image-a
 	Picas	Pike
 	Pillow Emboss	Jastučasti reljef
 	Pixel Replacement	Zamena piksela
@@ -2191,7 +2191,7 @@
 	System Info	Informacije o sistemu
 	More panels	Više panela
 	More documents	Više dokumenata
-	These settings aren't available in Most Image yet.	Ova podešavanja još nisu dostupna u Most Image-u.
+	These settings aren't available in A.CBRN! Image yet.	Ova podešavanja još nisu dostupna u A.CBRN! Image-u.
 	Graphics	Grafika
 	Reset GPU Backend	Resetuj GPU pozadinski sistem
 	Applies at next launch.	Primenjuje se pri sledećem pokretanju.
@@ -2789,8 +2789,8 @@
 	Overprint	Pretisak
 	Native file drag-and-drop is unavailable	Izvorno prevlačenje i otpuštanje datoteka nije dostupno
 	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	Izvorno prevlačenje i otpuštanje datoteka još nije podržano na Wayland-u. Koristite Datoteka › Otvori ili kopirajte sliku u menadžeru datoteka i nalepite je pomoću {paste}.
-	To drop files, start Most Image under XWayland: `{command}`	Da biste otpuštali datoteke, pokrenite Most Image pod XWayland-om: `{command}`
-	Or set Preferences › Performance › Linux display server to X11: Most Image then always starts under XWayland.	Ili postavite Podešavanja › Performanse › Linux server prikaza na X11: Most Image će se tada uvek pokretati pod XWayland-om.
+	To drop files, start A.CBRN! Image under XWayland: `{command}`	Da biste otpuštali datoteke, pokrenite A.CBRN! Image pod XWayland-om: `{command}`
+	Or set Preferences › Performance › Linux display server to X11: A.CBRN! Image then always starts under XWayland.	Ili postavite Podešavanja › Performanse › Linux server prikaza na X11: A.CBRN! Image će se tada uvek pokretati pod XWayland-om.
 	Edit › Paste	Uređivanje › Nalepi
 	Use File › Open, or paste a copied image with {paste}.	Koristite Datoteka › Otvori ili nalepite kopiranu sliku pomoću {paste}.
 	Mixer Brush Tool	Alatka četkica za mešanje
@@ -2806,7 +2806,7 @@
 	Automatic uses GPU acceleration when available and falls back to CPU rendering on errors.	Automatski režim koristi GPU ubrzanje kada je dostupno, a u slučaju grešaka prelazi na renderovanje procesorom.
 	Switched to CPU rendering	Prebačeno na renderovanje procesorom
 	GPU acceleration could not continue. Your documents are unchanged.	GPU ubrzanje nije moglo da se nastavi. Vaši dokumenti su nepromenjeni.
-	Most Image is using the CPU image compositor. The window may still use your graphics adapter.	Most Image koristi CPU kompozitor slike. Prozor i dalje može da koristi vaš grafički adapter.
+	A.CBRN! Image is using the CPU image compositor. The window may still use your graphics adapter.	A.CBRN! Image koristi CPU kompozitor slike. Prozor i dalje može da koristi vaš grafički adapter.
 	Retry GPU requires a restart. Save your work first.	Ponovni pokušaj sa GPU-om zahteva ponovno pokretanje. Prvo sačuvajte svoj rad.
 	Retry GPU tries the graphics processor again now.	Ponovo pokušaj sa GPU-om odmah ponovo isprobava grafički procesor.
 	GPU acceleration resumed.	GPU ubrzanje je nastavljeno.
@@ -3016,7 +3016,7 @@ fontWeight	Italic	Kurziv
 	Color to Alpha…	Boja u alfu…
 	Transparency Threshold	Prag providnosti
 	Opacity Threshold	Prag neprozirnosti
-	Most Image — Screen Color Picker	Most Image — birač boja sa ekrana
+	A.CBRN! Image — Screen Color Picker	A.CBRN! Image — birač boja sa ekrana
 	Rasterize svg groups deeper than	Rasterizuj SVG grupe dublje od
 	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	0 isključuje ovaj prag; SVG grupe ugnežđene dublje od 100 nivoa uvek se rasterizuju.
 	Rule of Thirds	Pravilo trećina
@@ -3415,7 +3415,7 @@ layerLabel	No Color	Bez boje
 	Restart Required	Potrebno je ponovno pokretanje
 	Restart	Ponovo pokreni
 	Quit	Izađi
-	Quit Most Image	Izađi iz Most Image-a
+	Quit A.CBRN! Image	Izađi iz A.CBRN! Image-a
 	Close Window	Zatvori prozor
 	New Window	Novi prozor
 	Open Image	Otvori sliku
@@ -3922,7 +3922,7 @@ layerLabel	No Color	Bez boje
 	Mezzotint	Mecotinta
 	Mosaic	Mozaik
 	Motion Blur	Zamućenje pokreta
-	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run Most Image under XWayland with `WAYLAND_DISPLAY= photocraft`.	Izvorno prevlačenje i otpuštanje datoteka još nije podržano na Wayland-u. Koristite Datoteka › Otvori ili pokrenite Most Image pod XWayland-om pomoću `WAYLAND_DISPLAY= photocraft`.
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run A.CBRN! Image under XWayland with `WAYLAND_DISPLAY= photocraft`.	Izvorno prevlačenje i otpuštanje datoteka još nije podržano na Wayland-u. Koristite Datoteka › Otvori ili pokrenite A.CBRN! Image pod XWayland-om pomoću `WAYLAND_DISPLAY= photocraft`.
 	Neon Glow	Neonski sjaj
 	New Guide Layout	Novi raspored vodilja
 	New Video Layer from File	Novi video sloj iz datoteke
@@ -4101,9 +4101,9 @@ layerLabel	No Color	Bez boje
 	Saved {path}; image assets: {n} in {dir}	Sačuvano: {path}; slikovni resursi: {n} u {dir}
 	{message} (notes: {n}; {warning})	{message} (beleške: {n}; {warning})
 	Preferences can't be saved	Podešavanja ne mogu da se sačuvaju
-	Most Image keeps retrying; until a save succeeds, preference changes are lost when it closes.	Most Image nastavlja da pokušava; dok čuvanje ne uspe, izmene podešavanja se gube pri zatvaranju.
+	A.CBRN! Image keeps retrying; until a save succeeds, preference changes are lost when it closes.	A.CBRN! Image nastavlja da pokušava; dok čuvanje ne uspe, izmene podešavanja se gube pri zatvaranju.
 	GPU retry scheduled	Zakazan je ponovni pokušaj sa GPU-om
-	Save your work and restart Most Image to retry GPU acceleration. CPU rendering remains active for this session.	Sačuvajte svoj rad i ponovo pokrenite Most Image da biste ponovo pokušali GPU ubrzanje. Renderovanje procesorom ostaje aktivno do kraja ove sesije.
+	Save your work and restart A.CBRN! Image to retry GPU acceleration. CPU rendering remains active for this session.	Sačuvajte svoj rad i ponovo pokrenite A.CBRN! Image da biste ponovo pokušali GPU ubrzanje. Renderovanje procesorom ostaje aktivno do kraja ove sesije.
 	GPU device was lost; using the CPU renderer.	GPU uređaj je izgubljen; koristi se renderovanje procesorom.
 	GPU error; using the CPU renderer.	Greška GPU-a; koristi se renderovanje procesorom.
 	Couldn't open {name}: {error}	Otvaranje {name} nije uspelo: {error}
@@ -4293,7 +4293,7 @@ shape	Appearance	Izgled
 	{name} (Photoshop)	{name} (Photoshop)
 	{message} ({note})	{message} ({note})
 @plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	Učitana je {n} radnja iz {file}|Učitane su {n} radnje iz {file}|Učitano je {n} radnji iz {file}
-@plural	{n} step has no Most Image equivalent yet|{n} steps have no Most Image equivalent yet	{n} korak još nema ekvivalent u Most Imageu|{n} koraka još nemaju ekvivalent u Most Imageu|{n} koraka još nema ekvivalent u Most Imageu
+@plural	{n} step has no A.CBRN! Image equivalent yet|{n} steps have no A.CBRN! Image equivalent yet	{n} korak još nema ekvivalent u A.CBRN! Imageu|{n} koraka još nemaju ekvivalent u A.CBRN! Imageu|{n} koraka još nema ekvivalent u A.CBRN! Imageu
 @plural	Saved {n} action to {file}|Saved {n} actions to {file}	Sačuvana je {n} radnja u {file}|Sačuvane su {n} radnje u {file}|Sačuvano je {n} radnji u {file}
 @plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	Izostavljen je {n} korak bez ekvivalenta u Photoshopu|Izostavljena su {n} koraka bez ekvivalenta u Photoshopu|Izostavljeno je {n} koraka bez ekvivalenta u Photoshopu
 @plural	{n} action file loaded|{n} action files loaded	Učitana je {n} datoteka radnji|Učitane su {n} datoteke radnji|Učitano je {n} datoteka radnji
@@ -4409,12 +4409,12 @@ shape	Appearance	Izgled
 	Bicubic Smoother	Bikubično glađe
 	Bicubic Sharper	Bikubično oštrije
 	Pasting from other apps is unavailable	Lepljenje iz drugih aplikacija nije dostupno
-	Most Image can't reach the system clipboard in this session. On Wayland, a Flatpak sandbox hides the protocol that images from other apps are read through.	Most Image u ovoj sesiji ne može da pristupi sistemskoj ostavi. Na Wayland-u, Flatpak sandbox skriva protokol preko kog se čitaju slike iz drugih aplikacija.
-	To paste from other apps, start Most Image under XWayland: `{command}`	Da biste lepili iz drugih aplikacija, pokrenite Most Image pod XWayland-om: `{command}`
-	Nothing to paste: Most Image can't read the system clipboard here	Nema šta da se nalepi: Most Image ovde ne može da čita sistemsku ostavu
+	A.CBRN! Image can't reach the system clipboard in this session. On Wayland, a Flatpak sandbox hides the protocol that images from other apps are read through.	A.CBRN! Image u ovoj sesiji ne može da pristupi sistemskoj ostavi. Na Wayland-u, Flatpak sandbox skriva protokol preko kog se čitaju slike iz drugih aplikacija.
+	To paste from other apps, start A.CBRN! Image under XWayland: `{command}`	Da biste lepili iz drugih aplikacija, pokrenite A.CBRN! Image pod XWayland-om: `{command}`
+	Nothing to paste: A.CBRN! Image can't read the system clipboard here	Nema šta da se nalepi: A.CBRN! Image ovde ne može da čita sistemsku ostavu
 	Delete this set	Obriši ovaj skup
 	New Set…	Novi skup…
-	Most Image Defaults	Podrazumevano za Most Image
+	A.CBRN! Image Defaults	Podrazumevano za A.CBRN! Image
 	Save a list of these shortcuts as a web page	Sačuvaj listu ovih prečica kao veb stranicu
 	Save the changes to this set	Sačuvaj izmene u ovom skupu
 	Save these shortcuts as a .kys file	Sačuvaj ove prečice kao .kys datoteku
@@ -4518,9 +4518,9 @@ smartSvg	Choose executable…	Izaberi izvršnu datoteku…
 smartSvg	Choose the application used to edit this SVG:	Izaberite aplikaciju za uređivanje ovog SVG-a:
 smartSvg	Edit SVG Smart Object	Uredi SVG pametni objekat
 smartSvg	Other application	Druga aplikacija
-smartSvg	Most Image (internal editor)	Most Image (interni uređivač)
+smartSvg	A.CBRN! Image (internal editor)	A.CBRN! Image (interni uređivač)
 smartSvg	SVG editor opened. Save the SVG to update this Smart Object.	SVG uređivač je otvoren. Sačuvajte SVG da biste ažurirali ovaj pametni objekat.
-smartSvg	Save to the opened SVG file. Each saved change becomes one undo step in Most Image.	Sačuvajte u otvorenu SVG datoteku. Svaka sačuvana izmena postaje jedan korak opoziva u Most Image-u.
+smartSvg	Save to the opened SVG file. Each saved change becomes one undo step in A.CBRN! Image.	Sačuvajte u otvorenu SVG datoteku. Svaka sačuvana izmena postaje jedan korak opoziva u A.CBRN! Image-u.
 smartSvg	Stop syncing this Smart Object	Zaustavi sinhronizaciju ovog pametnog objekta
 smartSvg	Updates wait while another document or an editing dialog is active.	Ažuriranja čekaju dok je aktivan drugi dokument ili dijalog za uređivanje.
 smartSvg	AI/PDF/EPS contents will be edited as SVG. Saving replaces the embedded source; format-specific features may change.	AI/PDF/EPS садржај ће се уређивати као SVG. Чување замењује уграђени извор; својства специфична за формат могу се променити.

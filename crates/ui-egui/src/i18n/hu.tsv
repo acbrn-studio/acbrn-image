@@ -12,7 +12,7 @@
 # Clean-room: every entry was written from the plain meaning of the English label using ordinary
 # Hungarian image-editing vocabulary (réteg, maszk, kijelölés ...). No proprietary localisation
 # resource, string table or product UI was consulted or copied; add entries the same way.
-# Product and technology names (Most Image, ArtCraft, OpenType, CMYK, Lab ...) stay in Latin
+# Product and technology names (A.CBRN! Image, ArtCraft, OpenType, CMYK, Lab ...) stay in Latin
 # letters; the trailing "…" of dialog commands is kept. Plural rule: a count is followed by the
 # singular noun in Hungarian, so every @plural entry has a single form.
 
@@ -495,7 +495,7 @@
 	32-bit Preview Options…	32 bites előnézet beállításai…
 	4-up	4 nézet
 	6-up	6 nézet
-	About Most Image	A Most Image névjegye
+	About A.CBRN! Image	A A.CBRN! Image névjegye
 	About {app}	Névjegy: {app}
 	Actions	Műveletsorok
 	Activate Panel	Panel aktiválása
@@ -778,9 +778,9 @@
 	Paths	Útvonalak
 	Paths to Illustrator	Útvonalak Illustrator-fájlba
 	Pattern Preview	Mintázat előnézete
-	Most Image	Most Image
-	Most Image on GitHub	Most Image a GitHubon
-	Most Image Website	Most Image-weboldal
+	A.CBRN! Image	A.CBRN! Image
+	A.CBRN! Image on GitHub	A.CBRN! Image a GitHubon
+	A.CBRN! Image Website	A.CBRN! Image-weboldal
 	Photography	Fotózás
 	Picture Frame…	Képkeret…
 	Pinch…	Becsípés…
@@ -2711,7 +2711,7 @@ cameraRaw	Yellow	Sárga
 	Advanced	Speciális
 	Adwaita dark	Adwaita sötét
 	All	Mind
-	All shortcuts reset to Most Image defaults.	Minden billentyűparancs visszaállt a Most Image alapértékére.
+	All shortcuts reset to A.CBRN! Image defaults.	Minden billentyűparancs visszaállt a A.CBRN! Image alapértékére.
 	All Slices	Összes szelet
 	All User Slices	Összes felhasználói szelet
 	Always create smart objects when placing	Elhelyezéskor mindig intelligens objektum létrehozása
@@ -2803,7 +2803,7 @@ cameraRaw	Yellow	Sárga
 	Data	Adatok
 	Date	Dátum
 	Day For Night	Nappali éjszaka
-	Default Most Image Size	Alapértelmezett Most Image-méret
+	Default A.CBRN! Image Size	Alapértelmezett A.CBRN! Image-méret
 	Default printer	Alapértelmezett nyomtató
 	Default restored.	Alapértelmezés visszaállítva.
 	Defaults	Alapértékek
@@ -2951,10 +2951,10 @@ cameraRaw	Yellow	Sárga
 	Permission denied	Hozzáférés megtagadva
 	Phone	Telefon
 	Photo	Fotó
-	Most Image found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from Most Image's. Import it?	A Most Image egy másik képszerkesztő billentyűparancs-készletét találta ezen a számítógépen: {set}. Ebben {n} billentyűparancs eltér a Most Imageétól. Importálod?
-	Most Image keeps retrying; until a save succeeds, preference changes are lost when it closes.	A Most Image tovább próbálkozik; amíg a mentés nem sikerül, a beállítások módosításai bezáráskor elvesznek.
-	Most Image Manages Colors	A Most Image kezeli a színeket
-	Most Image — an open-source, native image editor written in Rust.	Most Image – nyílt forráskódú, natív képszerkesztő Rust nyelven.
+	A.CBRN! Image found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from A.CBRN! Image's. Import it?	A A.CBRN! Image egy másik képszerkesztő billentyűparancs-készletét találta ezen a számítógépen: {set}. Ebben {n} billentyűparancs eltér a A.CBRN! Imageétól. Importálod?
+	A.CBRN! Image keeps retrying; until a save succeeds, preference changes are lost when it closes.	A A.CBRN! Image tovább próbálkozik; amíg a mentés nem sikerül, a beállítások módosításai bezáráskor elvesznek.
+	A.CBRN! Image Manages Colors	A A.CBRN! Image kezeli a színeket
+	A.CBRN! Image — an open-source, native image editor written in Rust.	A.CBRN! Image – nyílt forráskódú, natív képszerkesztő Rust nyelven.
 	Picas	Pica
 	Pixels	Pixel
 	Pixels/Centimeter	Pixel/centiméter
@@ -3070,7 +3070,7 @@ cameraRaw	Yellow	Sárga
 	The document does not have an embedded colour profile. Working space: {working}.	A dokumentumnak nincs beágyazott színprofilja. Munkaszíntér: {working}.
 	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	A dokumentum beágyazott színprofilja eltér a munkaszíntértől.\nBeágyazott: {embedded}\nMunkaszíntér: {working}
 	The keyboard shortcut set was not imported: {error}	A billentyűparancs-készlet importálása nem sikerült: {error}
-	These settings aren't available in Most Image yet.	Ezek a beállítások a Most Imageban még nem érhetők el.
+	These settings aren't available in A.CBRN! Image yet.	Ezek a beállítások a A.CBRN! Imageban még nem érhetők el.
 	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	A folytatáshoz a kitöltőréteget raszterizálni kell. A kitöltés tartalma ezután nem lesz szerkeszthető. Raszterizálod a réteget?
 	This layer must be rasterized before proceeding.	A folytatáshoz a réteget raszterizálni kell.
 	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	A folytatáshoz az alakzatréteget raszterizálni kell. Ezután alakzatként nem lesz szerkeszthető. Raszterizálod az alakzatot?
@@ -3105,7 +3105,7 @@ cameraRaw	Yellow	Sárga
 	Y	Y
 	Yes	Igen
 	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	A billentyűparancs-készleted itt is használatban van: {set}. Ebből {n} billentyűparancs eltér az alapértelmezettől. A Szerkesztés › Billentyűparancsok alatt láthatod őket; az Összes visszaállítása alapértékre paranccsal ez visszavonható.
-	{n} commands are not in Most Image.	{n} parancs nem érhető el a Most Imageban.
+	{n} commands are not in A.CBRN! Image.	{n} parancs nem érhető el a A.CBRN! Imageban.
 	{shortcut} assigned.	Billentyűparancs hozzárendelve: {shortcut}
 	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	A billentyűparancs már foglalt: {shortcut}. Jelenlegi parancs: {commands}. Az OK gombra kattintva onnan törlődik.
 	Action playback failed: {error}	A műveletsor lejátszása sikertelen: {error}
@@ -3497,7 +3497,7 @@ cameraRaw	Yellow	Sárga
 	Opened {name}	Megnyitva: {name}
 	Opened {url}	Megnyitva: {url}
 	Opening…	Megnyitás…
-	Or set Preferences › Performance › Linux display server to X11: Most Image then always starts under XWayland.	Vagy állítsd X11-re a Beállítások › Teljesítmény › Linuxos megjelenítőszerver értékét: a Most Image ekkor mindig XWayland alatt indul.
+	Or set Preferences › Performance › Linux display server to X11: A.CBRN! Image then always starts under XWayland.	Vagy állítsd X11-re a Beállítások › Teljesítmény › Linuxos megjelenítőszerver értékét: a A.CBRN! Image ekkor mindig XWayland alatt indul.
 	Original Ratio	Eredeti arány
 	Other	Egyéb
 	Out	Végpont
@@ -3516,9 +3516,9 @@ cameraRaw	Yellow	Sárga
 	Performance	Teljesítmény
 	Perimeter	Kerület
 	Perspective Crop Tool	Perspektivikus körbevágás
-	Most Image is using the CPU image compositor. The window may still use your graphics adapter.	A Most Image a CPU-s képösszeállítót használja. Az ablak megjelenítése ettől még használhatja a grafikus adaptert.
-	Most Image website	Most Image-weboldal
-	Most Image — Screen Color Picker	Most Image — Képernyő-színválasztó
+	A.CBRN! Image is using the CPU image compositor. The window may still use your graphics adapter.	A A.CBRN! Image a CPU-s képösszeállítót használja. Az ablak megjelenítése ettől még használhatja a grafikus adaptert.
+	A.CBRN! Image website	A.CBRN! Image-weboldal
+	A.CBRN! Image — Screen Color Picker	A.CBRN! Image — Képernyő-színválasztó
 	Photomerge	Fotóegyesítés
 	Pick a screen pixel or press Esc to cancel	Válassz egy pixelt a képernyőn, vagy nyomd meg az Esc billentyűt a megszakításhoz
 	Pick screen color	Szín kiválasztása a képernyőről
@@ -3599,7 +3599,7 @@ cameraRaw	Yellow	Sárga
 	Sample a pixel anywhere on the screen	Mintavétel a képernyő bármely pixeléből
 	Sampler	Színmintavevő
 	Save in background	Mentés a háttérben
-	Save your work and restart Most Image to retry GPU acceleration. CPU rendering remains active for this session.	A GPU-gyorsítás újrapróbálásához mentsd a munkádat, majd indítsd újra a Most Imageot. Ebben a munkamenetben a CPU-s megjelenítés marad aktív.
+	Save your work and restart A.CBRN! Image to retry GPU acceleration. CPU rendering remains active for this session.	A GPU-gyorsítás újrapróbálásához mentsd a munkádat, majd indítsd újra a A.CBRN! Imageot. Ebben a munkamenetben a CPU-s megjelenítés marad aktív.
 	Saved a copy as {path}	Másolat mentve: {path}
 	Saved {name}	Mentve: {name}
 	Saved {path}; image assets: {n} in {dir}	Mentve: {path}; képelemek: {n} ({dir})
@@ -3689,7 +3689,7 @@ cameraRaw	Yellow	Sárga
 	This session: {reason}	Ebben a munkamenetben: {reason}
 	Tiny	Apró
 	To Center	Középre
-	To drop files, start Most Image under XWayland: `{command}`	Fájlok behúzásához indítsd a Most Imageot XWayland alatt: `{command}`
+	To drop files, start A.CBRN! Image under XWayland: `{command}`	Fájlok behúzásához indítsd a A.CBRN! Imageot XWayland alatt: `{command}`
 	Tool	Eszköz
 	Top Left	Bal felső
 	Top Right	Jobb felső
@@ -3949,7 +3949,7 @@ cameraRaw	Yellow	Sárga
 	Modify Date	Módosítás dátuma
 	Mouse Controls	Egérvezérlés
 	Mouse Coordinates	Egérkoordináták
-	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run Most Image under XWayland with `WAYLAND_DISPLAY= photocraft`.	A fájlok natív behúzása Waylanden még nem támogatott. Használd a Fájl › Megnyitás parancsot, vagy futtasd a Most Imageot XWaylanden: `WAYLAND_DISPLAY= photocraft`.
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run A.CBRN! Image under XWayland with `WAYLAND_DISPLAY= photocraft`.	A fájlok natív behúzása Waylanden még nem támogatott. Használd a Fájl › Megnyitás parancsot, vagy futtasd a A.CBRN! Imageot XWaylanden: `WAYLAND_DISPLAY= photocraft`.
 	New channel only	Csak új csatorna
 	New document…     ⌘N	Új dokumentum…     ⌘N
 	New Layer from Brush	Új réteg ecsetből
@@ -3998,7 +3998,7 @@ cameraRaw	Yellow	Sárga
 	Profile Mismatches: Ask When Opening	Profileltérés: rákérdezés megnyitáskor
 	Province / State	Megye / állam
 	Quick Sync	Gyors szinkronizálás
-	Quit Most Image	Kilépés a Most Imageból
+	Quit A.CBRN! Image	Kilépés a A.CBRN! Imageból
 	Recent Items	Legutóbbi elemek
 	Reference point location	Viszonyítási pont helye
 	Rendering…	Renderelés…
@@ -4145,7 +4145,7 @@ cameraRaw	Yellow	Sárga
 	{name} (Photoshop)	{name} (Photoshop)
 	{message} ({note})	{message} ({note})
 @plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	{n} művelet betöltve. Forrás: {file}
-@plural	{n} step has no Most Image equivalent yet|{n} steps have no Most Image equivalent yet	{n} lépésnek még nincs megfelelője a Most Imageban
+@plural	{n} step has no A.CBRN! Image equivalent yet|{n} steps have no A.CBRN! Image equivalent yet	{n} lépésnek még nincs megfelelője a A.CBRN! Imageban
 @plural	Saved {n} action to {file}|Saved {n} actions to {file}	{n} művelet mentve. Cél: {file}
 @plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	{n} Photoshop-megfelelő nélküli lépés kihagyva
 @plural	{n} action file loaded|{n} action files loaded	{n} műveletfájl betöltve
@@ -4256,12 +4256,12 @@ cameraRaw	Yellow	Sárga
 	Bicubic Smoother	Simább bikubikus
 	Bicubic Sharper	Élesebb bikubikus
 	Pasting from other apps is unavailable	A beillesztés más alkalmazásokból nem érhető el
-	Most Image can't reach the system clipboard in this session. On Wayland, a Flatpak sandbox hides the protocol that images from other apps are read through.	A Most Image ebben a munkamenetben nem fér hozzá a rendszer vágólapjához. Waylanden a Flatpak homokozó elrejti azt a protokollt, amelyen keresztül más alkalmazások képei olvashatók.
-	To paste from other apps, start Most Image under XWayland: `{command}`	Ha más alkalmazásokból szeretne beilleszteni, indítsa a Most Imageot XWayland alatt: `{command}`
-	Nothing to paste: Most Image can't read the system clipboard here	Nincs mit beilleszteni: a Most Image itt nem tudja olvasni a rendszer vágólapját
+	A.CBRN! Image can't reach the system clipboard in this session. On Wayland, a Flatpak sandbox hides the protocol that images from other apps are read through.	A A.CBRN! Image ebben a munkamenetben nem fér hozzá a rendszer vágólapjához. Waylanden a Flatpak homokozó elrejti azt a protokollt, amelyen keresztül más alkalmazások képei olvashatók.
+	To paste from other apps, start A.CBRN! Image under XWayland: `{command}`	Ha más alkalmazásokból szeretne beilleszteni, indítsa a A.CBRN! Imageot XWayland alatt: `{command}`
+	Nothing to paste: A.CBRN! Image can't read the system clipboard here	Nincs mit beilleszteni: a A.CBRN! Image itt nem tudja olvasni a rendszer vágólapját
 	Delete this set	Készlet törlése
 	New Set…	Új készlet…
-	Most Image Defaults	Most Image alapértelmezések
+	A.CBRN! Image Defaults	A.CBRN! Image alapértelmezések
 	Save a list of these shortcuts as a web page	A billentyűparancsok listájának mentése weboldalként
 	Save the changes to this set	A készlet változásainak mentése
 	Save these shortcuts as a .kys file	A billentyűparancsok mentése .kys fájlként
@@ -4365,9 +4365,9 @@ smartSvg	Choose executable…	Futtatható fájl kiválasztása…
 smartSvg	Choose the application used to edit this SVG:	Válassza ki az SVG szerkesztésére használt alkalmazást:
 smartSvg	Edit SVG Smart Object	SVG intelligens objektum szerkesztése
 smartSvg	Other application	Másik alkalmazás
-smartSvg	Most Image (internal editor)	Most Image (belső szerkesztő)
+smartSvg	A.CBRN! Image (internal editor)	A.CBRN! Image (belső szerkesztő)
 smartSvg	SVG editor opened. Save the SVG to update this Smart Object.	Az SVG-szerkesztő megnyílt. Mentse az SVG-t az intelligens objektum frissítéséhez.
-smartSvg	Save to the opened SVG file. Each saved change becomes one undo step in Most Image.	Mentse a megnyitott SVG-fájlba. Minden mentett módosítás külön visszavonási lépés lesz a Most Imageban.
+smartSvg	Save to the opened SVG file. Each saved change becomes one undo step in A.CBRN! Image.	Mentse a megnyitott SVG-fájlba. Minden mentett módosítás külön visszavonási lépés lesz a A.CBRN! Imageban.
 smartSvg	Stop syncing this Smart Object	Az intelligens objektum szinkronizálásának leállítása
 smartSvg	Updates wait while another document or an editing dialog is active.	A frissítések várakoznak, amíg másik dokumentum vagy szerkesztési párbeszédablak aktív.
 smartSvg	AI/PDF/EPS contents will be edited as SVG. Saving replaces the embedded source; format-specific features may change.	Az AI/PDF/EPS tartalom SVG-ként szerkeszthető. A mentés lecseréli a beágyazott forrást; a formátumspecifikus tulajdonságok megváltozhatnak.

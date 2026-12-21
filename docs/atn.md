@@ -1,20 +1,20 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 # Actions files (`.atn`)
 
-Most Image loads and saves action sets in the reference application's `.atn` format: Load Actions and
+A.CBRN! Image loads and saves action sets in the reference application's `.atn` format: Load Actions and
 Save Actions in the Actions panel menu, `actions.load` / `actions.save` for agents, and
 `photocraft batch --actions set.atn` on the command line. Reading and writing the file lives in
 `photocraft-psd` (`crates/psd/src/atn.rs`, version 16 sets, exact round trip); the mapping between the
-application's events and Most Image commands lives in `photocraft-engine`
+application's events and A.CBRN! Image commands lives in `photocraft-engine`
 (`crates/engine/src/cmd/atn_cmds/`, table `EVENTS` in `events.rs`).
 
-A step whose event is in the table below loads as the Most Image command it names, plays, and saves back
+A step whose event is in the table below loads as the A.CBRN! Image command it names, plays, and saves back
 as the same event. Any other step loads as a kept step (`actions.photoshopStep`), and Save Actions writes
 it back unchanged. Playback stops at an enabled kept step with its name, so an action never silently skips
 work. Kept steps with no effect on the document (tool selections and the like) are imported switched off,
 so playback skips them.
 
-This page covers the events Most Image maps today, the settings some of them still lose, how steps name
+This page covers the events A.CBRN! Image maps today, the settings some of them still lose, how steps name
 layers and documents, newer and older events and files, and a measured reference for the events it does not
 map yet, with everything needed to implement them without
 the reference application.
@@ -34,7 +34,7 @@ seconds, saved as `actions.performance` (`accelerated` / `step` / `pause`) and
 `actions.pauseSeconds` and set by `actions.setPlayback`. Measured 2026-11-05: one Play plays the
 whole action in every mode; Step by Step waits about 1.15 s between steps and Pause For adds its
 seconds to that, with no wait before the first step or after the last; with the history option on
-it is still one `Action: <name>` state. Most Image waits 1 s plus Pause For's seconds and redraws
+it is still one `Action: <name>` state. A.CBRN! Image waits 1 s plus Pause For's seconds and redraws
 between steps; Esc and the panel's Stop button end the play there keeping the applied steps (the
 reference application's Stop does the same). Agents, the CLI and Batch always play at once.
 Pause For Audio Annotation (Mac only) is not offered.
@@ -62,7 +62,7 @@ row; the action still adds only one Undo entry.
 
 ## Supported events
 
-| Code | String ID | Label | Most Image command(s) |
+| Code | String ID | Label | A.CBRN! Image command(s) |
 |---|---|---|---|
 | `AdNs` | addNoise | Add Noise | `filter.noise.addNoise` |
 | `Algn` | align | Align | `layer.align.leftEdges`, `layer.align.horizontalCenters`, `layer.align.rightEdges`, `layer.align.topEdges`, `layer.align.verticalCenters`, `layer.align.bottomEdges` |
@@ -274,7 +274,7 @@ Undo restores an edit. Explicit native layer lists cannot be exported as these t
 The four Smart Object file events use Open/Place's `Pth `/`txtu` path encoding.
 Export Contents uses `null` for its path; Convert to Linked uses the current-layer
 `null` reference and `Usng` for its path; Relink and Replace use `null` for the path.
-A positive integer `LyrI` is a recording-session hint, never a Most Image layer
+A positive integer `LyrI` is a recording-session hint, never a A.CBRN! Image layer
 identity, and is omitted on save under the normalization rule below. Undecodable
 paths or extra keys keep the entire step. File access happens at playback; a
 missing or unusable file reports the native command's error.
@@ -395,7 +395,7 @@ Shape creation (`contentLayer`) with geometry or stroke settings remains a kept 
 its descriptor, and enabled playback stops instead of creating a canvas-wide solid fill. Editable
 shape creation is not mapped yet.
 
-The Vibrance event and adjustment-opacity handling incorporate [@bommerts' contribution in #8659](https://github.com/mapachstudio/most-image/pull/8659).
+The Vibrance event and adjustment-opacity handling incorporate [@bommerts' contribution in #8659](https://github.com/acbrn-studio/acbrn-image/pull/8659).
 
 ### Command options retained by mapped events
 
@@ -452,10 +452,10 @@ parity has not been measured.
 
 ### Custom and Fibers dialog filters
 
-Custom uses the mapping from [#10631 by @hectorviov](https://github.com/mapachstudio/most-image/pull/10631),
+Custom uses the mapping from [#10631 by @hectorviov](https://github.com/acbrn-studio/acbrn-image/pull/10631),
 revision `4ed3f5b5911e2dc50655fc68cd44da68dab7c219`. It retains the 25 integer
 kernel cells, scale 1..9999 and offset -9999..9999. Fibers uses the corresponding
-part of [#10620](https://github.com/mapachstudio/most-image/pull/10620), revision
+part of [#10620](https://github.com/acbrn-studio/acbrn-image/pull/10620), revision
 `33ee38b43165610b295e91f8b99841c591cf97b8`, with the now-measured variance and
 strength limits 1..64. Its seed retains all 32 bits. Both native commands already
 support these ranges. Custom requires all 25 kernel cells; omitted scale and offset
@@ -494,7 +494,7 @@ The nested object class is corroborated by
 The ID selects the installed shape even after a rename. If that asset is absent,
 playback fails without applying a blur; it never substitutes a shape with
 the same name. CSH libraries use the backend of
-[@jonathanwxh-cell's #5493](https://github.com/mapachstudio/most-image/pull/5493),
+[@jonathanwxh-cell's #5493](https://github.com/acbrn-studio/acbrn-image/pull/5493),
 ported from revision `43920ab7804cd386b91b319b33a2a8d0832d4d91` with its bounded
 reader and import tests. Imported IDs retain their exact text. Empty IDs become
 anonymous presets usable by name; repeated IDs resolve only when all matching
@@ -515,12 +515,12 @@ installed custom-shape references use the bounded converter above.
 
 ### Batch naming and the existing Batch command
 
-The Batch mapping builds on [#7170 by @HirthikBalaji](https://github.com/mapachstudio/most-image/pull/7170),
+The Batch mapping builds on [#7170 by @HirthikBalaji](https://github.com/acbrn-studio/acbrn-image/pull/7170),
 with original revision `ee4966260b08506336b2d8aac64488a754ca5171` retained in the
 commit history. It is adapted to the current command modules and Batch runner,
 including named actions, set-qualified references, recursion limits and output
 protection. The serial-letter conversion alone comes from
-[#4579 by @FabioLissi](https://github.com/mapachstudio/most-image/pull/4579), revision
+[#4579 by @FabioLissi](https://github.com/acbrn-studio/acbrn-image/pull/4579), revision
 `720a1e4b9c6fac398d2b892bdfe7a3ffc849f4ea`; its broader CLI and UI changes are
 not included.
 
@@ -556,7 +556,7 @@ returns the collected file results successfully, as measured in the reference
 application.
 
 Save and Close support builds on
-[#10026 by @edaldridgePersonal](https://github.com/mapachstudio/most-image/pull/10026)
+[#10026 by @edaldridgePersonal](https://github.com/acbrn-studio/acbrn-image/pull/10026)
 (revision b96be5300cfa7308f832362fe46295af6895cf91). Recorded SvAn true writes each
 successful result to the same source path and format. Existing Save snapshots
 remain usable after a recorded Close; a failed save leaves that source intact.
@@ -620,7 +620,7 @@ remain open under #10705; this is not full Batch parity.
 #### Gradient Map (direct)
 
 - Event: `GrMp` (no string ID)
-- Most Image command: `image.adjustments.gradientMap`
+- A.CBRN! Image command: `image.adjustments.gradientMap`
 - Supported: classic (`Gcls`, also when omitted), 2..64 ordered custom RGB stops at midpoint 50, smoothness 4096, and the two opaque endpoint transparency stops. Fractional RGB components retain their precision and the recorded name and event survive save.
 - Other interpolation methods, midpoints, transparency, unsorted stops and unsupported descriptor forms remain kept steps. This does not change the separate legacy `GdMp` event mapping.
 
@@ -665,7 +665,7 @@ Nested values as recorded (defaults):
 #### Replace Color
 
 - Event: `RplC` / `replaceColor`
-- Most Image command: `image.adjustments.replaceColor`
+- A.CBRN! Image command: `image.adjustments.replaceColor`
 - Supported: the explicit D50 Lab minimum/maximum box and `colorModel` 0, with the four integer settings clamped to the ranges below. Matching uses original pixel channels through the document profile. Unsupported color models, malformed or missing samples and unknown keys remain kept steps.
 - Measured with example values in a prepared document: the Value column shows what was sent and recorded, not a factory default (a step always carries the values the user set).
 
@@ -695,7 +695,7 @@ Nested values as recorded (example values):
 A mapped event can still lose a setting. The original 117-event mapping was checked on 2026-11-01: the 5 296 steps of
 the `.atn` corpus (sets the reference application recorded) and factory descriptors measured in the
 reference application went through `actions.load` and `actions.save`, and each saved descriptor was compared
-with the original. Then every step Most Image saves for the cases in
+with the original. Then every step A.CBRN! Image saves for the cases in
 `every_mapped_command_exports_and_imports_back` was played in the reference application: 128 of 151 ran.
 Three failed on a wrong code (Vibrance, Gradient Map, Stroke Outside); the others needed a document the test
 did not have (a mask, a group, a named pattern or channel). Checking every code the mapping writes found
@@ -748,7 +748,7 @@ no new Photoshop recording or pixel-equivalence measurement is claimed.
 
 How the reference application resolves a layer or document a step names, measured on 2026-11-01 by
 playing `select` and `move` steps with each form (documents with and without a Background, a group,
-layers above and below it). A recorded step can use any of these; Most Image reads names and the target
+layers above and below it). A recorded step can use any of these; A.CBRN! Image reads names and the target
 today.
 
 ### Layers
@@ -782,7 +782,7 @@ index inside a group puts the layer into that group.
 | By offset (`rele`) | That many documents after (positive) or before (negative) the active one, in opening order, **wrapping around** at the ends. 0 fails. | -1 D1, +1 D3, -2 D3, +2 D1 |
 | By index (`indx`) | 1-based, in opening order; 0 fails. | 1 D1, 2 D2, 3 D3 |
 
-Most Image's `document.activate {"offset"}` refuses to wrap (#7103); the reference application wraps.
+A.CBRN! Image's `document.activate {"offset"}` refuses to wrap (#7103); the reference application wraps.
 
 ### Layer comps
 
@@ -799,13 +799,13 @@ Measured with three comps (CompA, CompB, CompC) that each show a different layer
 | Ordinal (`Ordn`) `Trgt`, `Nxt `, `Prvs` | Applies the current (last applied) comp; `Nxt ` and `Prvs` do not move. |
 | Ordinal `Frst`, `Lst `, `Al  ` | Applies the **first** comp (also for `Lst `). |
 
-Delete (`Dlt `) by index uses the same 1-based numbering. Most Image's `applyComp` import reads only the
+Delete (`Dlt `) by index uses the same 1-based numbering. A.CBRN! Image's `applyComp` import reads only the
 name form today; the index, ID and ordinal forms load as kept steps.
 
 ## Newer events (string ID only)
 
 The original survey covered menu events that were neither mapped nor in the reference below:
-63 candidates from Most Image's menu catalogue, each run in the reference
+63 candidates from A.CBRN! Image's menu catalogue, each run in the reference
 application without a dialog on a document prepared for it (layers, a selection, a smart object, a type
 layer, a layer style or a group) on 2026-11-01. 27 more menu items record no event of their own (puppet
 warp and warp splits, combine shapes, scripts such as Load Files into Stack and Statistics, artboard and
@@ -914,7 +914,7 @@ commands record).
   with more than one layer is refused.
 - **Load Actions** with a set whose name is already in the panel adds a second set of that name; nothing is replaced.
 
-- Most Image preserves fractional recorded RGB values exactly. Native actions with partial settings export an empty preset and guide list when absent.
+- A.CBRN! Image preserves fractional recorded RGB values exactly. Native actions with partial settings export an empty preset and guide list when absent.
   An absent native color exports as white: it matches the native custom-color fallback and is visually ignored for white, black and transparent backgrounds.
   A custom background without a color uses the White variant (type 1); an explicit custom white color keeps type 4.
   This is canonical export metadata, not a claim about the reference application's remembered color. Imported steps retain their recorded color instead.
@@ -1046,7 +1046,7 @@ Measured with a folder `in` holding `a.png`, `b.png`, `notes.txt` and `sub/a.png
   at once; the file being processed is not saved (12 of 60 written in the test). There is no progress
   bar: the documents open and close in the window as they are processed.
 
-Batch cancellation conformance (Photoshop 2026 observation above; Most Image's producer is
+Batch cancellation conformance (Photoshop 2026 observation above; A.CBRN! Image's producer is
 `file_cmds::batch_run::process_batch_outputs`, and its desktop consumer is `jobs_ui::tick`):
 
 | Reference step | Acceptance gate | Status |
@@ -1081,7 +1081,7 @@ points with `Anch` in pixels).
 
 What the reference application records when a user works normally, measured on 2026-11-01 by recording
 an action through the panel, mouse and keyboard on a document with layers A, B and C and a second open
-document, then reading the steps back. This is the form Most Image's recorder should write (AUTO-219-1);
+document, then reading the steps back. This is the form A.CBRN! Image's recorder should write (AUTO-219-1);
 today it copies journal entries with explicit layer ids.
 
 | User action | Recorded step |
@@ -1118,7 +1118,7 @@ The same recording played on two other documents (Play from step 2, skipping the
 
 ## Older files: version 12
 
-Action sets saved by the reference application's version 5 era use file version 12. Most Image rejects
+Action sets saved by the reference application's version 5 era use file version 12. A.CBRN! Image rejects
 them today; this is what reading them needs. Checked on 2026-11-01 on 325 real version 12 sets (all parse
 to the end with this layout) and against AtnKit (MIT), which reads version 12 but gets two details wrong
 (noted below).
@@ -1155,7 +1155,7 @@ reference item := form [4] + class [4] + (prop: key [4] | Clss: nothing | Enmr: 
 AtnKit reads `indx` without its class code and has no case for `UnFl`, `ObAr` and `Pth `; with those
 fixed, all 325 files parse. `Idnt` was not seen in a version 12 file; its layout follows `indx`.
 
-**Into Most Image's model:** every id becomes a 4-character code; the step descriptor gets the empty name
+**Into A.CBRN! Image's model:** every id becomes a 4-character code; the step descriptor gets the empty name
 and class `null` that version 16 files use for code events; nested classes get the empty name. Save Actions
 keeps writing version 16. Version 7 files (a different layout with 8-bit strings) and sets wrapped in
 MacBinary stay rejected.
@@ -1163,9 +1163,9 @@ MacBinary stay rejected.
 ## Event reference: measured specs
 
 Each entry below is an event the reference application records, as measured there: its 4-character code
-and string ID, the Most Image command it maps to (or should map to), and every key the step carries, in the
+and string ID, the A.CBRN! Image command it maps to (or should map to), and every key the step carries, in the
 order it is recorded, with type, unit, factory default and allowed values. The Supported events table says
-which of them Most Image maps today; for the others an entry has everything needed to implement them. When
+which of them A.CBRN! Image maps today; for the others an entry has everything needed to implement them. When
 an event is implemented, add it to that table in the same change.
 Current support and limits of the newer events are described under [Newer event mapping boundaries](#newer-event-mapping-boundaries).
 
@@ -1184,9 +1184,9 @@ Current support and limits of the newer events are described under [Newer event 
   unchanged are listed. A value outside the list should keep the step as a kept step.
 - **Names:** keys are stored by their 4-character code. The string ID column is a label; where one code
   has two names in the application, the one that fits the setting is shown.
-- **Filter Gallery effects:** the "Most Image today" column compares each value with Most Image's own
+- **Filter Gallery effects:** the "A.CBRN! Image today" column compares each value with A.CBRN! Image's own
   effect parameters (`crates/algo/src/artistic.rs`). All ranges and defaults already match; 26 parameters
-  have a different name in Most Image, given in that column.
+  have a different name in A.CBRN! Image, given in that column.
 
 ### What an implementation needs to do
 
@@ -1203,14 +1203,14 @@ Current support and limits of the newer events are described under [Newer event 
 
 ### Group A: The 47 Filter Gallery effects
 
-Each Filter Gallery effect is recorded as its own event (one per effect), carrying a `GEfk` key with the effect id plus the effect's settings. Today only Spatter (`GEfk` = `Spt`) is mapped (to `filter.gallery.spatter`); the other effects load as kept steps that stop at playback. Most Image already has every effect (`crates/algo/src/artistic.rs`) behind `filter.filterGallery`; this issue only maps them. Where our own range or default differs from the measured one, fix ours to match (marked in each table).
+Each Filter Gallery effect is recorded as its own event (one per effect), carrying a `GEfk` key with the effect id plus the effect's settings. Today only Spatter (`GEfk` = `Spt`) is mapped (to `filter.gallery.spatter`); the other effects load as kept steps that stop at playback. A.CBRN! Image already has every effect (`crates/algo/src/artistic.rs`) behind `filter.filterGallery`; this issue only maps them. Where our own range or default differs from the measured one, fix ours to match (marked in each table).
 
 #### Accented Edges
 
 - Event: `AccE` / `accentedEdges`
-- Most Image command: `filter.filterGallery effect "accentedEdges"`
+- A.CBRN! Image command: `filter.filterGallery effect "accentedEdges"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `EdgW` | edgeWidth | integer |  | 2 | 1 .. 14 (out-of-range values are clamped) | same |
 | `EdgB` | edgeBrightness | integer |  | 38 | 0 .. 50 (out-of-range values are clamped) | same |
@@ -1219,9 +1219,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Angled Strokes
 
 - Event: `AngS` / `angledStrokes`
-- Most Image command: `filter.filterGallery effect "angledStrokes"`
+- A.CBRN! Image command: `filter.filterGallery effect "angledStrokes"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `DrcB` | directionBalance | integer |  | 50 | 0 .. 100 (out-of-range values are clamped) | same |
 | `StrL` | strokeLength | integer |  | 15 | 3 .. 50 (out-of-range values are clamped) | same |
@@ -1230,9 +1230,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Bas Relief
 
 - Event: `BsRl` / `basRelief`
-- Most Image command: `filter.filterGallery effect "basRelief"`
+- A.CBRN! Image command: `filter.filterGallery effect "basRelief"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `Dtl ` | detail | integer |  | 13 | 1 .. 15 (out-of-range values are clamped) | same |
 | `Smth` | smoothness | integer |  | 3 | 1 .. 15 (out-of-range values are clamped) | same |
@@ -1241,9 +1241,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Chalk Charcoal
 
 - Event: `ChlC` / `chalkCharcoal`
-- Most Image command: `filter.filterGallery effect "chalkCharcoal"`
+- A.CBRN! Image command: `filter.filterGallery effect "chalkCharcoal"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `ChrA` | charcoalArea | integer |  | 6 | 0 .. 20 (out-of-range values are clamped) | same |
 | `ChlA` | chalkArea | integer |  | 6 | 0 .. 20 (out-of-range values are clamped) | same |
@@ -1252,9 +1252,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Charcoal
 
 - Event: `Chrc` / `charcoal`
-- Most Image command: `filter.filterGallery effect "charcoal"`
+- A.CBRN! Image command: `filter.filterGallery effect "charcoal"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `ChAm` | charcoalAmount | integer |  | 1 | 1 .. 7 (out-of-range values are clamped) | maps to our `charcoalThickness` (same range and default) |
 | `Dtl ` | detail | integer |  | 5 | 0 .. 5 (out-of-range values are clamped) | same |
@@ -1263,9 +1263,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Chrome
 
 - Event: `Chrm` / `chrome`
-- Most Image command: `filter.filterGallery effect "chrome"`
+- A.CBRN! Image command: `filter.filterGallery effect "chrome"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `Dtl ` | detail | integer |  | 4 | 0 .. 10 (out-of-range values are clamped) | same |
 | `Smth` | smoothness | integer |  | 7 | 0 .. 10 (out-of-range values are clamped) | same |
@@ -1273,9 +1273,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Colored Pencil
 
 - Event: `ClrP` / `coloredPencil`
-- Most Image command: `filter.filterGallery effect "coloredPencil"`
+- A.CBRN! Image command: `filter.filterGallery effect "coloredPencil"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `Pncl` | pencilWidth | integer |  | 4 | 1 .. 24 (out-of-range values are clamped) | maps to our `pencilWidth` (same range and default) |
 | `StrP` | strokePressure | integer |  | 8 | 0 .. 15 (out-of-range values are clamped) | same |
@@ -1284,9 +1284,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Conte Crayon
 
 - Event: `CntC` / `conteCrayon`
-- Most Image command: `filter.filterGallery effect "conteCrayon"`
+- A.CBRN! Image command: `filter.filterGallery effect "conteCrayon"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `FrgL` | foregroundLevel | integer |  | 11 | 1 .. 15 (out-of-range values are clamped) | same |
 | `BckL` | backgroundLevel | integer |  | 7 | 1 .. 15 (out-of-range values are clamped) | maps to our `backgroundLevel` (same range and default) |
@@ -1299,9 +1299,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Craquelure
 
 - Event: `Crql` / `craquelure`
-- Most Image command: `filter.filterGallery effect "craquelure"`
+- A.CBRN! Image command: `filter.filterGallery effect "craquelure"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `CrcS` | crackSpacing | integer |  | 15 | 2 .. 100 (out-of-range values are clamped) | same |
 | `CrcD` | crackDepth | integer |  | 6 | 0 .. 10 (out-of-range values are clamped) | same |
@@ -1310,9 +1310,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Crosshatch
 
 - Event: `Crsh` / `crosshatch`
-- Most Image command: `filter.filterGallery effect "crosshatch"`
+- A.CBRN! Image command: `filter.filterGallery effect "crosshatch"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `StrL` | strokeLength | integer |  | 9 | 3 .. 50 (out-of-range values are clamped) | same |
 | `Shrp` | sharpness | integer |  | 6 | 0 .. 20 (out-of-range values are clamped) | maps to our `sharpness` (same range and default) |
@@ -1321,9 +1321,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Cutout
 
 - Event: `Ct  ` / `cutout`
-- Most Image command: `filter.filterGallery effect "cutout"`
+- A.CBRN! Image command: `filter.filterGallery effect "cutout"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `NmbL` | numberOfLayers | integer |  | 4 | 2 .. 8 (out-of-range values are clamped) | maps to our `numberOfLevels` (same range and default) |
 | `EdgS` | edgeSimplicity | integer |  | 4 | 0 .. 10 (out-of-range values are clamped) | same |
@@ -1332,9 +1332,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Dark Strokes
 
 - Event: `DrkS` / `darkStrokes`
-- Most Image command: `filter.filterGallery effect "darkStrokes"`
+- A.CBRN! Image command: `filter.filterGallery effect "darkStrokes"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `Blnc` | balance | integer |  | 5 | 0 .. 10 (out-of-range values are clamped) | same |
 | `BlcI` | blackIntensity | integer |  | 6 | 0 .. 10 (out-of-range values are clamped) | same |
@@ -1343,9 +1343,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Diffuse Glow
 
 - Event: `DfsG` / `diffuseGlow`
-- Most Image command: `filter.filterGallery effect "diffuseGlow"`
+- A.CBRN! Image command: `filter.filterGallery effect "diffuseGlow"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `Grns` | graininess | integer |  | 6 | 0 .. 10 (out-of-range values are clamped) | same |
 | `GlwA` | glowAmount | integer |  | 10 | 0 .. 20 (out-of-range values are clamped) | same |
@@ -1354,9 +1354,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Dry Brush
 
 - Event: `DryB` / `dryBrush`
-- Most Image command: `filter.filterGallery effect "dryBrush"`
+- A.CBRN! Image command: `filter.filterGallery effect "dryBrush"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `BrsS` | brushSize | integer |  | 2 | 0 .. 10 (out-of-range values are clamped) | same |
 | `BrsD` | brushDetail | integer |  | 8 | 0 .. 10 (out-of-range values are clamped) | same |
@@ -1365,9 +1365,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Film Grain
 
 - Event: `FlmG` / `filmGrain`
-- Most Image command: `filter.filterGallery effect "filmGrain"`
+- A.CBRN! Image command: `filter.filterGallery effect "filmGrain"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `Grn ` | grain | integer |  | 4 | 0 .. 20 (out-of-range values are clamped) | same |
 | `HghA` | highlightArea | integer |  | 0 | 0 .. 20 (out-of-range values are clamped) | same |
@@ -1376,9 +1376,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Fresco
 
 - Event: `Frsc` / `fresco`
-- Most Image command: `filter.filterGallery effect "fresco"`
+- A.CBRN! Image command: `filter.filterGallery effect "fresco"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `BrsS` | brushSize | integer |  | 2 | 0 .. 10 (out-of-range values are clamped) | same |
 | `BrsD` | brushDetail | integer |  | 8 | 0 .. 10 (out-of-range values are clamped) | same |
@@ -1387,9 +1387,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Glass
 
 - Event: `Gls ` / `glass`
-- Most Image command: `filter.filterGallery effect "glass"`
+- A.CBRN! Image command: `filter.filterGallery effect "glass"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `Dstr` | distortion | integer |  | 5 | 0 .. 20 (out-of-range values are clamped) | maps to our `distortion` (same range and default) |
 | `Smth` | smoothness | integer |  | 3 | 1 .. 15 (out-of-range values are clamped) | same |
@@ -1400,9 +1400,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Glowing Edges
 
 - Event: `GlwE` / `glowingEdges`
-- Most Image command: `filter.filterGallery effect "glowingEdges"`
+- A.CBRN! Image command: `filter.filterGallery effect "glowingEdges"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `EdgW` | edgeWidth | integer |  | 2 | 1 .. 14 (out-of-range values are clamped) | same |
 | `EdgB` | edgeBrightness | integer |  | 6 | 0 .. 20 (out-of-range values are clamped) | same |
@@ -1411,9 +1411,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Graphic Pen
 
 - Event: `GraP` / `graphicPen`
-- Most Image command: `filter.filterGallery effect "graphicPen"`
+- A.CBRN! Image command: `filter.filterGallery effect "graphicPen"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `StrL` | strokeLength | integer |  | 15 | 1 .. 15 (out-of-range values are clamped) | same |
 | `LgDr` | lightDark | integer |  | 50 | 0 .. 100 (out-of-range values are clamped) | maps to our `lightDarkBalance` (same range and default) |
@@ -1422,9 +1422,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Halftone Screen
 
 - Event: `HlfS` / `halftoneScreen`
-- Most Image command: `filter.filterGallery effect "halftonePattern"`
+- A.CBRN! Image command: `filter.filterGallery effect "halftonePattern"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `HlSz` | halftoneSize | integer |  | 1 | 1 .. 12 (out-of-range values are clamped) | maps to our `size` (same range and default) |
 | `Cntr` | contrast | integer |  | 5 | 0 .. 50 (out-of-range values are clamped) | maps to our `contrast` (same range and default) |
@@ -1433,9 +1433,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Ink Outlines
 
 - Event: `InkO` / `inkOutlines`
-- Most Image command: `filter.filterGallery effect "inkOutlines"`
+- A.CBRN! Image command: `filter.filterGallery effect "inkOutlines"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `StrL` | strokeLength | integer |  | 4 | 1 .. 50 (out-of-range values are clamped) | same |
 | `DrkI` | darkIntensity | integer |  | 20 | 0 .. 50 (out-of-range values are clamped) | same |
@@ -1444,9 +1444,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Mosaic  Tiles
 
 - Event: `MscT` (no string ID)
-- Most Image command: `filter.filterGallery effect "mosaicTiles"`
+- A.CBRN! Image command: `filter.filterGallery effect "mosaicTiles"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `TlSz` | tileSize | integer |  | 12 | 2 .. 100 (out-of-range values are clamped) | same |
 | `GrtW` | groutWidth | integer |  | 3 | 1 .. 15 (out-of-range values are clamped) | same |
@@ -1455,9 +1455,9 @@ Each Filter Gallery effect is recorded as its own event (one per effect), carryi
 #### Neon Glow
 
 - Event: `NGlw` / `neonGlow`
-- Most Image command: `filter.filterGallery effect "neonGlow"`
+- A.CBRN! Image command: `filter.filterGallery effect "neonGlow"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `Sz  ` | size | integer |  | 5 | -24 .. 24 (out-of-range values are clamped) | maps to our `glowSize` (same range and default) |
 | `Brgh` | brightness | integer |  | 15 | 0 .. 50 (out-of-range values are clamped) | maps to our `glowBrightness` (same range and default) |
@@ -1473,9 +1473,9 @@ Nested values as recorded (defaults):
 #### Note Paper
 
 - Event: `NtPr` / `notePaper`
-- Most Image command: `filter.filterGallery effect "notePaper"`
+- A.CBRN! Image command: `filter.filterGallery effect "notePaper"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `ImgB` | imageBalance | integer |  | 25 | 0 .. 50 (out-of-range values are clamped) | same |
 | `Grns` | graininess | integer |  | 10 | 0 .. 20 (out-of-range values are clamped) | same |
@@ -1484,9 +1484,9 @@ Nested values as recorded (defaults):
 #### Ocean Ripple
 
 - Event: `OcnR` / `oceanRipple`
-- Most Image command: `filter.filterGallery effect "oceanRipple"`
+- A.CBRN! Image command: `filter.filterGallery effect "oceanRipple"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `RplS` | rippleSize | integer |  | 9 | 1 .. 15 (out-of-range values are clamped) | same |
 | `RplM` | rippleMagnitude | integer |  | 9 | 0 .. 20 (out-of-range values are clamped) | same |
@@ -1494,9 +1494,9 @@ Nested values as recorded (defaults):
 #### Paint Daubs
 
 - Event: `PntD` / `paintDaubs`
-- Most Image command: `filter.filterGallery effect "paintDaubs"`
+- A.CBRN! Image command: `filter.filterGallery effect "paintDaubs"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `Sz  ` | size | integer |  | 8 | 1 .. 50 (out-of-range values are clamped) | maps to our `brushSize` (same range and default) |
 | `Shrp` | sharpness | integer |  | 7 | 0 .. 40 (out-of-range values are clamped) | maps to our `sharpness` (same range and default) |
@@ -1505,9 +1505,9 @@ Nested values as recorded (defaults):
 #### Palette Knife
 
 - Event: `PltK` / `paletteKnife`
-- Most Image command: `filter.filterGallery effect "paletteKnife"`
+- A.CBRN! Image command: `filter.filterGallery effect "paletteKnife"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `StrS` | strokeSize | integer |  | 25 | 1 .. 50 (out-of-range values are clamped) | same |
 | `StDt` | strokeDetail | integer |  | 3 | 1 .. 3 (out-of-range values are clamped) | same |
@@ -1516,9 +1516,9 @@ Nested values as recorded (defaults):
 #### Patchwork
 
 - Event: `Ptch` / `patchwork`
-- Most Image command: `filter.filterGallery effect "patchwork"`
+- A.CBRN! Image command: `filter.filterGallery effect "patchwork"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `SqrS` | squareSize | integer |  | 4 | 0 .. 10 (out-of-range values are clamped) | same |
 | `Rlf ` | relief | integer |  | 8 | 0 .. 25 (out-of-range values are clamped) | same |
@@ -1526,9 +1526,9 @@ Nested values as recorded (defaults):
 #### Photocopy
 
 - Event: `Phtc` / `photocopy`
-- Most Image command: `filter.filterGallery effect "photocopy"`
+- A.CBRN! Image command: `filter.filterGallery effect "photocopy"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `Dtl ` | detail | integer |  | 7 | 1 .. 24 (out-of-range values are clamped) | same |
 | `Drkn` | darkness | integer |  | 8 | 1 .. 50 (out-of-range values are clamped) | maps to our `darkness` (same range and default) |
@@ -1536,9 +1536,9 @@ Nested values as recorded (defaults):
 #### Plaster
 
 - Event: `Plst` / `plaster`
-- Most Image command: `filter.filterGallery effect "plaster"`
+- A.CBRN! Image command: `filter.filterGallery effect "plaster"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `ImgB` | imageBalance | integer |  | 20 | 0 .. 50 (out-of-range values are clamped) | same |
 | `Smth` | smoothness | integer |  | 2 | 1 .. 15 (out-of-range values are clamped) | same |
@@ -1547,9 +1547,9 @@ Nested values as recorded (defaults):
 #### Plastic Wrap
 
 - Event: `PlsW` / `plasticWrap`
-- Most Image command: `filter.filterGallery effect "plasticWrap"`
+- A.CBRN! Image command: `filter.filterGallery effect "plasticWrap"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `HghS` | highlightStrength | integer |  | 15 | 0 .. 20 (out-of-range values are clamped) | same |
 | `Dtl ` | detail | integer |  | 9 | 1 .. 15 (out-of-range values are clamped) | same |
@@ -1558,9 +1558,9 @@ Nested values as recorded (defaults):
 #### Poster Edges
 
 - Event: `PstE` / `posterEdges`
-- Most Image command: `filter.filterGallery effect "posterEdges"`
+- A.CBRN! Image command: `filter.filterGallery effect "posterEdges"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `EdgT` | edgeThickness | integer |  | 2 | 0 .. 10 (out-of-range values are clamped) | same |
 | `EdgI` | edgeIntensity | integer |  | 1 | 0 .. 10 (out-of-range values are clamped) | same |
@@ -1569,9 +1569,9 @@ Nested values as recorded (defaults):
 #### Reticulation
 
 - Event: `Rtcl` / `reticulation`
-- Most Image command: `filter.filterGallery effect "reticulation"`
+- A.CBRN! Image command: `filter.filterGallery effect "reticulation"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `Dnst` | density | integer |  | 12 | 0 .. 50 (out-of-range values are clamped) | same |
 | `BlcL` | blackLevel | integer |  | 40 | 0 .. 50 (out-of-range values are clamped) | maps to our `foregroundLevel` (same range and default) |
@@ -1580,9 +1580,9 @@ Nested values as recorded (defaults):
 #### Rough Pastels
 
 - Event: `RghP` / `roughPastels`
-- Most Image command: `filter.filterGallery effect "roughPastels"`
+- A.CBRN! Image command: `filter.filterGallery effect "roughPastels"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `StrL` | strokeLength | integer |  | 6 | 0 .. 40 (out-of-range values are clamped) | same |
 | `StDt` | strokeDetail | integer |  | 4 | 1 .. 20 (out-of-range values are clamped) | same |
@@ -1595,9 +1595,9 @@ Nested values as recorded (defaults):
 #### Smudge Stick
 
 - Event: `SmdS` / `smudgeStick`
-- Most Image command: `filter.filterGallery effect "smudgeStick"`
+- A.CBRN! Image command: `filter.filterGallery effect "smudgeStick"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `StrL` | strokeLength | integer |  | 2 | 0 .. 10 (out-of-range values are clamped) | same |
 | `HghA` | highlightArea | integer |  | 0 | 0 .. 20 (out-of-range values are clamped) | same |
@@ -1606,9 +1606,9 @@ Nested values as recorded (defaults):
 #### Spatter
 
 - Event: `Spt ` / `spatter`
-- Most Image command: `filter.filterGallery effect "spatter"`
+- A.CBRN! Image command: `filter.filterGallery effect "spatter"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `SprR` | sprayRadius | integer |  | 10 | 0 .. 25 (out-of-range values are clamped) | same |
 | `Smth` | smoothness | integer |  | 5 | 1 .. 15 (out-of-range values are clamped) | same |
@@ -1616,9 +1616,9 @@ Nested values as recorded (defaults):
 #### Sponge
 
 - Event: `Spng` / `sponge`
-- Most Image command: `filter.filterGallery effect "sponge"`
+- A.CBRN! Image command: `filter.filterGallery effect "sponge"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `BrsS` | brushSize | integer |  | 2 | 0 .. 10 (out-of-range values are clamped) | same |
 | `Dfnt` | definition | integer |  | 12 | 0 .. 25 (out-of-range values are clamped) | same |
@@ -1627,9 +1627,9 @@ Nested values as recorded (defaults):
 #### Sprayed Strokes
 
 - Event: `SprS` / `sprayedStrokes`
-- Most Image command: `filter.filterGallery effect "sprayedStrokes"`
+- A.CBRN! Image command: `filter.filterGallery effect "sprayedStrokes"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `StrL` | strokeLength | integer |  | 12 | 0 .. 20 (out-of-range values are clamped) | same |
 | `SprR` | sprayRadius | integer |  | 7 | 0 .. 25 (out-of-range values are clamped) | same |
@@ -1638,9 +1638,9 @@ Nested values as recorded (defaults):
 #### Stained Glass
 
 - Event: `StnG` / `stainedGlass`
-- Most Image command: `filter.filterGallery effect "stainedGlass"`
+- A.CBRN! Image command: `filter.filterGallery effect "stainedGlass"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `ClSz` | cellSize | integer |  | 10 | 2 .. 50 (out-of-range values are clamped) | same |
 | `BrdT` | borderThickness | integer |  | 4 | 1 .. 20 (out-of-range values are clamped) | same |
@@ -1649,9 +1649,9 @@ Nested values as recorded (defaults):
 #### Stamp
 
 - Event: `Stmp` / `stamp`
-- Most Image command: `filter.filterGallery effect "stamp"`
+- A.CBRN! Image command: `filter.filterGallery effect "stamp"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `LgDr` | lightDark | integer |  | 25 | 0 .. 50 (out-of-range values are clamped) | maps to our `lightDarkBalance` (same range and default) |
 | `Smth` | smoothness | integer |  | 5 | 1 .. 50 (out-of-range values are clamped) | same |
@@ -1659,9 +1659,9 @@ Nested values as recorded (defaults):
 #### Sumie
 
 - Event: `Smie` / `sumie`
-- Most Image command: `filter.filterGallery effect "sumiE"`
+- A.CBRN! Image command: `filter.filterGallery effect "sumiE"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `StrW` | strokeWidth | integer |  | 10 | 3 .. 15 (out-of-range values are clamped) | same |
 | `StrP` | strokePressure | integer |  | 2 | 0 .. 15 (out-of-range values are clamped) | same |
@@ -1670,9 +1670,9 @@ Nested values as recorded (defaults):
 #### Texturizer
 
 - Event: `Txtz` / `texturizer`
-- Most Image command: `filter.filterGallery effect "texturizer"`
+- A.CBRN! Image command: `filter.filterGallery effect "texturizer"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `TxtT` | textureType | enumerated |  | `TxCa` texTypeCanvas | `TxBr` texTypeBrick, `TxBu` texTypeBurlap, `TxCa` texTypeCanvas, `TxSt` texTypeSandstone |  |
 | `Scln` | scaling | integer |  | 100 | 50 .. 200 (out-of-range values are clamped) | same |
@@ -1683,9 +1683,9 @@ Nested values as recorded (defaults):
 #### Torn Edges
 
 - Event: `TrnE` / `tornEdges`
-- Most Image command: `filter.filterGallery effect "tornEdges"`
+- A.CBRN! Image command: `filter.filterGallery effect "tornEdges"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `ImgB` | imageBalance | integer |  | 25 | 0 .. 50 (out-of-range values are clamped) | same |
 | `Smth` | smoothness | integer |  | 11 | 1 .. 15 (out-of-range values are clamped) | same |
@@ -1694,9 +1694,9 @@ Nested values as recorded (defaults):
 #### Underpainting
 
 - Event: `Undr` / `underpainting`
-- Most Image command: `filter.filterGallery effect "underpainting"`
+- A.CBRN! Image command: `filter.filterGallery effect "underpainting"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `BrsS` | brushSize | integer |  | 6 | 0 .. 40 (out-of-range values are clamped) | same |
 | `TxtC` | textureCoverage | integer |  | 16 | 0 .. 40 (out-of-range values are clamped) | maps to our `textureCoverage` (same range and default) |
@@ -1709,9 +1709,9 @@ Nested values as recorded (defaults):
 #### Water Paper
 
 - Event: `WtrP` / `waterPaper`
-- Most Image command: `filter.filterGallery effect "waterPaper"`
+- A.CBRN! Image command: `filter.filterGallery effect "waterPaper"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `FbrL` | fiberLength | integer |  | 15 | 3 .. 50 (out-of-range values are clamped) | same |
 | `Brgh` | brightness | integer |  | 60 | 0 .. 100 (out-of-range values are clamped) | same |
@@ -1720,9 +1720,9 @@ Nested values as recorded (defaults):
 #### Watercolor
 
 - Event: `Wtrc` / `watercolor`
-- Most Image command: `filter.filterGallery effect "watercolor"`
+- A.CBRN! Image command: `filter.filterGallery effect "watercolor"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `BrsD` | brushDetail | integer |  | 9 | 1 .. 14 (out-of-range values are clamped) | same |
 | `ShdI` | shadingIntensity | integer |  | 1 | 0 .. 10 (out-of-range values are clamped) | maps to our `shadowIntensity` (same range and default) |
@@ -1731,9 +1731,9 @@ Nested values as recorded (defaults):
 #### Grain
 
 - Event: `Grn ` / `grain`
-- Most Image command: `filter.filterGallery effect "grain"`
+- A.CBRN! Image command: `filter.filterGallery effect "grain"`
 
-| Key | String ID | Type | Unit | Default | Allowed | Most Image today |
+| Key | String ID | Type | Unit | Default | Allowed | A.CBRN! Image today |
 |---|---|---|---|---|---|---|
 | `Intn` | intensity | integer |  | 40 | 0 .. 100 (out-of-range values are clamped) | same |
 | `Cntr` | contrast | integer |  | 50 | 0 .. 100 (out-of-range values are clamped) | maps to our `contrast` (same range and default) |
@@ -1741,12 +1741,12 @@ Nested values as recorded (defaults):
 
 ### Group B: The Render filters Clouds, Difference Clouds, Fibers and Lens Flare
 
-All four commands exist in Most Image; only the `.atn` mapping is missing. Lighting Effects is covered with the events that need a recorded step (its lights are only recorded through the dialog).
+All four commands exist in A.CBRN! Image; only the `.atn` mapping is missing. Lighting Effects is covered with the events that need a recorded step (its lights are only recorded through the dialog).
 
 #### Clouds
 
 - Event: `Clds` / `clouds`
-- Most Image command: `filter.render.clouds`
+- A.CBRN! Image command: `filter.render.clouds`
 - Uses the current foreground and background colours; the step itself carries no colours.
 
 No parameters: the step carries an empty descriptor.
@@ -1754,7 +1754,7 @@ No parameters: the step carries an empty descriptor.
 #### Difference Clouds
 
 - Event: `DfrC` / `differenceClouds`
-- Most Image command: `filter.render.differenceClouds`
+- A.CBRN! Image command: `filter.render.differenceClouds`
 - Same as Clouds, blended with Difference.
 
 No parameters: the step carries an empty descriptor.
@@ -1762,7 +1762,7 @@ No parameters: the step carries an empty descriptor.
 #### Fibers
 
 - Event: `Fbrs` (no string ID)
-- Most Image command: `filter.render.fibers`
+- A.CBRN! Image command: `filter.render.fibers`
 - `randomSeed` makes playback reproduce the recorded result; keep it.
 
 | Key | String ID | Type | Unit | Default | Allowed |
@@ -1774,7 +1774,7 @@ No parameters: the step carries an empty descriptor.
 #### Lens Flare
 
 - Event: `LnsF` / `lensFlare`
-- Most Image command: `filter.render.lensFlare`
+- A.CBRN! Image command: `filter.render.lensFlare`
 - Lens types: `Zm  ` 50-300 mm Zoom, `Nkn ` 35 mm Prime, `Nkn1` 105 mm Prime, `PnVs` Movie Prime.
 
 | Key | String ID | Type | Unit | Default | Allowed |
@@ -1791,12 +1791,12 @@ Nested values as recorded (defaults):
 
 ### Group C: The Distort filters (Pinch, Polar Coordinates, Shear, Spherize, Twirl, Wave, ZigZag)
 
-The seven Distort events below map to Most Image's `filter.distort.*` commands for their documented supported forms, including complete Shear curves. Displace needs a displacement map file and is listed separately at the end.
+The seven Distort events below map to A.CBRN! Image's `filter.distort.*` commands for their documented supported forms, including complete Shear curves. Displace needs a displacement map file and is listed separately at the end.
 
 #### Pinch
 
 - Event: `Pnch` / `pinch`
-- Most Image command: `filter.distort.pinch`
+- A.CBRN! Image command: `filter.distort.pinch`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -1805,7 +1805,7 @@ The seven Distort events below map to Most Image's `filter.distort.*` commands f
 #### Polar Coordinates
 
 - Event: `Plr ` / `polar`
-- Most Image command: `filter.distort.polarCoordinates`
+- A.CBRN! Image command: `filter.distort.polarCoordinates`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -1814,7 +1814,7 @@ The seven Distort events below map to Most Image's `filter.distort.*` commands f
 #### Shear
 
 - Event: `Shr ` / `shear`
-- Most Image command: `filter.distort.shear`
+- A.CBRN! Image command: `filter.distort.shear`
 - `shearPoints` is a list of curve points; keep their order and count.
 
 Supported for complete curves: import clamps finite grid coordinates to the measured ranges below,
@@ -1850,7 +1850,7 @@ Nested values as recorded (defaults):
 #### Spherize
 
 - Event: `Sphr` / `spherize`
-- Most Image command: `filter.distort.spherize`
+- A.CBRN! Image command: `filter.distort.spherize`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -1860,7 +1860,7 @@ Nested values as recorded (defaults):
 #### Twirl
 
 - Event: `Twrl` / `twirl`
-- Most Image command: `filter.distort.twirl`
+- A.CBRN! Image command: `filter.distort.twirl`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -1869,7 +1869,7 @@ Nested values as recorded (defaults):
 #### Wave
 
 - Event: `Wave` / `wave`
-- Most Image command: `filter.distort.wave`
+- A.CBRN! Image command: `filter.distort.wave`
 - `randomSeed`: keep it so playback reproduces the recorded result.
 
 | Key | String ID | Type | Unit | Default | Allowed |
@@ -1888,7 +1888,7 @@ Nested values as recorded (defaults):
 #### ZigZag
 
 - Event: `ZgZg` / `zigZag`
-- Most Image command: `filter.distort.zigZag`
+- A.CBRN! Image command: `filter.distort.zigZag`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -1902,12 +1902,12 @@ Displace reads a displacement map from a file chosen in a dialog; record one ste
 
 ### Group D: The Stylize and Pixelate filters
 
-All commands exist in Most Image (`filter.stylize.*`, `filter.pixelate.*`); only the `.atn` mapping is missing.
+All commands exist in A.CBRN! Image (`filter.stylize.*`, `filter.pixelate.*`); only the `.atn` mapping is missing.
 
 #### Extrude
 
 - Event: `Extr` / `extrude`
-- Most Image command: `filter.stylize.extrude`
+- A.CBRN! Image command: `filter.stylize.extrude`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -1921,21 +1921,21 @@ All commands exist in Most Image (`filter.stylize.*`, `filter.pixelate.*`); only
 #### Find Edges
 
 - Event: `FndE` / `findEdges`
-- Most Image command: `filter.stylize.findEdges`
+- A.CBRN! Image command: `filter.stylize.findEdges`
 
 No parameters: the step carries an empty descriptor.
 
 #### Solarize
 
 - Event: `Slrz` / `solarize`
-- Most Image command: `filter.stylize.solarize`
+- A.CBRN! Image command: `filter.stylize.solarize`
 
 No parameters: the step carries an empty descriptor.
 
 #### Trace Contour
 
 - Event: `TrcC` / `traceContour`
-- Most Image command: `filter.stylize.traceContour`
+- A.CBRN! Image command: `filter.stylize.traceContour`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -1945,7 +1945,7 @@ No parameters: the step carries an empty descriptor.
 #### Wind
 
 - Event: `Wnd ` / `wind`
-- Most Image command: `filter.stylize.wind`
+- A.CBRN! Image command: `filter.stylize.wind`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -1955,7 +1955,7 @@ No parameters: the step carries an empty descriptor.
 #### Tiles
 
 - Event: `Tls ` / `tiles`
-- Most Image command: `filter.stylize.tiles`
+- A.CBRN! Image command: `filter.stylize.tiles`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -1966,7 +1966,7 @@ No parameters: the step carries an empty descriptor.
 #### Color Halftone
 
 - Event: `ClrH` / `colorHalftone`
-- Most Image command: `filter.pixelate.colorHalftone`
+- A.CBRN! Image command: `filter.pixelate.colorHalftone`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -1979,21 +1979,21 @@ No parameters: the step carries an empty descriptor.
 #### Facet
 
 - Event: `Fct ` / `facet`
-- Most Image command: `filter.pixelate.facet`
+- A.CBRN! Image command: `filter.pixelate.facet`
 
 No parameters: the step carries an empty descriptor.
 
 #### Fragment
 
 - Event: `Frgm` / `fragment`
-- Most Image command: `filter.pixelate.fragment`
+- A.CBRN! Image command: `filter.pixelate.fragment`
 
 No parameters: the step carries an empty descriptor.
 
 #### Mezzotint
 
 - Event: `Mztn` / `mezzotint`
-- Most Image command: `filter.pixelate.mezzotint`
+- A.CBRN! Image command: `filter.pixelate.mezzotint`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -2002,7 +2002,7 @@ No parameters: the step carries an empty descriptor.
 #### Mosaic
 
 - Event: `Msc ` / `mosaic`
-- Most Image command: `filter.pixelate.mosaic`
+- A.CBRN! Image command: `filter.pixelate.mosaic`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -2011,7 +2011,7 @@ No parameters: the step carries an empty descriptor.
 #### Pointillize
 
 - Event: `Pntl` / `pointillize`
-- Most Image command: `filter.pixelate.pointillize`
+- A.CBRN! Image command: `filter.pixelate.pointillize`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -2019,12 +2019,12 @@ No parameters: the step carries an empty descriptor.
 
 ### Group E: Video, Other and matting filters and the direct Gradient Map / Replace Color adjustments
 
-All commands exist in Most Image. The two direct adjustments, classic Gradient Map and Lab-range Replace Color, are supported above; the remaining events below still need their `.atn` mappings. These direct adjustments are separate from adjustment layers.
+All commands exist in A.CBRN! Image. The two direct adjustments, classic Gradient Map and Lab-range Replace Color, are supported above; the remaining events below still need their `.atn` mappings. These direct adjustments are separate from adjustment layers.
 
 #### De-Interlace
 
 - Event: `Dntr` / `deInterlace`
-- Most Image command: `filter.video.deInterlace`
+- A.CBRN! Image command: `filter.video.deInterlace`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -2034,14 +2034,14 @@ All commands exist in Most Image. The two direct adjustments, classic Gradient M
 #### NTSC Colors
 
 - Event: `NTSC` (no string ID)
-- Most Image command: `filter.video.ntscColors`
+- A.CBRN! Image command: `filter.video.ntscColors`
 
 No parameters: the step carries an empty descriptor.
 
 #### HSB/HSL
 
 - Event: `HsbP` (no string ID)
-- Most Image command: `filter.other.hsbHsl`
+- A.CBRN! Image command: `filter.other.hsbHsl`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -2051,21 +2051,21 @@ No parameters: the step carries an empty descriptor.
 #### Remove Black Matte
 
 - Event: `RmvB` / `removeBlackMatte`
-- Most Image command: `layer.matting.removeBlackMatte`
+- A.CBRN! Image command: `layer.matting.removeBlackMatte`
 
 No parameters: the step carries an empty descriptor.
 
 #### Remove White Matte
 
 - Event: `RmvW` / `removeWhiteMatte`
-- Most Image command: `layer.matting.removeWhiteMatte`
+- A.CBRN! Image command: `layer.matting.removeWhiteMatte`
 
 No parameters: the step carries an empty descriptor.
 
 #### Average
 
 - Event: `Avrg` (no string ID)
-- Most Image command: `filter.blur.average`
+- A.CBRN! Image command: `filter.blur.average`
 - Measured with example values in a prepared document: the Value column shows what was sent and recorded, not a factory default (a step always carries the values the user set).
 
 No parameters: the step carries an empty descriptor.
@@ -2073,7 +2073,7 @@ No parameters: the step carries an empty descriptor.
 #### Custom
 
 - Event: `Cstm` / `custom`
-- Most Image command: `filter.other.custom`
+- A.CBRN! Image command: `filter.other.custom`
 - Measured with example values in a prepared document: the Value column shows what was sent and recorded, not a factory default (a step always carries the values the user set).
 
 | Key | String ID | Type | Unit | Example value | Allowed |
@@ -2089,7 +2089,7 @@ Steps recorded in an ordinary editing session. The values below were measured in
 #### Add to Selection (rectangle)
 
 - Event: `AddT` / `addTo`
-- Most Image command: `select.rect {"mode":"add"}`
+- A.CBRN! Image command: `select.rect {"mode":"add"}`
 - Shift-drag with the Rectangular Marquee.
 - Measured with example values in a prepared document: the Value column shows what was sent and recorded, not a factory default (a step always carries the values the user set).
 
@@ -2109,7 +2109,7 @@ Nested values as recorded (example values):
 #### Add to Selection (ellipse)
 
 - Event: `AddT` / `addTo`
-- Most Image command: `select.rect {"mode":"add","ellipse":true}`
+- A.CBRN! Image command: `select.rect {"mode":"add","ellipse":true}`
 - Same event with an `Elps` target and anti-aliasing.
 - Measured with example values in a prepared document: the Value column shows what was sent and recorded, not a factory default (a step always carries the values the user set).
 
@@ -2130,7 +2130,7 @@ Nested values as recorded (example values):
 #### Subtract from Selection
 
 - Event: `SbtF` / `subtractFrom`
-- Most Image command: `select.rect {"mode":"subtract"}`
+- A.CBRN! Image command: `select.rect {"mode":"subtract"}`
 - Measured with example values in a prepared document: the Value column shows what was sent and recorded, not a factory default (a step always carries the values the user set).
 
 | Key | String ID | Type | Unit | Example value | Allowed |
@@ -2149,7 +2149,7 @@ Nested values as recorded (example values):
 #### Intersect with Selection
 
 - Event: `IntW` / `interfaceWhite`
-- Most Image command: `select.rect {"mode":"intersect"}`
+- A.CBRN! Image command: `select.rect {"mode":"intersect"}`
 - Measured with example values in a prepared document: the Value column shows what was sent and recorded, not a factory default (a step always carries the values the user set).
 
 | Key | String ID | Type | Unit | Example value | Allowed |
@@ -2168,7 +2168,7 @@ Nested values as recorded (example values):
 #### Paste Into
 
 - Event: `PstI` / `pasteInto`
-- Most Image command: `edit.pasteSpecial.pasteInto`
+- A.CBRN! Image command: `edit.pasteSpecial.pasteInto`
 - Measured with example values in a prepared document: the Value column shows what was sent and recorded, not a factory default (a step always carries the values the user set).
 
 | Key | String ID | Type | Unit | Example value | Allowed |
@@ -2179,7 +2179,7 @@ Nested values as recorded (example values):
 #### Paste Outside
 
 - Event: `PstO` / `pasteOutside`
-- Most Image command: `edit.pasteSpecial.pasteOutside`
+- A.CBRN! Image command: `edit.pasteSpecial.pasteOutside`
 - Measured with example values in a prepared document: the Value column shows what was sent and recorded, not a factory default (a step always carries the values the user set).
 
 | Key | String ID | Type | Unit | Example value | Allowed |
@@ -2190,7 +2190,7 @@ Nested values as recorded (example values):
 #### Fade
 
 - Event: `Fade` / `fade`
-- Most Image command: `edit.fade`
+- A.CBRN! Image command: `edit.fade`
 - Recorded right after the step it fades.
 - Measured with example values in a prepared document: the Value column shows what was sent and recorded, not a factory default (a step always carries the values the user set).
 
@@ -2202,7 +2202,7 @@ Nested values as recorded (example values):
 #### Link Layers
 
 - Event: `` / `linkSelectedLayers`
-- Most Image command: `layer.linkLayers`
+- A.CBRN! Image command: `layer.linkLayers`
 - Measured with example values in a prepared document: the Value column shows what was sent and recorded, not a factory default (a step always carries the values the user set).
 
 | Key | String ID | Type | Unit | Example value | Allowed |
@@ -2212,7 +2212,7 @@ Nested values as recorded (example values):
 #### Distribute
 
 - Event: `Dstr` / `distort`
-- Most Image command: `layer.distribute.leftEdges (one command per edge)`
+- A.CBRN! Image command: `layer.distribute.leftEdges (one command per edge)`
 - `Usng` selects the edge or centre; one enum value per Distribute menu item.
 - Measured with example values in a prepared document: the Value column shows what was sent and recorded, not a factory default (a step always carries the values the user set).
 
@@ -2224,7 +2224,7 @@ Nested values as recorded (example values):
 #### Remove Layer Mask (older files)
 
 - Event: `RmvL` / `removeLayerMask`
-- Most Image command: `layer.layerMask.delete`
+- A.CBRN! Image command: `layer.layerMask.delete`
 - The reference application asks "Apply mask before deleting?" when this step plays without the apply choice; see the table for the key it records.
 - Measured with example values in a prepared document: the Value column shows what was sent and recorded, not a factory default (a step always carries the values the user set).
 
@@ -2233,14 +2233,14 @@ No parameters: the step carries an empty descriptor.
 #### Define Pattern
 
 - Event: `DfnP` / `definePattern`
-- Most Image command: `edit.definePattern`
+- A.CBRN! Image command: `edit.definePattern`
 
 No parameters: the step carries an empty descriptor.
 
 #### Merge Layers (older files)
 
 - Event: `MrgL` (no string ID)
-- Most Image command: `layer.mergeLayers`
+- A.CBRN! Image command: `layer.mergeLayers`
 
 No parameters: the step carries an empty descriptor.
 
@@ -2251,7 +2251,7 @@ Channel and colour steps. Trap was measured in a CMYK document (it only exists t
 #### Split Channels
 
 - Event: `SplC` / `splitChannels`
-- Most Image command: `channel.split`
+- A.CBRN! Image command: `channel.split`
 - Measured with example values in a prepared document: the Value column shows what was sent and recorded, not a factory default (a step always carries the values the user set).
 
 | Key | String ID | Type | Unit | Example value | Allowed |
@@ -2268,7 +2268,7 @@ Nested values as recorded (example values):
 #### Merge Spot Channel
 
 - Event: `MSpt` / `mergeSpotChannel`
-- Most Image command: `channel.mergeSpot`
+- A.CBRN! Image command: `channel.mergeSpot`
 - Measured with example values in a prepared document: the Value column shows what was sent and recorded, not a factory default (a step always carries the values the user set).
 
 No parameters: the step carries an empty descriptor.
@@ -2276,7 +2276,7 @@ No parameters: the step carries an empty descriptor.
 #### Trap
 
 - Event: `Trap` / `trap`
-- Most Image command: `image.trap`
+- A.CBRN! Image command: `image.trap`
 - Measured with example values in a prepared document: the Value column shows what was sent and recorded, not a factory default (a step always carries the values the user set).
 
 | Key | String ID | Type | Unit | Example value | Allowed |
@@ -2286,7 +2286,7 @@ No parameters: the step carries an empty descriptor.
 #### Match Color
 
 - Event: `` / `matchColor`
-- Most Image command: `image.adjustments.matchColor`
+- A.CBRN! Image command: `image.adjustments.matchColor`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -2302,21 +2302,21 @@ These events only have a string ID (no 4-character code). Steps recorded in newe
 #### Select > Focus Area
 
 - Event: `` / `focusMask`
-- Most Image command: `select.focusArea`
+- A.CBRN! Image command: `select.focusArea`
 
 No parameters: the step carries an empty descriptor.
 
 #### Remove Background (quick action)
 
 - Event: `` / `removeBackground`
-- Most Image command: `layer.removeBackground`
+- A.CBRN! Image command: `layer.removeBackground`
 
 No parameters: the step carries an empty descriptor.
 
 #### Select > Sky
 
 - Event: `` / `selectSky`
-- Most Image command: `select.sky`
+- A.CBRN! Image command: `select.sky`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -2325,7 +2325,7 @@ No parameters: the step carries an empty descriptor.
 #### Filter > Stylize > Oil Paint
 
 - Event: `` / `oilPaint`
-- Most Image command: `filter.stylize.oilPaint`
+- A.CBRN! Image command: `filter.stylize.oilPaint`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -2340,7 +2340,7 @@ No parameters: the step carries an empty descriptor.
 #### Filter > Sharpen > Smart Sharpen
 
 - Event: `` / `smartSharpen`
-- Most Image command: `filter.sharpen.smartSharpen`
+- A.CBRN! Image command: `filter.sharpen.smartSharpen`
 
 | Key | String ID | Type | Unit | Default | Allowed |
 |---|---|---|---|---|---|
@@ -2359,11 +2359,11 @@ their tables will be added once a recorded step was read.
 
 | Event | Why |
 |---|---|
-| Generative Fill (`syntheticFill`) | AI feature: in Most Image this goes through the shared AI layer; until then such steps stay kept steps. |
+| Generative Fill (`syntheticFill`) | AI feature: in A.CBRN! Image this goes through the shared AI layer; until then such steps stay kept steps. |
 
 ### Recorded under another event
 
-Some older events are no longer what the application records; Most Image already maps the current one:
+Some older events are no longer what the application records; A.CBRN! Image already maps the current one:
 Clear (recorded as Delete), Rasterize Type (`rasterizeLayer`), Convert to Profile (`convertToProfile`),
 Copy and Paste Layer Style (`copyEffects`, `pasteEffects`), Align (`align`), Rename Layer (Set of the
 layer's name), Deselect (Set of the selection to None). Steps recorded with Backlight, Fill Flash, Color

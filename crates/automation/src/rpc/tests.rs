@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 use super::*;
 
 fn session() -> Mutex<Headless> {
@@ -409,7 +409,7 @@ fn doc_place_reads_through_the_read_root_and_never_outside_it() {
     std::fs::remove_dir_all(base).unwrap();
 }
 
-/// A save or render never turns a file Most Image doesn't write (source, settings, notes)
+/// A save or render never turns a file A.CBRN! Image doesn't write (source, settings, notes)
 /// into image bytes, whatever `format` says; images and new files are written as before (#9439).
 #[test]
 fn workspace_writes_refuse_to_replace_a_file_that_is_not_an_image() {
@@ -724,7 +724,7 @@ fn doc_export_data_sets_judges_pixel_replacement_paths_like_apply() {
 fn workspace_psd_saves_embed_no_file_a_linked_smart_object_names() {
     use photocraft_engine::doc::{LayerContent, SmartSource};
 
-    // An image Most Image can open (other linked files are never embedded): an embedded copy
+    // An image A.CBRN! Image can open (other linked files are never embedded): an embedded copy
     // carries these exact bytes, while pixels written for the layer don't.
     let image = photocraft_codecs::Image::from_u8(8, 8, photocraft_codecs::ChannelLayout::Rgb, (0..192u8).collect()).unwrap();
     let marker = photocraft_codecs::encode(&image, photocraft_codecs::Format::Png, &Default::default()).unwrap();

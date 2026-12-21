@@ -1,4 +1,4 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 # MCP conventions
 
 ## Install and register
@@ -48,7 +48,7 @@ not put the CLI on `PATH`.
 
 ## Start a session
 
-Most Image follows the same conventions as FilmCraft #28. Start a headless session:
+A.CBRN! Image follows the same conventions as FilmCraft #28. Start a headless session:
 
 ```sh
 photocraft-cli mcp --automation-read-root /work/project --automation-write-root /work/project
@@ -61,7 +61,7 @@ described in [development.md](development.md). UI tools require a running deskto
 A client has the full rights of the roots it is given: it can read any file below the read
 root, and `doc_save`, `doc_export` and the export tools can create files anywhere below the
 write root. `doc_save` and `doc_export` replace an existing file only when its extension is an
-image or document format Most Image writes (PNG, JPEG, TIFF, PSD, PSB, .pcraft, OpenRaster,
+image or document format A.CBRN! Image writes (PNG, JPEG, TIFF, PSD, PSB, .pcraft, OpenRaster,
 PDF, …) or its bytes are an image; anything else (`src/main.rs`, `.env`) is refused and left
 untouched. The multi-file exports (layers, data sets) never replace a file. An agent reads
 text from documents (layer names, metadata) that may try to steer it, so prefer a dedicated
@@ -70,14 +70,14 @@ output folder as the write root over a whole project.
 Use absolute root paths in MCP client configurations, since a relative root is resolved from
 the client's launch directory. In bridge mode, configure roots on the **desktop app**; root
 flags on `photocraft-cli mcp --bridge` are rejected. Explicit `--control-token` and
-`--control-token-file` flags require `--bridge` (or `MOST_IMAGE_CONTROL_PORT`) and are mutually
-exclusive. Bridge credentials can also come from `MOST_IMAGE_CONTROL_TOKEN` or `MOST_IMAGE_CONTROL_TOKEN_FILE`.
+`--control-token-file` flags require `--bridge` (or `ACBRN_IMAGE_CONTROL_PORT`) and are mutually
+exclusive. Bridge credentials can also come from `ACBRN_IMAGE_CONTROL_TOKEN` or `ACBRN_IMAGE_CONTROL_TOKEN_FILE`.
 
 MCP and `serve` launch options (all but `--help`/`-h`) take one non-empty value each and cannot
 be repeated. Missing values, stray positional arguments and options for the wrong mode are
 usage errors (exit 2), reported on stderr before the server starts; stdout stays available for
 protocol messages. For `serve`, explicit credential flags require `--port` (or
-`MOST_IMAGE_CONTROL_PORT`); stdio needs no control token.
+`ACBRN_IMAGE_CONTROL_PORT`); stdio needs no control token.
 
 ## Tools and resources
 

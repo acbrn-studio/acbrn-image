@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 use egui::{Key, Modifiers, vec2};
 use egui_kittest::Harness;
 use serde_json::{Value, json};
@@ -189,7 +189,7 @@ fn field(h: &Harness<'_, PhotocraftApp>, id: u64, key: &str) -> Value {
     h.state().ui.dialogs.iter().find(|d| d.id == id).and_then(|d| d.fields.get(key).cloned()).unwrap_or(Value::Null)
 }
 
-/// Contents › Color… opens Most Image's Color Picker on the dialog's colour (as Photoshop's Fill
+/// Contents › Color… opens A.CBRN! Image's Color Picker on the dialog's colour (as Photoshop's Fill
 /// does), and its OK sets the Fill colour, not the foreground; Fill then fills with it.
 #[test]
 fn choosing_color_opens_the_color_picker() {

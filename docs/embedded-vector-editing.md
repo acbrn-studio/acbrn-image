@@ -1,9 +1,9 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 # Embedded vector smart-object editing
 
-Layer > Smart Objects > Edit Contents offers Most Vector editing for embedded SVG,
+Layer > Smart Objects > Edit Contents offers A.CBRN! Vector editing for embedded SVG,
 PDF-compatible AI, PDF and EPS, including payloads retained in PSD linked-layer tables.
-Choose Most Vector or a local executable. Most Image creates a private working copy in the original format;
+Choose A.CBRN! Vector or a local executable. A.CBRN! Image creates a private working copy in the original format;
 saving that file updates the original smart object when its parent is active and ready.
 Each accepted save is one undo step, including all shared instances. Placement, masks,
 filters and Undo/Redo remain in the existing smart-object transaction.
@@ -25,17 +25,17 @@ Native Adobe Photoshop/Illustrator Edit Contents acceptance remains unverified. 
 keeps that warning explicit. `updateSvg` only replaces SVG contents: it refuses an AI, PDF or
 EPS source, which only `updateVectorSource` saves back, in its own format.
 
-Native editing requires Most Vector and its adjacent vectorcraft-cli for bounded previews,
+Native editing requires A.CBRN! Vector and its adjacent vectorcraft-cli for bounded previews,
 even when another interactive editor is selected. The CLI runs headless in the background,
 restricted to a fresh private temporary read/write root per snapshot, separate from the
 interactive working directory. Open and export must both succeed, with cancellation and a
-60-second timeout. Each stable native save is validated before Most Image accepts it.
+60-second timeout. Each stable native save is validated before A.CBRN! Image accepts it.
 
-Foreign AI files ordinarily require Save As in Most Vector to protect the source. When Most Vector
-is the editor, Most Image regenerates only the private AI working copy with Most Vector editing
+Foreign AI files ordinarily require Save As in A.CBRN! Vector to protect the source. When A.CBRN! Vector
+is the editor, A.CBRN! Image regenerates only the private AI working copy with A.CBRN! Vector editing
 data before launching it, so ordinary Save can be used without changing that general protection.
 Illustrator and other editors get the original AI bytes. Merely opening the
-editor never updates the embedded original. Ordinary EPS Save needs the companion Most Vector
+editor never updates the embedded original. Ordinary EPS Save needs the companion A.CBRN! Vector
 EPS-save support; older editors may require exporting EPS to the opened private file.
 
 The PSD source-pixel frame is retained when PDF points differ from stored dimensions. The
@@ -43,31 +43,31 @@ native file retains its own geometry; the display preview fits the original plac
 Unsupported or oversized frames fail without changing the smart object.
 
 Desktop integration supports an explicitly selected executable. Linux discovery checks
-standard native locations and a user Flatpak deployment. On Linux, choosing Most Vector
+standard native locations and a user Flatpak deployment. On Linux, choosing A.CBRN! Vector
 uses the desktop's Open With chooser to launch the regular application;
-select Most Vector there. The writable document portal shares only the private working
-file. Working copies live in Most Image's private cache because its isolated /tmp cannot
-be exported. Ordinary Most Vector launches retain preferences and existing-window
-handoff instead of running a second payload inside Most Image's sandbox. Reusing tabs
-requires the installed Most Vector build's Linux single-instance support.
+select A.CBRN! Vector there. The writable document portal shares only the private working
+file. Working copies live in A.CBRN! Image's private cache because its isolated /tmp cannot
+be exported. Ordinary A.CBRN! Vector launches retain preferences and existing-window
+handoff instead of running a second payload inside A.CBRN! Image's sandbox. Reusing tabs
+requires the installed A.CBRN! Vector build's Linux single-instance support.
 
 Native AI/PDF/EPS previews still need vectorcraft-cli alongside the discovered
 executable. The local Flatpak runtime test granted read-only access to the test
-Most Vector build for that invocation. A sandboxed distribution must arrange access to
+A.CBRN! Vector build for that invocation. A sandboxed distribution must arrange access to
 its compatible converter; this source change adds no broad filesystem or host-process
 permissions and does not establish default Flatpak packaging acceptance. SVG editing
-through the portal does not require access to the Most Vector deployment. Explicit
+through the portal does not require access to the A.CBRN! Vector deployment. Explicit
 Other application executables retain their direct-launch behavior.
 
-On macOS, Most Vector discovery also checks `/Applications/Most Vector.app` and
-`~/Applications/Most Vector.app` and runs the bundle's executable directly. Other application
+On macOS, A.CBRN! Vector discovery also checks `/Applications/A.CBRN! Vector.app` and
+`~/Applications/A.CBRN! Vector.app` and runs the bundle's executable directly. Other application
 accepts an application bundle (`.app`): its Info.plist `CFBundleExecutable` must name an
 executable inside the bundle's `Contents/MacOS`. Bundles with the application identifier
-`com.grupomostmexico.mostvector` run directly with the working file as an argument, matching
+`com.acbrn.vector` run directly with the working file as an argument, matching
 automatic discovery; other bundles use `/usr/bin/open -a` for open-document events. Adobe Illustrator is
 offered when an `Adobe Illustrator*.app` is found in `/Applications` (at most one folder deep).
 AI/PDF/EPS previews look for `vectorcraft-cli` in the same bundle's `Contents/MacOS`, then in
-the other known locations; current Most Vector macOS packages ship the CLI as a separate
+the other known locations; current A.CBRN! Vector macOS packages ship the CLI as a separate
 download, so it must be placed there or installed beside a discovered executable. These paths
 are unit-tested on Linux with synthetic bundles. Windows and macOS runtime acceptance has not
 been performed. Browser and automation paths do not launch
@@ -122,24 +122,24 @@ append full artwork to the replay journal; document Undo/Redo remains available.
 ## Validation evidence
 
 Eight contributor-owned logo PSDs were tested through their visible nested AI vectors.
-A real Most Vector edit/save reached Most Image's native watcher and engine; child and
+A real A.CBRN! Vector edit/save reached A.CBRN! Image's native watcher and engine; child and
 parent Undo/Redo and PSD export/reopen preserved the changed vector. Original SHA256
 hashes were unchanged. This combines runtime editor/engine acceptance and separate UI
-wiring tests; it is not a claim of manual full Most Image GUI acceptance. Private artwork,
+wiring tests; it is not a claim of manual full A.CBRN! Image GUI acceptance. Private artwork,
 and private screenshots are excluded from this repository. The opt-in acceptance harness
 accepts local paths through environment variables; it contains no private artwork.
 
 ![Embedded-vector editor chooser](images/embedded-vector-editor-en.png)
 
 Earlier SVG-only Linux Flatpak GUI acceptance verified an editor save through the writable document
-portal reached Most Image's watcher, with an ordinary document opening as a second tab
-in the same Most Vector window. Both launch orders were checked.
+portal reached A.CBRN! Image's watcher, with an ordinary document opening as a second tab
+in the same A.CBRN! Vector window. Both launch orders were checked.
 
-![Regular and Most Image vector documents in one Most Vector window](images/embedded-vector-tabs-linux.png)
+![Regular and A.CBRN! Image vector documents in one A.CBRN! Vector window](images/embedded-vector-tabs-linux.png)
 
-Separate isolated Most Vector GUI tests saved AI, PDF and EPS back to the same paths
+Separate isolated A.CBRN! Vector GUI tests saved AI, PDF and EPS back to the same paths
 and opened a second document as another tab. The native-format watcher/engine test
-also passed inside Most Image's Flatpak runtime. These tests do not establish lossless
+also passed inside A.CBRN! Image's Flatpak runtime. These tests do not establish lossless
 Adobe compatibility or Windows/macOS acceptance.
 
 D-Bus tests cover

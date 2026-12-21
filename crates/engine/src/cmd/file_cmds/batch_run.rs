@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 use super::open::import_at_raw_ppi;
 use super::paths::{extension, file_name, join, list_files, list_images, read_file, stem, write_file};
 use super::processing::parse_steps;
@@ -165,13 +165,13 @@ pub(crate) fn process_tree(
 }
 
 /// The extension a batch output takes with Format "Same": the input's own, except for formats
-/// Most Image opens but can't write, camera raws above all (#5799: a folder of ARWs failed on
+/// A.CBRN! Image opens but can't write, camera raws above all (#5799: a folder of ARWs failed on
 /// every file), GIMP files (`gz` is the last extension of `.xcf.gz`), Photoshop templates and the
 /// codec formats without a writer in this build. Those are saved as PSD, the format Photoshop's
 /// Save As offers for a raw. An input whose file name has no extension (a dot in a folder name
 /// doesn't count) is saved as PNG.
 /// The format Batch's "Save in the same format" writes for `path`: its own, or PSD for a file
-/// Most Image only opens.
+/// A.CBRN! Image only opens.
 pub fn same_format(path: &str) -> String {
     const IMPORT_ONLY: &[&str] =
         &["pdn", "kra", "krz", "af", "afdesign", "afphoto", "afpub", "heic", "heif", "hif", "svg", "svgz", "cin", "pcx", "xpm", "xcf", "xcfgz", "gz", "psdt"];
@@ -189,7 +189,7 @@ fn same_format_takes_the_file_names_extension() {
     assert_eq!(same_format("/in/IMG_0001.HEIC"), "psd");
     assert_eq!(same_format("/in/logo.svg"), "psd");
     assert_eq!(same_format("/in/scan.cin"), "psd");
-    // Formats Most Image opens and does not write are saved as PSD.
+    // Formats A.CBRN! Image opens and does not write are saved as PSD.
     for name in ["/in/scan.dcm", "/in/scan.DICOM", "/in/scan.dc3", "/in/page.xcf", "/in/page.xcf.gz", "/in/page.xcfgz", "/in/card.psdt"] {
         assert_eq!(same_format(name), "psd", "{name}");
     }
@@ -910,7 +910,7 @@ pub(super) fn batch(s: &mut Session, p: &Value) -> Result<Value> {
                     .unwrap_or_default();
                 let encode_format = if format == "same" { same_format(&source_path) } else { format.trim_start_matches('.').to_ascii_lowercase() };
                 // Save and Close writes over the source, so its bytes must be the source's own
-                // format: a source Most Image reads but saves as PSD (Cineon, whose extension has
+                // format: a source A.CBRN! Image reads but saves as PSD (Cineon, whose extension has
                 // a writer elsewhere) would otherwise get PSD bytes under its own name.
                 if save_and_close
                     && !extension(out).is_some_and(|ext| {

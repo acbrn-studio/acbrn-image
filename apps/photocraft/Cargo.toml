@@ -1,11 +1,11 @@
-# Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 [package]
 name = "photocraft"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-default-run = "most-image"
-description = "Most Image: an open-source, native image editor"
+default-run = "acbrn-image"
+description = "A.CBRN! Image: an open-source, native image editor"
 build = "build.rs"
 
 [features]
@@ -121,7 +121,7 @@ name = "mac_menu_appkit"
 harness = false
 
 [build-dependencies]
-# Icon + VERSIONINFO for most-image.exe; build.rs only uses it when targeting Windows.
+# Icon + VERSIONINFO for acbrn-image.exe; build.rs only uses it when targeting Windows.
 winresource = "0.1"
 
 [dev-dependencies]
@@ -129,5 +129,5 @@ winresource = "0.1"
 base64 = "=0.22.1"
 
 [[bin]]
-name = "most-image"
+name = "acbrn-image"
 path = "src/main.rs"

@@ -3,12 +3,12 @@
   <?ifndef HasCraftFontLicences ?>
   <?define HasCraftFontLicences=0 ?>
   <?endif?>
-  <Package Name="Most Image" Manufacturer="Grupo MOST" Version="$(var.Version)" UpgradeCode="D9660F32-2D0A-4ABE-B73D-17BE25F1542C" Scope="perUserOrMachine" Compressed="yes" Language="1033">
-    <SummaryInformation Description="Most Image image editor" Manufacturer="Grupo MOST" />
+  <Package Name="A.CBRN! Image" Manufacturer="A.CBRN! Creative Studio" Version="$(var.Version)" UpgradeCode="D9660F32-2D0A-4ABE-B73D-17BE25F1542C" Scope="perUserOrMachine" Compressed="yes" Language="1033">
+    <SummaryInformation Description="A.CBRN! Image image editor" Manufacturer="A.CBRN! Creative Studio" />
     <?include $(sys.SOURCEFILEDIR)install-policy.wxi?>
     <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
          (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
-    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of Most Image is already installed." />
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of A.CBRN! Image is already installed." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
     <!-- MSI caches this icon using its Id as the filename. Advertised shortcuts to an
@@ -17,15 +17,15 @@
     <Property Id="ARPPRODUCTICON" Value="PhotocraftIcon.exe" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
-      <Directory Id="CraftSuiteFolder" Name="Grupo MOST">
-        <Directory Id="INSTALLFOLDER" Name="Most Image" />
+      <Directory Id="CraftSuiteFolder" Name="A.CBRN! Creative Studio">
+        <Directory Id="INSTALLFOLDER" Name="A.CBRN! Image" />
       </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
 
     <!-- An upgrade installs where the user put the previous version (written by PhotocraftApp). -->
 
-    <Feature Id="Main" Title="Most Image" Level="1">
+    <Feature Id="Main" Title="A.CBRN! Image" Level="1">
       <?if $(var.HasCraftFontLicences) = 1 ?>
       <ComponentGroupRef Id="CraftFontLicences" />
       <?endif?>
@@ -45,12 +45,12 @@
     <WixVariable Id="WixUIDialogBmp" Value="$(var.DialogBmp)" />
 
     <!-- The full version (Version is numeric, so it drops a pre-release tag), shown on the wizard's
-         pages through most-image.en-us.wxl. -->
+         pages through acbrn-image.en-us.wxl. -->
     <Property Id="PhotocraftVersion" Value="$(var.DisplayVersion)" />
 
     <!-- Finish page: say where to find the app, and offer to start it (ticked by default). -->
-    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="Most Image $(var.DisplayVersion) is installed. You can start it any time from the Start menu." />
-    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch Most Image" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="A.CBRN! Image $(var.DisplayVersion) is installed. You can start it any time from the Start menu." />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch A.CBRN! Image" />
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
     <Property Id="WixShellExecTarget" Value="[#PhotocraftExe]" />
     <!-- Runs in the wizard's own (unelevated) process, so the app starts as the user, not as admin. -->
@@ -65,13 +65,13 @@
     <?endif?>
     <ComponentGroup Id="PhotocraftFiles" Directory="INSTALLFOLDER">
       <Component Id="PhotocraftApp" Guid="A6DE41B7-A80F-4C59-A17E-BB68065BF67E">
-        <File Id="PhotocraftExe" Source="$(var.BinDir)\most-image.exe" KeyPath="yes">
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="Most Image" Description="Most Image image editor" WorkingDirectory="INSTALLFOLDER" Advertise="yes" Icon="PhotocraftIcon.exe" IconIndex="0" />
+        <File Id="PhotocraftExe" Source="$(var.BinDir)\acbrn-image.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="A.CBRN! Image" Description="A.CBRN! Image image editor" WorkingDirectory="INSTALLFOLDER" Advertise="yes" Icon="PhotocraftIcon.exe" IconIndex="0" />
         </File>
 
-        <!-- .pcraft: Most Image's own format; Most Image is its default app. -->
-        <ProgId Id="Photocraft.Document" Description="Most Image Document" Icon="PhotocraftExe" IconIndex="0">
-          <Extension Id="pcraft" ContentType="application/x-most-image">
+        <!-- .pcraft: A.CBRN! Image's own format; A.CBRN! Image is its default app. -->
+        <ProgId Id="Photocraft.Document" Description="A.CBRN! Image Document" Icon="PhotocraftExe" IconIndex="0">
+          <Extension Id="pcraft" ContentType="application/x-acbrn-image">
             <Verb Id="open" Command="Open" TargetFile="PhotocraftExe" Argument="&quot;%1&quot;" />
           </Extension>
         </ProgId>
@@ -101,36 +101,36 @@
         <RegistryValue Root="HKMU" Key="Software\Classes\.qoi\OpenWithProgids" Name="Photocraft.Image" Value="" Type="string" />
         <RegistryValue Root="HKMU" Key="Software\Classes\.ico\OpenWithProgids" Name="Photocraft.Image" Value="" Type="string" />
 
-        <!-- "Open with" app list and the Run dialog (Win+R "most-image"). -->
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe" Name="FriendlyAppName" Value="Most Image" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\shell\open\command" Value="&quot;[#PhotocraftExe]&quot; &quot;%1&quot;" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".pcraft" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".psd" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".psb" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".pdn" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".ora" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".kra" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".krz" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".png" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".jpg" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".jpeg" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".tif" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".tiff" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".webp" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".gif" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".bmp" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".tga" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".exr" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".hdr" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".avif" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".qoi" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\most-image.exe\SupportedTypes" Name=".ico" Value="" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\most-image.exe" Value="[#PhotocraftExe]" Type="string" />
-        <RegistryValue Root="HKMU" Key="Software\Most Image" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
+        <!-- "Open with" app list and the Run dialog (Win+R "acbrn-image"). -->
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe" Name="FriendlyAppName" Value="A.CBRN! Image" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\shell\open\command" Value="&quot;[#PhotocraftExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".pcraft" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".psd" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".psb" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".pdn" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".ora" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".kra" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".krz" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".png" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".jpg" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".jpeg" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".tif" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".tiff" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".webp" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".gif" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".bmp" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".tga" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".exr" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".hdr" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".avif" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".qoi" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\acbrn-image.exe\SupportedTypes" Name=".ico" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\acbrn-image.exe" Value="[#PhotocraftExe]" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\A.CBRN! Image" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
       </Component>
 
       <Component Id="PhotocraftCli">
-        <File Id="PhotocraftCliExe" Source="$(var.BinDir)\most-image-cli.exe" KeyPath="yes" />
+        <File Id="PhotocraftCliExe" Source="$(var.BinDir)\acbrn-image-cli.exe" KeyPath="yes" />
       </Component>
     </ComponentGroup>
   </Fragment>

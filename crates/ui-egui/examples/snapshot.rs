@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
-//! Render the full Most Image UI offscreen (no window, no focus stealing) and save a PNG.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+//! Render the full A.CBRN! Image UI offscreen (no window, no focus stealing) and save a PNG.
 //!
 //! ```sh
 //! cargo run --release -p photocraft-ui-egui --example snapshot -- \
@@ -92,7 +92,7 @@ fn main() {
                 app.session.updates.status = photocraft_engine::updates_cmds::Status::Available {
                     release: photocraft_engine::updates_cmds::Release {
                         version: "99.0.0".into(),
-                        url: "https://github.com/mapachstudio/most-image/releases/tag/v99.0.0".into(),
+                        url: "https://github.com/acbrn-studio/acbrn-image/releases/tag/v99.0.0".into(),
                     },
                 };
             }

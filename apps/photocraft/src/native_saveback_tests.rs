@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Opt-in local acceptance. All artwork paths come from the test environment; originals are read-only.
 
 use super::{native, vector_conversion};
@@ -12,7 +12,7 @@ use std::process::{Command, Stdio};
 use std::sync::{Arc, mpsc};
 use std::time::{Duration, Instant};
 
-/// Exercise the real CLI's same-format Save, the native watcher and Most Image's transaction.
+/// Exercise the real CLI's same-format Save, the native watcher and A.CBRN! Image's transaction.
 #[test]
 #[ignore = "set VECTORCRAFT_TEST_EDITOR and optionally PHOTO_NATIVE_LOGO_PSD/PHOTO_NATIVE_CONTAINER"]
 #[allow(clippy::cognitive_complexity, reason = "one opt-in walk through a real editor, step by step")]

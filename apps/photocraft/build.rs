@@ -1,14 +1,14 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
-//! Windows only: embed the app icon and version info (VERSIONINFO) into `most-image.exe`.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+//! Windows only: embed the app icon and version info (VERSIONINFO) into `acbrn-image.exe`.
 //!
 //! On every other target this does nothing. A missing resource compiler is a warning, so a
-//! cross-compile from macOS or Linux still links, unless `MOST_IMAGE_REQUIRE_WINRES=1` (set by the
+//! cross-compile from macOS or Linux still links, unless `ACBRN_IMAGE_REQUIRE_WINRES=1` (set by the
 //! release workflow) turns it into an error.
 
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
-    println!("cargo:rerun-if-changed=../../assets/app-icon/most-image.ico");
-    println!("cargo:rerun-if-env-changed=MOST_IMAGE_REQUIRE_WINRES");
+    println!("cargo:rerun-if-changed=../../assets/app-icon/acbrn-image.ico");
+    println!("cargo:rerun-if-env-changed=ACBRN_IMAGE_REQUIRE_WINRES");
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
         return;
     }
@@ -21,17 +21,17 @@ fn main() {
         println!("cargo:rustc-link-arg-bins=delayimp.lib");
     }
     let mut res = winresource::WindowsResource::new();
-    res.set_icon("../../assets/app-icon/most-image.ico")
-        .set("ProductName", "Most Image")
-        .set("FileDescription", "Most Image image editor")
-        .set("CompanyName", "Grupo MOST")
-        .set("LegalCopyright", "Copyright (c) the PhotoCraft authors; modificaciones Copyright (c) 2026 Grupo MOST. MIT OR Apache-2.0.")
-        .set("OriginalFilename", "most-image.exe")
+    res.set_icon("../../assets/app-icon/acbrn-image.ico")
+        .set("ProductName", "A.CBRN! Image")
+        .set("FileDescription", "A.CBRN! Image image editor")
+        .set("CompanyName", "A.CBRN! Creative Studio")
+        .set("LegalCopyright", "Copyright (c) the PhotoCraft authors; modificaciones Copyright (c) 2026 A.CBRN! Creative Studio. MIT OR Apache-2.0.")
+        .set("OriginalFilename", "acbrn-image.exe")
         .set("InternalName", "photocraft");
     if let Err(e) = res.compile() {
-        if std::env::var_os("MOST_IMAGE_REQUIRE_WINRES").is_some() {
+        if std::env::var_os("ACBRN_IMAGE_REQUIRE_WINRES").is_some() {
             panic!("embedding Windows resources failed: {e}");
         }
-        println!("cargo:warning=most-image.exe built without icon/version resources: {e}");
+        println!("cargo:warning=acbrn-image.exe built without icon/version resources: {e}");
     }
 }

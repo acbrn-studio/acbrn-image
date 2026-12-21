@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Opt-in benchmark of the adaptive production path against the frozen original.
 use super::tests::{apply_reference, source};
 use crate::FilterParams;
@@ -10,10 +10,10 @@ use std::time::Instant;
 #[ignore = "adaptive large-radius full-operation quality and performance; run alone"]
 fn unsharp_fft_performance() {
     let number = |name: &str, default| std::env::var(name).ok().and_then(|v| v.parse::<i32>().ok()).unwrap_or(default);
-    let (w, h) = (number("MOST_IMAGE_UNSHARP_WIDTH", 1920), number("MOST_IMAGE_UNSHARP_HEIGHT", 1080));
-    let reps = number("MOST_IMAGE_UNSHARP_REPS", 3);
+    let (w, h) = (number("ACBRN_IMAGE_UNSHARP_WIDTH", 1920), number("ACBRN_IMAGE_UNSHARP_HEIGHT", 1080));
+    let reps = number("ACBRN_IMAGE_UNSHARP_REPS", 3);
     assert!((1..=8192).contains(&w) && (1..=8192).contains(&h) && (1..=5).contains(&reps));
-    let depth = match number("MOST_IMAGE_UNSHARP_DEPTH", 8) {
+    let depth = match number("ACBRN_IMAGE_UNSHARP_DEPTH", 8) {
         8 => SampleType::U8,
         16 => SampleType::U16,
         32 => SampleType::F32,
@@ -21,7 +21,7 @@ fn unsharp_fft_performance() {
     };
     let area = Rect::new(0, 0, w, h);
     let surface = source(area, PixelFormat::new(ColorMode::Rgb, depth, true));
-    let cases = std::env::var("MOST_IMAGE_UNSHARP_CASES").unwrap_or_else(|_| "100:150:0,300:150:0,500:150:8".into());
+    let cases = std::env::var("ACBRN_IMAGE_UNSHARP_CASES").unwrap_or_else(|_| "100:150:0,300:150:0,500:150:8".into());
     for case in cases.split(',') {
         let v: Vec<f32> = case.split(':').map(|v| v.parse().unwrap()).collect();
         let (radius, amount, threshold) = (v[0], v[1], v[2]);
@@ -73,7 +73,7 @@ fn unsharp_fft_performance() {
         };
         println!(
             "{}",
-            serde_json::json!({"experiment":"adaptive FFT same Gaussian, changed summation","width":w,"height":h,"depth":number("MOST_IMAGE_UNSHARP_DEPTH",8),"radius":radius,"amount":amount,"threshold":threshold,"before_ms":before,"after_ms":after,"before_median_ms":median(&before),"after_median_ms":median(&after),"speedup":median(&before)/median(&after),"max_error":max_error,"mean_error":sum_error/(w as f64*h as f64*4.0),"changed_samples":changed})
+            serde_json::json!({"experiment":"adaptive FFT same Gaussian, changed summation","width":w,"height":h,"depth":number("ACBRN_IMAGE_UNSHARP_DEPTH",8),"radius":radius,"amount":amount,"threshold":threshold,"before_ms":before,"after_ms":after,"before_median_ms":median(&before),"after_median_ms":median(&after),"speedup":median(&before)/median(&after),"max_error":max_error,"mean_error":sum_error/(w as f64*h as f64*4.0),"changed_samples":changed})
         );
     }
 }

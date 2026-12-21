@@ -1,7 +1,7 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 ---
 title: Adjust colors without changing your pixels
-description: Add a Curves, Levels or other adjustment layer in Most Image so you can change or switch it off later.
+description: Add a Curves, Levels or other adjustment layer in A.CBRN! Image so you can change or switch it off later.
 order: 20
 verified: 0.8.2
 ---

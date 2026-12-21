@@ -1,17 +1,17 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 ---
 title: Getting started
-description: Install Most Image and open your first image.
+description: Install A.CBRN! Image and open your first image.
 order: 10
 verified: 0.8.2
 ---
 
-Install Most Image, then open an image with **File › Open…**. The panels you use most are **Layers**, **Properties** and **History**.
+Install A.CBRN! Image, then open an image with **File › Open…**. The panels you use most are **Layers**, **Properties** and **History**.
 
-1. [Install Most Image](install.md).
-2. Start Most Image and choose **File › Open…**. To start from nothing, choose **File › New…** and click **Create**.
+1. [Install A.CBRN! Image](install.md).
+2. Start A.CBRN! Image and choose **File › Open…**. To start from nothing, choose **File › New…** and click **Create**.
 3. Pick the **Horizontal Type Tool**, a selection tool or an adjustment, and work on the image. Every step is listed in the **History** panel and can be undone.
-4. Keep your layers with **File › Save As…** (PSD or Most Image), or make a flat copy with **File › Export › Export As…**.
+4. Keep your layers with **File › Save As…** (PSD or A.CBRN! Image), or make a flat copy with **File › Export › Export As…**.
 
 The guides walk through each of these:
 

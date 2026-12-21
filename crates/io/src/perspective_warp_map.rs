@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Perspective Warp smart filters (`Fltr` class `perspectiveWarpTransform`).
 //!
 //! Layout as Photoshop writes it (checked by applying Edit › Perspective Warp to a smart object
@@ -18,7 +18,7 @@
 //! Each quad is one plane of `layer.smartObjects.perspectiveWarp`: `src` = the quad's
 //! `vertices`, `dst` = its `warpedVertices`, in the stored corner order. Quads that share a vertex
 //! share the corner, which the engine links. The item is kept as a template ([`TEMPLATE_KEY`]) so
-//! the keys Most Image does not model go back unchanged, with only the vertices and quads
+//! the keys A.CBRN! Image does not model go back unchanged, with only the vertices and quads
 //! rewritten from the edited planes. Anything inconsistent (an index out of range, mismatched
 //! vertex counts, a non-finite or degenerate quad) stays an opaque [`super::UNSUPPORTED_FILTER`].
 

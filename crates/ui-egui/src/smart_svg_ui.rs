@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Explicit desktop SVG editor selection and bounded, undoable Smart Object save-back.
 
 use base64::Engine as _;
@@ -15,7 +15,7 @@ const MAX_SVG_BYTES: usize = 16 * 1024 * 1024;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Editor {
-    MostVector,
+    AcbrnVector,
     Illustrator,
     Program,
     Internal,
@@ -94,7 +94,7 @@ pub(crate) fn intercept(app: &mut PhotocraftApp, id: &str, params: &Value) -> Op
         return None;
     }
     let doc = st.doc.id;
-    // Contents already open in Most Image's own editor: the engine switches to that document.
+    // Contents already open in A.CBRN! Image's own editor: the engine switches to that document.
     if app.session.smart_links.iter().any(|link| link.parent == doc && link.contents_id == smart.contents_id) {
         return None;
     }
@@ -125,7 +125,7 @@ pub(crate) fn intercept(app: &mut PhotocraftApp, id: &str, params: &Value) -> Op
         let contents_id = exported.get("contentsId").filter(|v| !v.is_null()).cloned().ok_or("The Smart Object identity is missing")?;
         app.smart_svg.pending = Some(Pending {
             target: Target { doc, layer, contents_id, fingerprint, svg: Arc::new(svg), extension, size },
-            editor: Editor::MostVector,
+            editor: Editor::AcbrnVector,
             program: None,
         });
         Ok(json!({"deferred": true}))
@@ -188,7 +188,7 @@ fn confirm(app: &mut PhotocraftApp) -> Result<Value, String> {
         return Err("Close a document or stop an SVG editor session before starting another (limit: 8)".into());
     }
     let editor = match pending.editor {
-        Editor::MostVector => ExternalSvgEditor::MostVector,
+        Editor::AcbrnVector => ExternalSvgEditor::AcbrnVector,
         Editor::Illustrator => ExternalSvgEditor::Illustrator,
         Editor::Program => ExternalSvgEditor::Program(pending.program.ok_or("Choose an editor executable first")?),
         Editor::Internal => return Err("Invalid SVG editor choice".into()),
@@ -282,10 +282,10 @@ pub(crate) fn show(app: &mut PhotocraftApp, ctx: &egui::Context) {
             ));
         }
         for (choice, label) in [
-            (Editor::MostVector, "Most Vector"),
+            (Editor::AcbrnVector, "A.CBRN! Vector"),
             (Editor::Illustrator, "Adobe Illustrator"),
             (Editor::Program, "Other application"),
-            (Editor::Internal, "Most Image (internal editor)"),
+            (Editor::Internal, "A.CBRN! Image (internal editor)"),
         ] {
             // The desktop shell discovers Illustrator installations only on Windows and macOS.
             if choice == Editor::Illustrator && !cfg!(any(windows, target_os = "macos")) {
@@ -304,9 +304,9 @@ pub(crate) fn show(app: &mut PhotocraftApp, ctx: &egui::Context) {
         ui.add_space(8.0);
         ui.label(
             egui::RichText::new(tr(if pending.target.extension == "svg" {
-                "Save to the opened SVG file. Each saved change becomes one undo step in Most Image."
+                "Save to the opened SVG file. Each saved change becomes one undo step in A.CBRN! Image."
             } else {
-                "Save to the opened original-format file. Each saved change becomes one undo step in Most Image."
+                "Save to the opened original-format file. Each saved change becomes one undo step in A.CBRN! Image."
             }))
             .small()
             .color(tokens.text_dim),

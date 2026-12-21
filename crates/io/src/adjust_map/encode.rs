@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 use photocraft_doc::adjust::{CurvePoint, HueRange, LevelsChannel, LutFormat, LutSource, ToneSpace, curve_map_outputs};
 use photocraft_psd::descriptor::{Descriptor, Id, UnicodeString, Value, VersionedDescriptor};
 
@@ -129,7 +129,7 @@ pub(super) fn color_lookup(name: &str, lut: Option<&[f32]>, size: u32, dither: b
     let n = size as usize;
     let cube = lut.zip(photocraft_doc::adjust::lut3d_len(size)).and_then(|(table, len)| table.get(..len)).filter(|_| n <= 256);
     // Like Photoshop, embed the LUT file as loaded, in its own format; a table made or
-    // changed in Most Image is written as `.cube`, named to match.
+    // changed in A.CBRN! Image is written as `.cube`, named to match.
     let (format, data, name, dither) = match cube {
         Some(cube) => match lut_source_for(source, cube, n) {
             Some(src) => (src.format, src.bytes.to_vec(), name.to_string(), dither),

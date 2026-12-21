@@ -1,12 +1,12 @@
 <#
 .SYNOPSIS
-  Build, sign and package Most Image for Windows.
+  Build, sign and package A.CBRN! Image for Windows.
 
 .DESCRIPTION
   Produces, in $env:DIST (default: dist/release):
-    most-image-<version>-windows-<arch>.msi            installer (WiX v5, per-user by default, per-machine optional)
-    most-image-<version>-windows-<arch>-portable.zip   most-image.exe + most-image-cli.exe + portable.txt
-    most-image-<version>-windows-<arch>-symbols.zip    most-image.pdb + photocraft_cli.pdb (optional, for profilers)
+    acbrn-image-<version>-windows-<arch>.msi            installer (WiX v5, per-user by default, per-machine optional)
+    acbrn-image-<version>-windows-<arch>-portable.zip   acbrn-image.exe + acbrn-image-cli.exe + portable.txt
+    acbrn-image-<version>-windows-<arch>-symbols.zip    acbrn-image.pdb + photocraft_cli.pdb (optional, for profilers)
 
   The binaries link the C runtime statically (+crt-static), so neither the MSI nor the portable
   zip needs the Visual C++ redistributable. Signing is delegated to sign.ps1 (skipped with a
@@ -35,7 +35,7 @@ function Invoke-Native([string] $What, [scriptblock] $Block) {
 }
 
 # The version lives in one place: [workspace.package] version in the root Cargo.toml.
-$Version = $env:MOST_IMAGE_VERSION
+$Version = $env:ACBRN_IMAGE_VERSION
 if (-not $Version) {
   $inPkg = $false
   foreach ($line in Get-Content (Join-Path $Root 'Cargo.toml')) {
@@ -52,10 +52,10 @@ $Dist = if ($env:DIST) { $env:DIST } else { Join-Path $Root 'dist\release' }
 $TargetDir = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { Join-Path $Root 'target' }
 New-Item -ItemType Directory -Force -Path $Dist | Out-Null
 
-if (-not $env:MOST_IMAGE_BUILD_SHA) { $env:MOST_IMAGE_BUILD_SHA = (git -C $Root rev-parse HEAD 2>$null) }
-if (-not $env:MOST_IMAGE_BUILD_DATE) { $env:MOST_IMAGE_BUILD_DATE = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd') }
+if (-not $env:ACBRN_IMAGE_BUILD_SHA) { $env:ACBRN_IMAGE_BUILD_SHA = (git -C $Root rev-parse HEAD 2>$null) }
+if (-not $env:ACBRN_IMAGE_BUILD_DATE) { $env:ACBRN_IMAGE_BUILD_DATE = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd') }
 
-Write-Output "Most Image $Version for Windows $Arch ($Target)"
+Write-Output "A.CBRN! Image $Version for Windows $Arch ($Target)"
 
 if (-not $SkipBuild) {
   # Static CRT: no VC++ redistributable needed. Scoped to the target so host build scripts and
@@ -63,7 +63,7 @@ if (-not $SkipBuild) {
   $flagVar = 'CARGO_TARGET_' + ($Target.ToUpper() -replace '-', '_') + '_RUSTFLAGS'
   [Environment]::SetEnvironmentVariable($flagVar, '-C target-feature=+crt-static')
   # Fail the build (rather than warn) if the icon/VERSIONINFO can't be embedded.
-  $env:MOST_IMAGE_REQUIRE_WINRES = '1'
+  $env:ACBRN_IMAGE_REQUIRE_WINRES = '1'
   Invoke-Native "cargo build ($Target)" { cargo build --release --locked -p photocraft -p photocraft-cli --features heif --target $Target }
 }
 
@@ -79,7 +79,7 @@ function Get-PeHeader([string] $Path) {
   return @{ Machine = [BitConverter]::ToUInt16($bytes, $pe + 4); Subsystem = [BitConverter]::ToUInt16($bytes, $pe + 0x5C) }
 }
 $Machine = switch ($Arch) { 'x64' { 0x8664 } 'x86' { 0x14C } 'arm64' { 0xAA64 } }
-foreach ($check in @(@('most-image.exe', 2), @('most-image-cli.exe', 3))) {
+foreach ($check in @(@('acbrn-image.exe', 2), @('acbrn-image-cli.exe', 3))) {
   $h = Get-PeHeader (Join-Path $Bin $check[0])
   if ($h.Machine -ne $Machine) { throw "$($check[0]) is for machine 0x$('{0:X}' -f $h.Machine), expected 0x$('{0:X}' -f $Machine) ($Arch)" }
   if ($h.Subsystem -ne $check[1]) { throw "$($check[0]) has PE subsystem $($h.Subsystem), expected $($check[1])" }
@@ -88,9 +88,9 @@ foreach ($check in @(@('most-image.exe', 2), @('most-image-cli.exe', 3))) {
 $Stage = Join-Path $TargetDir "windows-package\$Arch"
 Remove-Item -Recurse -Force $Stage -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $Stage | Out-Null
-Copy-Item (Join-Path $Bin 'most-image.exe'), (Join-Path $Bin 'most-image-cli.exe') $Stage
+Copy-Item (Join-Path $Bin 'acbrn-image.exe'), (Join-Path $Bin 'acbrn-image-cli.exe') $Stage
 
-& (Join-Path $PSScriptRoot 'sign.ps1') (Join-Path $Stage 'most-image.exe') (Join-Path $Stage 'most-image-cli.exe')
+& (Join-Path $PSScriptRoot 'sign.ps1') (Join-Path $Stage 'acbrn-image.exe') (Join-Path $Stage 'acbrn-image-cli.exe')
 
 # ---- font notices for the MSI ------------------------------------------------------------------
 # The portable ZIP already carries these notices; stage the complete files before MSI creation too.
@@ -108,7 +108,7 @@ if ($env:CRAFT_FONTS_DIR) {
 # ---- end font notices for the MSI --------------------------------------------------------------
 
 # ---- MSI ---------------------------------------------------------------------------------------
-# The setup wizard's art, drawn here from the app icon so the MSI shows Most Image rather than
+# The setup wizard's art, drawn here from the app icon so the MSI shows A.CBRN! Image rather than
 # WiX's stock bitmaps: a 493x58 banner across the top of the inner pages (the page title is drawn
 # over its left side, so that stays white) and a 493x312 backdrop for the Welcome and Finish pages
 # (their text sits on the right; the left 164 px are ours). Both must be 24-bit BMPs.
@@ -143,15 +143,15 @@ function New-InstallerArt([string] $IconPng, [string] $BannerOut, [string] $Dial
 }
 $Banner = Join-Path $Stage 'installer-banner.bmp'
 $Dialog = Join-Path $Stage 'installer-dialog.bmp'
-New-InstallerArt (Join-Path $Root 'assets\app-icon\hicolor\256x256\apps\com.grupomostmexico.mostimage.png') $Banner $Dialog
+New-InstallerArt (Join-Path $Root 'assets\app-icon\hicolor\256x256\apps\com.acbrn.image.png') $Banner $Dialog
 
-$Msi = Join-Path $Dist "most-image-$Version-windows-$Arch.msi"
+$Msi = Join-Path $Dist "acbrn-image-$Version-windows-$Arch.msi"
 & (Join-Path $PSScriptRoot 'check-icons.ps1')
 Invoke-Native 'wix build' {
-  wix build (Join-Path $PSScriptRoot 'most-image.wxs') -arch $Arch `
+  wix build (Join-Path $PSScriptRoot 'acbrn-image.wxs') -arch $Arch `
     -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext `
-    -culture en-US -loc (Join-Path $PSScriptRoot 'most-image.en-us.wxl') `
-    -d "Version=$MsiVersion" -d "DisplayVersion=$Version" -d "BinDir=$Stage" -d "IconPath=$(Join-Path $Root 'assets\app-icon\most-image.ico')" `
+    -culture en-US -loc (Join-Path $PSScriptRoot 'acbrn-image.en-us.wxl') `
+    -d "Version=$MsiVersion" -d "DisplayVersion=$Version" -d "BinDir=$Stage" -d "IconPath=$(Join-Path $Root 'assets\app-icon\acbrn-image.ico')" `
     -d "BannerBmp=$Banner" -d "DialogBmp=$Dialog" `
     -d "DocsDir=$Docs" -d "HasCraftFontLicences=$HasCraftFontLicences" `
     -o $Msi
@@ -167,7 +167,7 @@ Remove-Item -Force -ErrorAction SilentlyContinue ([IO.Path]::ChangeExtension($Ms
 & (Join-Path $PSScriptRoot 'sign.ps1') $Msi
 
 # ---- portable zip ------------------------------------------------------------------------------
-$Portable = Join-Path $TargetDir "windows-package\most-image-$Version-windows-$Arch-portable"
+$Portable = Join-Path $TargetDir "windows-package\acbrn-image-$Version-windows-$Arch-portable"
 Remove-Item -Recurse -Force $Portable -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $Portable | Out-Null
 Copy-Item (Join-Path $Stage '*.exe') $Portable
@@ -183,40 +183,40 @@ if ($env:CRAFT_FONTS_DIR) {
     if (Test-Path $lic) { Copy-Item $lic (Join-Path $Portable "OFL-$($_.Name).txt") }
   }
 }
-# portable.txt beside most-image.exe switches on portable mode: settings, presets and recovery
-# files go to Most ImageData\ next to the exe instead of %APPDATA% (#228; see app_dirs.rs).
+# portable.txt beside acbrn-image.exe switches on portable mode: settings, presets and recovery
+# files go to A.CBRN! ImageData\ next to the exe instead of %APPDATA% (#228; see app_dirs.rs).
 Copy-Item (Join-Path $PSScriptRoot 'portable.txt') $Portable
-$Zip = Join-Path $Dist "most-image-$Version-windows-$Arch-portable.zip"
+$Zip = Join-Path $Dist "acbrn-image-$Version-windows-$Arch-portable.zip"
 Remove-Item -Force $Zip -ErrorAction SilentlyContinue
 # The archive holds the files themselves. `-Path <folder>` puts the folder *in* the archive, so
-# most-image.exe came out one level down and portable mode needs portable.txt beside the exe
+# acbrn-image.exe came out one level down and portable mode needs portable.txt beside the exe
 # wherever it is extracted (#7699); `<folder>\*` archives the contents, as windows7.ps1 does in
-# Most Vector. Checked below, since nothing else reads the layout back.
+# A.CBRN! Vector. Checked below, since nothing else reads the layout back.
 Compress-Archive -Path (Join-Path $Portable '*') -DestinationPath $Zip
 $Check = Join-Path $TargetDir 'windows-package\portable-zip-check'
 Remove-Item -Recurse -Force $Check -ErrorAction SilentlyContinue
 Expand-Archive -Path $Zip -DestinationPath $Check -Force
-foreach ($f in 'most-image.exe', 'most-image-cli.exe', 'portable.txt') {
+foreach ($f in 'acbrn-image.exe', 'acbrn-image-cli.exe', 'portable.txt') {
   if (-not (Test-Path (Join-Path $Check $f))) { throw "the portable zip has no $f at its root: $Zip" }
 }
 Remove-Item -Recurse -Force $Check -ErrorAction SilentlyContinue
 
 # ---- debug symbols -----------------------------------------------------------------------------
-# The linker writes a PDB beside each exe, and the exe names it without a path (most-image.pdb,
+# The linker writes a PDB beside each exe, and the exe names it without a path (acbrn-image.pdb,
 # photocraft_cli.pdb). They ship as a separate, optional download so profilers (Windows Performance
-# Analyzer, Superluminal, Visual Studio) show Most Image's function names for the released
+# Analyzer, Superluminal, Visual Studio) show A.CBRN! Image's function names for the released
 # binaries (#688). Signing doesn't change the PDB signature an exe records, so they match the
 # signed exes; a rebuild of the same commit writes a PDB that doesn't.
-$Symbols = Join-Path $TargetDir "windows-package\most-image-$Version-windows-$Arch-symbols"
+$Symbols = Join-Path $TargetDir "windows-package\acbrn-image-$Version-windows-$Arch-symbols"
 Remove-Item -Recurse -Force $Symbols -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $Symbols | Out-Null
-foreach ($pdb in 'most-image.pdb', 'photocraft_cli.pdb') {
+foreach ($pdb in 'acbrn-image.pdb', 'photocraft_cli.pdb') {
   $p = Join-Path $Bin $pdb
   if (-not (Test-Path $p)) { throw "$pdb is missing from $($Bin), where the release build writes it" }
   Copy-Item $p $Symbols
 }
 Copy-Item (Join-Path $PSScriptRoot 'symbols.txt') $Symbols
-$SymbolsZip = Join-Path $Dist "most-image-$Version-windows-$Arch-symbols.zip"
+$SymbolsZip = Join-Path $Dist "acbrn-image-$Version-windows-$Arch-symbols.zip"
 Remove-Item -Force $SymbolsZip -ErrorAction SilentlyContinue
 Compress-Archive -Path $Symbols -DestinationPath $SymbolsZip
 
@@ -224,8 +224,8 @@ Compress-Archive -Path $Symbols -DestinationPath $SymbolsZip
 # here; .github/workflows/windows-arm64.yml installs and runs it on ARM64 instead.
 $HostArch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString().ToLowerInvariant()
 if ($Arch -ne 'arm64' -or $HostArch -eq 'arm64') {
-  Invoke-Native 'most-image-cli --version' { & (Join-Path $Stage 'most-image-cli.exe') --version }
+  Invoke-Native 'acbrn-image-cli --version' { & (Join-Path $Stage 'acbrn-image-cli.exe') --version }
 } else {
-  Write-Output "skipping most-image-cli --version: an $Arch build doesn't run on this $HostArch machine"
+  Write-Output "skipping acbrn-image-cli --version: an $Arch build doesn't run on this $HostArch machine"
 }
 Get-Item $Msi, $Zip, $SymbolsZip | Format-Table Name, Length

@@ -1,7 +1,7 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Corpus test (feature `corpus`; run with `cargo xtask test-corpus`): every `.atn` set under
 //! `corpus/atn/` loads through `actions.load`, exports through `actions.save`, and the export
-//! loads back to the same actions (allowing the specified compound-property event expansion). Steps without a Most Image equivalent are counted against a
+//! loads back to the same actions (allowing the specified compound-property event expansion). Steps without a A.CBRN! Image equivalent are counted against a
 //! ceiling, so a mapping regression (or a new unmapped event in the corpus) shows up here.
 #![cfg(feature = "corpus")]
 
@@ -159,6 +159,6 @@ fn atn_corpus_loads_saves_and_reloads() {
     }
     println!("{} files, {steps} steps, {unsupported} kept Photoshop steps", files.len());
     assert!(files.len() >= FLOOR_FILES, "only {} .atn files; the corpus floor is {FLOOR_FILES}", files.len());
-    assert!(unsupported <= CEILING_UNSUPPORTED, "{unsupported} steps have no Most Image equivalent; the ceiling is {CEILING_UNSUPPORTED}");
+    assert!(unsupported <= CEILING_UNSUPPORTED, "{unsupported} steps have no A.CBRN! Image equivalent; the ceiling is {CEILING_UNSUPPORTED}");
     assert!(failures.is_empty(), "{} failures:\n{}", failures.len(), failures.join("\n"));
 }

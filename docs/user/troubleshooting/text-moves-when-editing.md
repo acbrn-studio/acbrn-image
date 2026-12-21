@@ -1,12 +1,12 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 ---
 title: Text moves when I start editing a PSD text layer
-description: In Most Image 0.7.0, a text layer from a Photoshop file can jump when you click it with the Type tool. Most Image 0.8.2 fixes the known causes; update.
+description: In A.CBRN! Image 0.7.0, a text layer from a Photoshop file can jump when you click it with the Type tool. A.CBRN! Image 0.8.2 fixes the known causes; update.
 order: 20
 verified: 0.8.2
 ---
 
-Update Most Image. In version 0.7.0, a text layer from a Photoshop file could jump or disappear when you started editing it. Most Image 0.8.2 reads the text's styles and position the way Photoshop saved them, so the text stays where it was.
+Update A.CBRN! Image. In version 0.7.0, a text layer from a Photoshop file could jump or disappear when you started editing it. A.CBRN! Image 0.8.2 reads the text's styles and position the way Photoshop saved them, so the text stays where it was.
 
 ## Symptoms
 
@@ -22,7 +22,7 @@ If you already saved the file in 0.7.0 after the text moved, the moved text is n
 
 ## Why this happens
 
-Clicking a PSD text layer with the Type tool starts editing it, and Most Image then lays the text out itself instead of showing the pixels Photoshop saved. Most Image 0.7.0 read the alignment and size of each run of text only from Photoshop's default styles, and ignored part of the text position that recent Photoshop versions store. Both are fixed in 0.8.2 ([issue 3795](https://github.com/mapachstudio/most-image/issues/3795), [pull request 3819](https://github.com/mapachstudio/most-image/pull/3819)).
+Clicking a PSD text layer with the Type tool starts editing it, and A.CBRN! Image then lays the text out itself instead of showing the pixels Photoshop saved. A.CBRN! Image 0.7.0 read the alignment and size of each run of text only from Photoshop's default styles, and ignored part of the text position that recent Photoshop versions store. Both are fixed in 0.8.2 ([issue 3795](https://github.com/acbrn-studio/acbrn-image/issues/3795), [pull request 3819](https://github.com/acbrn-studio/acbrn-image/pull/3819)).
 
 ## Still stuck?
 

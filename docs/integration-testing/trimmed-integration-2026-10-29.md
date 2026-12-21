@@ -1,31 +1,31 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
-# Most Image trimmed integration, 2026-10-29
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+# A.CBRN! Image trimmed integration, 2026-10-29
 
 Removed all 21 requested PR contributions from the existing 108-PR integration, leaving 87 retained PRs. Reversals preserve the original branch history. Overlapping integration fixes are reconciled so unrelated retained work remains.
 
 ## Removed PRs
 
-- [#3139](https://github.com/mapachstudio/most-image/pull/3139): Draw right-to-left layer names in visual word order
-- [#3345](https://github.com/mapachstudio/most-image/pull/3345): Add grouped gradient presets and selectable style icons
-- [#3967](https://github.com/mapachstudio/most-image/pull/3967): Add move and delete actions to Smart Filter rows
-- [#4042](https://github.com/mapachstudio/most-image/pull/4042): feat(canvas): rotate view with Shift + middle-mouse drag
-- [#4783](https://github.com/mapachstudio/most-image/pull/4783): Fix/4758 type extreme finite geometry 20261013s1215
-- [#4890](https://github.com/mapachstudio/most-image/pull/4890): Add scrollbar visibility preferences (#3262)
-- [#5453](https://github.com/mapachstudio/most-image/pull/5453): Shapes: independent fill and stroke paints (solid, gradient, pattern), part 1
-- [#5493](https://github.com/mapachstudio/most-image/pull/5493): Import Photoshop custom shape sets into the Shapes panel
-- [#6621](https://github.com/mapachstudio/most-image/pull/6621): Crop: right-click on the pending crop opens the crop menu (#6561)
-- [#8347](https://github.com/mapachstudio/most-image/pull/8347): Type: Roman Hanging Punctuation (trailing marks hang, don't steer the alignment)
-- [#9282](https://github.com/mapachstudio/most-image/pull/9282): feat(ui): Preset menus for Levels, Exposure, Black & White and Channel Mixer
-- [#7742](https://github.com/mapachstudio/most-image/pull/7742): Actions: a fractional setting an integer field cannot hold is refused, not rounded
-- [#5090](https://github.com/mapachstudio/most-image/pull/5090): Actions: add editable Most Image Essentials starter presets
-- [#3455](https://github.com/mapachstudio/most-image/pull/3455): Undo and redo action definition edits from the Actions panel
-- [#1991](https://github.com/mapachstudio/most-image/pull/1991): feat(actions): import and export reusable Actions JSON files
-- [#4305](https://github.com/mapachstudio/most-image/pull/4305): Filter > Other > Frequency Separation (#1714)
-- [#5939](https://github.com/mapachstudio/most-image/pull/5939): fix(paint): scale blur sigma with brush size (#5892)
-- [#4883](https://github.com/mapachstudio/most-image/pull/4883): feat(ui): show selection and active-layer bounds in the status bar
-- [#9172](https://github.com/mapachstudio/most-image/pull/9172): Gradient Fill layer: default to Foreground to Transparent (#8708)
-- [#7153](https://github.com/mapachstudio/most-image/pull/7153): Smart Filters: double-clicking a Liquify filter reopens it in the Liquify workspace
-- [#5870](https://github.com/mapachstudio/most-image/pull/5870): fix(format): reject duplicate native layer identities
+- [#3139](https://github.com/acbrn-studio/acbrn-image/pull/3139): Draw right-to-left layer names in visual word order
+- [#3345](https://github.com/acbrn-studio/acbrn-image/pull/3345): Add grouped gradient presets and selectable style icons
+- [#3967](https://github.com/acbrn-studio/acbrn-image/pull/3967): Add move and delete actions to Smart Filter rows
+- [#4042](https://github.com/acbrn-studio/acbrn-image/pull/4042): feat(canvas): rotate view with Shift + middle-mouse drag
+- [#4783](https://github.com/acbrn-studio/acbrn-image/pull/4783): Fix/4758 type extreme finite geometry 20261013s1215
+- [#4890](https://github.com/acbrn-studio/acbrn-image/pull/4890): Add scrollbar visibility preferences (#3262)
+- [#5453](https://github.com/acbrn-studio/acbrn-image/pull/5453): Shapes: independent fill and stroke paints (solid, gradient, pattern), part 1
+- [#5493](https://github.com/acbrn-studio/acbrn-image/pull/5493): Import Photoshop custom shape sets into the Shapes panel
+- [#6621](https://github.com/acbrn-studio/acbrn-image/pull/6621): Crop: right-click on the pending crop opens the crop menu (#6561)
+- [#8347](https://github.com/acbrn-studio/acbrn-image/pull/8347): Type: Roman Hanging Punctuation (trailing marks hang, don't steer the alignment)
+- [#9282](https://github.com/acbrn-studio/acbrn-image/pull/9282): feat(ui): Preset menus for Levels, Exposure, Black & White and Channel Mixer
+- [#7742](https://github.com/acbrn-studio/acbrn-image/pull/7742): Actions: a fractional setting an integer field cannot hold is refused, not rounded
+- [#5090](https://github.com/acbrn-studio/acbrn-image/pull/5090): Actions: add editable A.CBRN! Image Essentials starter presets
+- [#3455](https://github.com/acbrn-studio/acbrn-image/pull/3455): Undo and redo action definition edits from the Actions panel
+- [#1991](https://github.com/acbrn-studio/acbrn-image/pull/1991): feat(actions): import and export reusable Actions JSON files
+- [#4305](https://github.com/acbrn-studio/acbrn-image/pull/4305): Filter > Other > Frequency Separation (#1714)
+- [#5939](https://github.com/acbrn-studio/acbrn-image/pull/5939): fix(paint): scale blur sigma with brush size (#5892)
+- [#4883](https://github.com/acbrn-studio/acbrn-image/pull/4883): feat(ui): show selection and active-layer bounds in the status bar
+- [#9172](https://github.com/acbrn-studio/acbrn-image/pull/9172): Gradient Fill layer: default to Foreground to Transparent (#8708)
+- [#7153](https://github.com/acbrn-studio/acbrn-image/pull/7153): Smart Filters: double-clicking a Liquify filter reopens it in the Liquify workspace
+- [#5870](https://github.com/acbrn-studio/acbrn-image/pull/5870): fix(format): reject duplicate native layer identities
 
 ## Validation and testing
 

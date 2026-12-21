@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Patterns: the global `Patt` / `Pat2` / `Pat3` tagged blocks (8 / 16 / 32-bit documents) and
 //! standalone `.pat` files.
 //!
@@ -527,7 +527,7 @@ pub fn pattern_block_memory(data: &[u8], budget: &mut PatternBudget) -> Vec<Patt
 }
 
 /// Whether `Patt` / `Pat2` / `Pat3` block data keeps a pattern's transparency in the user mask
-/// array, as Most Image wrote it before #8054. Photoshop refuses such a file, so a save must
+/// array, as A.CBRN! Image wrote it before #8054. Photoshop refuses such a file, so a save must
 /// rewrite the block rather than keep it. Unreadable data counts as `false`.
 pub fn block_has_user_mask(data: &[u8]) -> bool {
     let mut r = Rd { b: data, p: 0 };

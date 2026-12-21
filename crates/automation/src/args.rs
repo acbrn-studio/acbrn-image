@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
-//! The control and automation launch options, as clap types: `most-image-cli mcp` and `serve`
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+//! The control and automation launch options, as clap types: `acbrn-image-cli mcp` and `serve`
 //! flatten them, and so does the desktop app (#7071), so each flag and its environment variable
 //! are declared once. A flag wins over its variable.
 //!
@@ -22,17 +22,17 @@ use crate::{AuthorizedWorkspace, AutomationError};
 #[derive(Args)]
 pub struct ControlArgs {
     /// The control token (64 hex digits)
-    #[arg(long, value_name = "64-HEX", env = "MOST_IMAGE_CONTROL_TOKEN", hide_env_values = true, value_parser = NonEmptyStringValueParser::new())]
+    #[arg(long, value_name = "64-HEX", env = "ACBRN_IMAGE_CONTROL_TOKEN", hide_env_values = true, value_parser = NonEmptyStringValueParser::new())]
     pub control_token: Option<String>,
     /// A file holding the control token, used instead of --control-token (a server creates it
     /// when missing)
-    #[arg(long, value_name = "PATH", env = "MOST_IMAGE_CONTROL_TOKEN_FILE")]
+    #[arg(long, value_name = "PATH", env = "ACBRN_IMAGE_CONTROL_TOKEN_FILE")]
     pub control_token_file: Option<PathBuf>,
 }
 
 /// The folders automation may touch. Without a root, that direction of access is denied. No
 /// variable stands in for them here: one exported for the desktop app must not widen headless
-/// `most-image-cli` access (#1551); the desktop app adds its own.
+/// `acbrn-image-cli` access (#1551); the desktop app adds its own.
 #[derive(Args)]
 pub struct AutomationArgs {
     /// The folder automation may read from (none without it)
@@ -50,8 +50,8 @@ impl AutomationArgs {
     }
 }
 
-/// A control port, for clap's `value_parser`: `photocraft --control`, `most-image-cli serve --port`
-/// and MOST_IMAGE_CONTROL_PORT, which may carry spaces.
+/// A control port, for clap's `value_parser`: `photocraft --control`, `acbrn-image-cli serve --port`
+/// and ACBRN_IMAGE_CONTROL_PORT, which may carry spaces.
 pub fn control_port(s: &str) -> Result<u16, NotAPort> {
     s.trim().parse().map_err(|_| NotAPort)
 }
@@ -61,7 +61,7 @@ pub fn control_port(s: &str) -> Result<u16, NotAPort> {
 #[error("expected a port, 0-65535")]
 pub struct NotAPort;
 
-/// For `Command::mut_args`: an empty or blank variable counts as unset, so `MOST_IMAGE_CONTROL_PORT=`
+/// For `Command::mut_args`: an empty or blank variable counts as unset, so `ACBRN_IMAGE_CONTROL_PORT=`
 /// turns a fallback off without `unset` (#2491). clap would pass the empty value to the parser.
 pub fn blank_env_is_unset(arg: Arg) -> Arg {
     let blank = arg.get_env().and_then(std::env::var_os).is_some_and(|v| v.to_str().is_some_and(|v| v.trim().is_empty()));

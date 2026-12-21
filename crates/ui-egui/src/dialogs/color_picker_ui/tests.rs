@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 use egui::accesskit::Role;
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
@@ -307,7 +307,7 @@ fn picker_places_actions_above_two_columns_and_web_colors_under_the_field() {
     assert_eq!(h.query_all_by_label("OK").count(), 1);
     let web = h.get_by_label("Only Web Colors").rect();
     assert!(web.left() < hue.left() && web.top() > hue.bottom());
-    // The full dialog should fit even in Most Image's minimum 760 x 480 window.
+    // The full dialog should fit even in A.CBRN! Image's minimum 760 x 480 window.
     assert!(black.bottom() - ok.top() < 360.0);
     assert!(black.right() - web.left() < 600.0);
     let hex = h.get_by_role(Role::TextInput).rect();
@@ -316,7 +316,7 @@ fn picker_places_actions_above_two_columns_and_web_colors_under_the_field() {
 
 /// The whole Color Picker window (title, frame and all) is no bigger than Photoshop's: about
 /// 534 x 376 points (Photoshop 27.11 on macOS, measured from a screenshot at the same scale as
-/// Most Image's, which was 682 x 438).
+/// A.CBRN! Image's, which was 682 x 438).
 #[test]
 fn the_picker_window_is_no_bigger_than_photoshops() {
     let mut h = Harness::builder().with_size(vec2(1400.0, 900.0)).with_max_steps(64).build_eframe(|cc| {

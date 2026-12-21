@@ -1,4 +1,4 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 # Threat model
 
 This threat model covers the source repository's desktop, CLI, WebAssembly, format, and automation surfaces. It assumes files, paths, JSON, MCP messages, agent decisions, and embedded metadata may be malicious.
@@ -7,7 +7,7 @@ This threat model covers the source repository's desktop, CLI, WebAssembly, form
 
 - confidentiality of user documents, metadata, credentials, and unrelated local files;
 - integrity of documents, preferences, filesystem contents, and application state;
-- availability of Most Image and the host system;
+- availability of A.CBRN! Image and the host system;
 - integrity and provenance of release artifacts and dependencies;
 - predictable command execution and document fidelity.
 
@@ -66,4 +66,4 @@ A vulnerable or malicious crate, action, installer tool, or signing environment 
 
 ## Non-goals and limits
 
-Most Image is not currently a sandbox for hostile automation or hostile native code. Loopback transport, Rust memory safety, typed schemas, and file-format checks do not replace authentication, authorization, OS isolation, or operational least privilege. This document does not claim those missing controls are present.
+A.CBRN! Image is not currently a sandbox for hostile automation or hostile native code. Loopback transport, Rust memory safety, typed schemas, and file-format checks do not replace authentication, authorization, OS isolation, or operational least privilege. This document does not claim those missing controls are present.

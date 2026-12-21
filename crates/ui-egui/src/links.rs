@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Enlaces del programa.
 //!
 //! Se han retirado todos: sin web de producto ni comunidad propias, un
@@ -9,8 +9,8 @@ use serde_json::{Value, json};
 
 use crate::PhotocraftApp;
 
-pub const GITHUB: &str = "https://github.com/mapachstudio/most-image";
-pub const ISSUES: &str = "https://github.com/mapachstudio/most-image/issues";
+pub const GITHUB: &str = "https://github.com/acbrn-studio/acbrn-image";
+pub const ISSUES: &str = "https://github.com/acbrn-studio/acbrn-image/issues";
 
 /// Help-menu link commands: (id, url). Labels live in `menus::UI_COMMANDS`.
 pub const COMMANDS: &[(&str, &str)] = &[];

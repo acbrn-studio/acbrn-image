@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 const DIFFUSE_MODE: &[(&str, &str)] = &[("Nrml", "normal"), ("DrkO", "darkenOnly"), ("LghO", "lightenOnly"), ("Anst", "anisotropic")];
 use super::adjustments::{adjustment_by_class, adjustment_steps, levels_from, levels_to, shadows_highlights_from, shadows_highlights_to};
 use super::descriptors::{
@@ -330,7 +330,7 @@ fn smart_path_from(d: &Descriptor, id: &str) -> Mapped {
     let Some(mut expected) = smart_path_to(id, &p) else { return unsupported };
     if let Some(hint) = d.get("LyrI") {
         // The reference explicitly omits recording-session IDs on save (#10603,
-        // docs/atn.md:200). They must never become Most Image's playback target.
+        // docs/atn.md:200). They must never become A.CBRN! Image's playback target.
         if !matches!(id, "layer.smartObjects.relinkToFile" | "layer.smartObjects.replaceContents") || !matches!(hint, D::Integer(n) if *n > 0) {
             return unsupported;
         }
@@ -375,7 +375,7 @@ macro_rules! target_event {
     };
 }
 
-/// Every Photoshop event Most Image maps. The order matters only for the panel label.
+/// Every Photoshop event A.CBRN! Image maps. The order matters only for the panel label.
 pub(super) const EVENTS: &[Event] = &[
     selection_event!("AddT", "addTo", "Add to Selection", &["select.rect"], |d| super::steps_selection::selection_from(d, "add"), |_, p| {
         super::steps_selection::selection_to(p, "add")
@@ -910,7 +910,7 @@ pub(super) const EVENTS: &[Event] = &[
         to: delete_to,
     },
     Event { code: "", name: "applyLocking", label: "Apply Locking", ids: &["layer.lockLayers"], from: locking_from, to: locking_to },
-    // Timeline › Make Frames from Layers: no frame animation in Most Image, no document change.
+    // Timeline › Make Frames from Layers: no frame animation in A.CBRN! Image, no document change.
     Event {
         code: "",
         name: "animationFramesFromLayers",
@@ -1142,7 +1142,7 @@ pub(super) const EVENTS: &[Event] = &[
     Event { code: "Stop", name: "stop", label: "Stop", ids: &[STOP_MESSAGE], from: stop_from, to: stop_to },
 ];
 
-/// Four-char codes Most Image once exported for events Photoshop only runs by name (or by
+/// Four-char codes A.CBRN! Image once exported for events Photoshop only runs by name (or by
 /// another code), with the name they stand for. Measured in Photoshop: `executeAction` with
 /// these codes fails ("the command is not currently available"), and `Fltn` is the
 /// `flatness` property, not the flatten event. Import keeps accepting them so actions saved

@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Behavioural checks for switching languages in a running shell.
 
 use super::*;
@@ -46,8 +46,8 @@ fn ukrainian_native_app_menu_keeps_product_and_language_names() {
         let h = harness();
         let layout = crate::native_menu::photocraft_layout(&crate::menus::menu_items(h.state()), lang("uk"), "uk");
         for (id, template) in [("help.about", "About {app}"), (crate::native_menu::HIDE, "Hide {app}"), ("file.exit", "Quit {app}")] {
-            let label = fmt(tr(lang("uk"), template), &[("app", "Most Image")]);
-            assert!(label.contains("Most Image"), "{id}: {label}");
+            let label = fmt(tr(lang("uk"), template), &[("app", "A.CBRN! Image")]);
+            assert!(label.contains("A.CBRN! Image"), "{id}: {label}");
             assert_eq!(layout.bar.find(id).map(|item| item.label.as_str()), Some(label.as_str()), "{id}");
         }
         assert_eq!(layout.bar.find("app.language.uk").map(|item| (item.label.as_str(), item.checked)), Some(("Українська", Some(true))));
@@ -409,7 +409,7 @@ fn czech_status_notices_and_navigator_draw_translated_text() {
             crate::notices::post(
                 h.state_mut(),
                 "Preferences can't be saved",
-                vec!["Most Image keeps retrying; until a save succeeds, preference changes are lost when it closes.".into()],
+                vec!["A.CBRN! Image keeps retrying; until a save succeeds, preference changes are lost when it closes.".into()],
                 true,
                 None,
             );
@@ -488,7 +488,7 @@ fn arabic_labels_are_laid_out_right_to_left() {
 }
 
 /// #5159 on egui 0.37: user names are handed to egui as typed, and egui orders the words. An
-/// Arabic layer name reads from the right; the title line keeps "— Most Image" at the right of a
+/// Arabic layer name reads from the right; the title line keeps "— A.CBRN! Image" at the right of a
 /// right-to-left document name.
 #[test]
 fn arabic_names_are_laid_out_right_to_left() {
@@ -499,10 +499,10 @@ fn arabic_names_are_laid_out_right_to_left() {
         let name = "لاشي مكتوب هنا";
         let galley = h.ctx.fonts_mut(|f| f.layout_no_wrap(name.to_string(), font.clone(), egui::Color32::WHITE));
         assert!(x_in(&galley, 'ل') > x_in(&galley, 'ه'), "{name}: first word at the right");
-        let title = "لاشي مكتوب.png — Most Image";
+        let title = "لاشي مكتوب.png — A.CBRN! Image";
         let job = crate::panels::title_bar::title_job(title, font, egui::Color32::WHITE);
         let galley = h.ctx.fonts_mut(|f| f.layout_job(job));
         assert!(x_in(&galley, 'ل') > x_in(&galley, 'م'), "{title}: the name's first word right of its second");
-        assert!(x_in(&galley, 'P') > x_in(&galley, 'ل'), "{title}: Most Image stays at the right");
+        assert!(x_in(&galley, 'P') > x_in(&galley, 'ل'), "{title}: A.CBRN! Image stays at the right");
     });
 }

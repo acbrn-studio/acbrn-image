@@ -1,6 +1,6 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Affinity documents (`.af`, `.afdesign`, `.afphoto`, `.afpub`): the native layers, curves,
-//! shapes, artboards, text, images and masks `photocraft-affinity` reads, mapped to Most Image
+//! shapes, artboards, text, images and masks `photocraft-affinity` reads, mapped to A.CBRN! Image
 //! layers (groups, shape layers, type layers, embedded smart objects, pixel layers, layer and
 //! vector masks). What could not be mapped is listed in the warnings. A file whose native data
 //! can't be read opens as its embedded preview, with a warning saying why.
@@ -293,7 +293,7 @@ impl Builder {
                         gr.artboard = Some(Artboard { rect: r, background: bg, preset: String::new() });
                     }
                 } else {
-                    // Most Image artboards are top-level groups: a nested one clips by a vector mask.
+                    // A.CBRN! Image artboards are top-level groups: a nested one clips by a vector mask.
                     let p = Path::new(vec![Subpath::polygon(&[
                         (f64::from(r.x0), f64::from(r.y0)),
                         (f64::from(r.x1), f64::from(r.y0)),

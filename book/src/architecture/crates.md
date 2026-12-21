@@ -1,4 +1,4 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 # Crates and dependency layers
 
 The layer numbers below describe allowed dependency direction, not runtime privilege. A crate may depend only on lower layers. Standalone format crates remain independent of other workspace crates where specified.
@@ -19,8 +19,8 @@ Workspace applications are:
 
 | Application | Path | Purpose |
 |---|---|---|
-| Most Image desktop | `apps/photocraft` | eframe/wgpu application and loopback control server |
-| Most Image CLI | `apps/photocraft-cli` | Convert, inspect, run, batch, JSON-lines serve, and MCP |
-| Most Image web | `apps/photocraft-web` | The UI and engine compiled for WebAssembly |
+| A.CBRN! Image desktop | `apps/photocraft` | eframe/wgpu application and loopback control server |
+| A.CBRN! Image CLI | `apps/photocraft-cli` | Convert, inspect, run, batch, JSON-lines serve, and MCP |
+| A.CBRN! Image web | `apps/photocraft-web` | The UI and engine compiled for WebAssembly |
 
-New crates must be registered in `xtask/src/layers.rs`. Nothing below `ui-egui` may depend on egui, eframe, winit, or rfd. The `psd`, `codecs`, and `cms` crates have additional independence requirements documented in [`AGENTS.md`](https://github.com/mapachstudio/most-image/blob/main/AGENTS.md).
+New crates must be registered in `xtask/src/layers.rs`. Nothing below `ui-egui` may depend on egui, eframe, winit, or rfd. The `psd`, `codecs`, and `cms` crates have additional independence requirements documented in [`AGENTS.md`](https://github.com/acbrn-studio/acbrn-image/blob/main/AGENTS.md).

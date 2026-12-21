@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 use super::*;
 
 fn embedded_image(mime: &str, bytes: &[u8]) -> String {
@@ -310,7 +310,7 @@ fn transformed_text_lands_where_resvg_draws_it() {
     }
 }
 
-/// #4266: a group clipped by one path (the Most Image icon's rounded square) stays editable
+/// #4266: a group clipped by one path (the A.CBRN! Image icon's rounded square) stays editable
 /// shapes with the clip as its vector mask, and looks as resvg draws the drawing; a clip of
 /// two shapes is still rasterised, with the warning.
 #[test]
@@ -346,8 +346,8 @@ fn a_single_path_clip_becomes_the_groups_vector_mask() {
         .collect();
     let off = ours.chunks(4).zip(theirs.chunks(4)).filter(|(a, b)| a.iter().zip(*b).any(|(x, y)| x.abs_diff(*y) > 48)).count();
     assert!(off < 64, "{off} pixels differ");
-    // The report's file: Most Image's own icon opens without the clip-path warning.
-    let icon = import_svg("most-image.svg", include_bytes!("../../../../assets/app-icon/most-image.svg")).unwrap();
+    // The report's file: A.CBRN! Image's own icon opens without the clip-path warning.
+    let icon = import_svg("acbrn-image.svg", include_bytes!("../../../../assets/app-icon/acbrn-image.svg")).unwrap();
     assert!(icon.warnings.iter().all(|w| !w.contains("clip-path")), "{:?}", icon.warnings);
     assert!(icon.document.layers.iter().any(|l| l.vector_mask.is_some()), "its rounded square is a vector mask");
     // Two shapes in the clip: rasterised, and said so.
@@ -779,7 +779,7 @@ fn resolve_data_rejects_nested_gzip_and_handles_text_plain_svgz() {
     assert!(resolve("text/plain", Arc::new(twice), &opt).is_none());
 }
 
-/// The outer gzip is size-limited by Most Image. Its result must be XML, never another
+/// The outer gzip is size-limited by A.CBRN! Image. Its result must be XML, never another
 /// compressed stream which usvg could inflate independently without that byte limit.
 #[test]
 fn bounded_svg_rejects_nested_gzip_at_top_level_and_inside_data_urls() {

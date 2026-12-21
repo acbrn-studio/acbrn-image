@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Type tool through the real canvas (#123, #124): clicks and drags at known glyph positions
 //! place the caret and selection on the glyph under the pointer at any zoom, HiDPI scale, pan,
 //! view flip and layer transform; size edits apply at layer and selection scope, for native and
@@ -1572,7 +1572,7 @@ fn temporary_type_transform_preserves_depth_and_color_model() {
     for (depth, mode) in [(8, "rgb"), (16, "rgb"), (32, "rgb"), (16, "gray"), (8, "cmyk"), (16, "lab")] {
         let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), crate::Services::default());
         app.run("file.new", json!({"width": 1200, "height": 900, "depth": depth, "mode": mode})).unwrap();
-        let id = LayerId(app.run("type.create", json!({"text": "Most Image é世界", "size": 32, "x": 300, "y": 350})).unwrap()["layer"].as_u64().unwrap());
+        let id = LayerId(app.run("type.create", json!({"text": "A.CBRN! Image é世界", "size": 32, "x": 300, "y": 350})).unwrap()["layer"].as_u64().unwrap());
         super::edit_active(&mut app).unwrap();
         let format = app.session.active().unwrap().doc.pixel_format();
         let a = crate::type_transform::frame(&mut app).unwrap().quad[2];
@@ -1583,7 +1583,7 @@ fn temporary_type_transform_preserves_depth_and_color_model() {
         assert_eq!(text_layer(&shown, id).unwrap().cache.as_ref().unwrap().format(), format);
         tool_event(&mut app, ToolEvent::Up { x: a[0] + 30.0, y: a[1] + 15.0 }, Modifiers::NONE);
         assert_eq!(text(&app, id).cache.as_ref().unwrap().format(), format);
-        assert_eq!(text(&app, id).text, "Most Image é世界");
+        assert_eq!(text(&app, id).text, "A.CBRN! Image é世界");
     }
 }
 
@@ -1776,7 +1776,7 @@ fn temporary_type_transform_large_document_preview() {
     let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), crate::Services::default());
     app.run("file.new", json!({"width": 6000, "height": 4000})).unwrap();
     for i in 0..8 {
-        app.run("type.create", json!({"text": "Most Image transform preview", "size": 60, "x": 300, "y": 300 + i * 200})).unwrap();
+        app.run("type.create", json!({"text": "A.CBRN! Image transform preview", "size": 60, "x": 300, "y": 300 + i * 200})).unwrap();
     }
     super::edit_active(&mut app).unwrap();
     let frame = crate::type_transform::frame(&mut app).unwrap();

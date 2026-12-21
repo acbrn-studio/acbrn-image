@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Alpha / spot channel options <-> PSD `DisplayInfo` image resources (1077, and the older 1007).
 //!
 //! Layout (Adobe PSD spec, "DisplayInfo"): resource 1077 starts with a 4-byte version (1), then
@@ -120,7 +120,7 @@ pub(crate) fn alternate_spot_colors(data: &[u8]) -> Vec<(u32, Color)> {
 }
 
 /// Whether a DisplayInfo resource 1077 marks any channel as a spot (kind 2), in 13-byte records
-/// (Photoshop's, and Most Image's since 0.8.2) or in the 14-byte padded records Most Image wrote
+/// (Photoshop's, and A.CBRN! Image's since 0.8.2) or in the 14-byte padded records A.CBRN! Image wrote
 /// up to 0.7.0.
 pub(crate) fn display_info_marks_spot(data: &[u8]) -> bool {
     let body = data.get(4..).unwrap_or_default();
@@ -282,7 +282,7 @@ mod tests {
         assert_eq!(alpha_identifiers(false, 2), [0, 0, 0, 3, 0, 0, 0, 4]);
     }
 
-    /// Most Image 0.1.0 to 0.7.0 padded each 1077 record to 14 bytes, so a spot after the first
+    /// A.CBRN! Image 0.1.0 to 0.7.0 padded each 1077 record to 14 bytes, so a spot after the first
     /// record sits where a 13-byte reader finds no kind 2; it is still recognised.
     #[test]
     fn a_spot_is_found_in_padded_records() {

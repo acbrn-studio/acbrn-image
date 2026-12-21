@@ -1,12 +1,12 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 # Tilt-Shift computation (2026-10-10)
 
 Starting base: `a28d786638ffbb84c5fb7d5d30ea1c3d594cd3bc`, freshly fetched
 `origin/main`. Branch: `codex/tilt-shift-performance-20261010`. Worktree:
 `C:\Users\Colum\.codex\worktrees\6c32\photocraft`. At investigation time,
 `upstream/main` was `5963e5b7f0aefa0d94b5cf67ef3c1c9b6d3399dd`, two commits ahead:
-[Recent entries](https://github.com/mapachstudio/most-image/commit/b773a39efa4a65888fcce4a5d8dffcf4fa45700a)
-and [temporary Move](https://github.com/mapachstudio/most-image/commit/5963e5b7f0aefa0d94b5cf67ef3c1c9b6d3399dd).
+[Recent entries](https://github.com/acbrn-studio/acbrn-image/commit/b773a39efa4a65888fcce4a5d8dffcf4fa45700a)
+and [temporary Move](https://github.com/acbrn-studio/acbrn-image/commit/5963e5b7f0aefa0d94b5cf67ef3c1c9b6d3399dd).
 Neither changes filtering. The original checkout, local main and other worktrees
 were not edited. Cargo uses `target/agent-tilt-shift` throughout.
 
@@ -217,7 +217,7 @@ limited to this Windows x86_64 machine. `cargo xtask test-corpus --changed`
 correctly skips its suites because no format, IO, compositor, GPU or text crate
 changed. Command registrations and UI code are unchanged.
 
-The measurements establish equivalence to the starting Most Image kernel, not a
+The measurements establish equivalence to the starting A.CBRN! Image kernel, not a
 new Photoshop oracle or broader parity increase. Cold startup, actual GUI
 input/frame latency, allocation counts and other platforms' native performance
 remain unmeasured. No performance budget, scorecard checklist or parity floor is

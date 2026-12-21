@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 # Build, sign and (optionally) notarize the macOS release artifacts:
 #
-#   $DIST/most-image-<version>-macos-<arch>.dmg          Most Image.app on a drag-to-Applications DMG
-#   $DIST/most-image-cli-<version>-macos-<arch>.zip      the headless CLI
+#   $DIST/acbrn-image-<version>-macos-<arch>.dmg          A.CBRN! Image.app on a drag-to-Applications DMG
+#   $DIST/acbrn-image-cli-<version>-macos-<arch>.zip      the headless CLI
 #
 # Usage: packaging/macos/package.sh [--arch universal|aarch64|x86_64] [--skip-build]
 #
@@ -40,9 +40,9 @@ export MACOSX_DEPLOYMENT_TARGET=11.0
 IDENTITY="${MACOS_SIGN_IDENTITY:--}"
 SHORT_VERSION="${VERSION%%-*}"
 WORK="$CARGO_TARGET_DIR/macos-package"
-APP="$WORK/Most Image.app"
-DMG="$DIST/most-image-$VERSION-macos-$ARCH.dmg"
-CLI_ZIP="$DIST/most-image-cli-$VERSION-macos-$ARCH.zip"
+APP="$WORK/A.CBRN! Image.app"
+DMG="$DIST/acbrn-image-$VERSION-macos-$ARCH.dmg"
+CLI_ZIP="$DIST/acbrn-image-cli-$VERSION-macos-$ARCH.zip"
 
 NOTARIZE=0
 if [[ "$IDENTITY" = "-" ]]; then
@@ -53,7 +53,7 @@ else
   warn "macOS: APPLE_ID / APPLE_PASSWORD / APPLE_TEAM_ID incomplete; signed but not notarized"
 fi
 
-echo "==> Most Image $VERSION for macOS ($ARCH), identity: $IDENTITY, notarize: $NOTARIZE"
+echo "==> A.CBRN! Image $VERSION for macOS ($ARCH), identity: $IDENTITY, notarize: $NOTARIZE"
 
 # ---- build -------------------------------------------------------------------------------------
 if [[ "$SKIP_BUILD" = 0 ]]; then
@@ -64,7 +64,7 @@ fi
 
 rm -rf "$WORK"
 mkdir -p "$WORK/bin"
-for bin in most-image most-image-cli; do
+for bin in acbrn-image acbrn-image-cli; do
   inputs=()
   for t in "${TARGETS[@]}"; do inputs+=("$CARGO_TARGET_DIR/$t/release/$bin"); done
   lipo -create -output "$WORK/bin/$bin" "${inputs[@]}"
@@ -116,13 +116,13 @@ staple() {
   done
 }
 
-# ---- Most Image.app ----------------------------------------------------------------------------
+# ---- A.CBRN! Image.app ----------------------------------------------------------------------------
 echo "==> assembling $APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 # Executable and icon carry the display name (CFBundleExecutable / CFBundleIconFile).
-cp "$WORK/bin/most-image" "$APP/Contents/MacOS/Most Image"
-cp "$WORK/bin/most-image-cli" "$APP/Contents/MacOS/most-image-cli"
-cp "$ROOT/assets/app-icon/most-image.icns" "$APP/Contents/Resources/Most Image.icns"
+cp "$WORK/bin/acbrn-image" "$APP/Contents/MacOS/A.CBRN! Image"
+cp "$WORK/bin/acbrn-image-cli" "$APP/Contents/MacOS/acbrn-image-cli"
+cp "$ROOT/assets/app-icon/acbrn-image.icns" "$APP/Contents/Resources/A.CBRN! Image.icns"
 # Notices for the bundled font fallback, included before the bundle is signed.
 # Apache-2.0 §4: con cada distribucion van una copia de la LICENCIA y los
 # avisos del NOTICE. Antes solo se copiaba el NOTICE y la atribucion: el
@@ -134,21 +134,21 @@ if [[ -n "${CRAFT_FONTS_DIR:-}" ]]; then
   copy_font_licences "$APP/Contents/Resources/Licenses"
 fi
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@SHORT_VERSION@/$SHORT_VERSION/g" \
-  -e "s/@BUILD_SHA@/${MOST_IMAGE_BUILD_SHA:-unknown}/g" \
+  -e "s/@BUILD_SHA@/${ACBRN_IMAGE_BUILD_SHA:-unknown}/g" \
   "$HERE/Info.plist.in" >"$APP/Contents/Info.plist"
 plutil -lint "$APP/Contents/Info.plist"
 printf 'APPL????' >"$APP/Contents/PkgInfo"
 
 # Sign inside-out: nested code first, then the bundle itself (no --deep on the final signature).
 # The bundled CLI is nested executable code; sign it before sealing the app bundle.
-sign --options runtime --identifier com.grupomostmexico.mostimage-cli "$APP/Contents/MacOS/most-image-cli"
-sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP/Contents/MacOS/Most Image"
+sign --options runtime --identifier com.acbrn.image-cli "$APP/Contents/MacOS/acbrn-image-cli"
+sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP/Contents/MacOS/A.CBRN! Image"
 sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP"
 codesign --verify --strict --deep --verbose=2 "$APP"
 
 if [[ "$NOTARIZE" = 1 ]]; then
-  ditto -c -k --keepParent "$APP" "$WORK/Most Image-notarize.zip"
-  notarize "$WORK/Most Image-notarize.zip"
+  ditto -c -k --keepParent "$APP" "$WORK/A.CBRN! Image-notarize.zip"
+  notarize "$WORK/A.CBRN! Image-notarize.zip"
   staple "$APP"
   spctl --assess --type execute -vvv "$APP"
 fi
@@ -157,7 +157,7 @@ fi
 echo "==> building $DMG"
 STAGE="$WORK/dmg"
 mkdir -p "$STAGE"
-ditto "$APP" "$STAGE/Most Image.app"
+ditto "$APP" "$STAGE/A.CBRN! Image.app"
 ln -s /Applications "$STAGE/Applications"
 # Finder window layout: background, icon size and positions (packaging/macos/dmg/README.md).
 mkdir -p "$STAGE/.background"
@@ -167,7 +167,7 @@ rm -f "$DMG" "$WORK/raw.dmg"
 # makehybrid + convert builds the image without attaching a device, unlike `create -srcfolder`,
 # which is flaky on CI runners ("Resource busy") and hangs in sandboxed sessions.
 # The volume name has no version: .DS_Store finds the background through an alias that includes it.
-hdiutil makehybrid -hfs -hfs-volume-name "Most Image" -hfs-openfolder "$STAGE" -o "$WORK/raw.dmg" "$STAGE"
+hdiutil makehybrid -hfs -hfs-volume-name "A.CBRN! Image" -hfs-openfolder "$STAGE" -o "$WORK/raw.dmg" "$STAGE"
 hdiutil convert "$WORK/raw.dmg" -format UDZO -imagekey zlib-level=9 -o "$DMG"
 rm -f "$WORK/raw.dmg"
 sign "$DMG"
@@ -180,20 +180,20 @@ fi
 
 # ---- CLI ---------------------------------------------------------------------------------------
 echo "==> building $CLI_ZIP"
-CLI_DIR="$WORK/most-image-cli-$VERSION-macos-$ARCH"
+CLI_DIR="$WORK/acbrn-image-cli-$VERSION-macos-$ARCH"
 mkdir -p "$CLI_DIR"
-cp "$WORK/bin/most-image-cli" "$CLI_DIR/"
+cp "$WORK/bin/acbrn-image-cli" "$CLI_DIR/"
 copy_docs "$CLI_DIR"
 # Same Developer ID and hardened runtime as the app, with an explicit reverse-DNS identifier
 # (codesign would otherwise use the bare file name).
-sign --options runtime --identifier com.grupomostmexico.mostimage-cli "$CLI_DIR/most-image-cli"
-codesign --verify --strict --verbose=2 "$CLI_DIR/most-image-cli"
+sign --options runtime --identifier com.acbrn.image-cli "$CLI_DIR/acbrn-image-cli"
+codesign --verify --strict --verbose=2 "$CLI_DIR/acbrn-image-cli"
 rm -f "$CLI_ZIP"
 ditto -c -k --keepParent "$CLI_DIR" "$CLI_ZIP"
 # notarytool accepts a zip of the bare binary. A bare Mach-O can't carry a stapled ticket, so
 # Gatekeeper looks the notarization up online when a quarantined copy first runs.
 if [[ "$NOTARIZE" = 1 ]]; then notarize "$CLI_ZIP"; fi
 
-"$WORK/bin/most-image-cli" --version
+"$WORK/bin/acbrn-image-cli" --version
 echo "==> done (check the artifacts as shipped with packaging/macos/verify.sh --arch $ARCH)"
 ls -lh "$DMG" "$CLI_ZIP"

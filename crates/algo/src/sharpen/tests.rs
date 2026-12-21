@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 use super::*;
 use photocraft_color::{ColorMode, PixelFormat, SampleType};
 use photocraft_raster::{Interrupt, Surface};
@@ -314,16 +314,16 @@ fn cancellation_stops_inside_a_tile_before_publishing() {
 #[ignore = "release full-operation baseline/candidate comparison; run alone"]
 fn unsharp_performance() {
     let number = |name: &str, default: i32| std::env::var(name).ok().and_then(|s| s.parse::<i32>().ok()).unwrap_or(default);
-    let (w, h, reps) = (number("MOST_IMAGE_UNSHARP_WIDTH", 1500), number("MOST_IMAGE_UNSHARP_HEIGHT", 1000), number("MOST_IMAGE_UNSHARP_REPS", 5));
+    let (w, h, reps) = (number("ACBRN_IMAGE_UNSHARP_WIDTH", 1500), number("ACBRN_IMAGE_UNSHARP_HEIGHT", 1000), number("ACBRN_IMAGE_UNSHARP_REPS", 5));
     assert!((1..=8192).contains(&w) && (1..=8192).contains(&h) && (1..=15).contains(&reps));
-    let depth = match number("MOST_IMAGE_UNSHARP_DEPTH", 8) {
+    let depth = match number("ACBRN_IMAGE_UNSHARP_DEPTH", 8) {
         8 => SampleType::U8,
         16 => SampleType::U16,
         32 => SampleType::F32,
         _ => panic!("depth"),
     };
     let area = Rect::new(0, 0, w, h);
-    let channels = number("MOST_IMAGE_UNSHARP_CHANNELS", 4);
+    let channels = number("ACBRN_IMAGE_UNSHARP_CHANNELS", 4);
     let (mode, alpha) = match channels {
         1 => (ColorMode::Grayscale, false),
         2 => (ColorMode::Grayscale, true),
@@ -333,9 +333,9 @@ fn unsharp_performance() {
         _ => panic!("channels 1..5"),
     };
     let surface = source(area, PixelFormat::new(mode, depth, alpha));
-    let measure = std::env::var("MOST_IMAGE_UNSHARP_MODE").unwrap_or_else(|_| "paired".into());
+    let measure = std::env::var("ACBRN_IMAGE_UNSHARP_MODE").unwrap_or_else(|_| "paired".into());
     assert!(matches!(measure.as_str(), "paired" | "reference" | "candidate"));
-    let cases = std::env::var("MOST_IMAGE_UNSHARP_CASES").unwrap_or_else(|_| "0.6:150:0,3:150:8,10:300:16,30:150:0".into());
+    let cases = std::env::var("ACBRN_IMAGE_UNSHARP_CASES").unwrap_or_else(|_| "0.6:150:0,3:150:8,10:300:16,30:150:0".into());
     for case in cases.split(',') {
         let values: Vec<f32> = case.split(':').map(|v| v.parse().unwrap()).collect();
         let (radius, amount, threshold) = (values[0], values[1], values[2]);
@@ -358,7 +358,7 @@ fn unsharp_performance() {
             }
             println!(
                 "{}",
-                serde_json::json!({"mode":measure,"width":w,"height":h,"channels":channels,"depth":number("MOST_IMAGE_UNSHARP_DEPTH",8),"radius":radius,"amount":amount,"threshold":threshold,"workers":workers(),"runs_ms":times})
+                serde_json::json!({"mode":measure,"width":w,"height":h,"channels":channels,"depth":number("ACBRN_IMAGE_UNSHARP_DEPTH",8),"radius":radius,"amount":amount,"threshold":threshold,"workers":workers(),"runs_ms":times})
             );
             continue;
         }
@@ -390,7 +390,7 @@ fn unsharp_performance() {
         };
         println!(
             "{}",
-            serde_json::json!({"width":w,"height":h,"channels":channels,"depth":number("MOST_IMAGE_UNSHARP_DEPTH",8),"radius":radius,"amount":amount,"threshold":threshold,"workers":workers(),"before_ms":a,"after_ms":b,"before_median_ms":median(&a),"after_median_ms":median(&b),"speedup":median(&a)/median(&b),"max_error":0})
+            serde_json::json!({"width":w,"height":h,"channels":channels,"depth":number("ACBRN_IMAGE_UNSHARP_DEPTH",8),"radius":radius,"amount":amount,"threshold":threshold,"workers":workers(),"before_ms":a,"after_ms":b,"before_median_ms":median(&a),"after_median_ms":median(&b),"speedup":median(&a)/median(&b),"max_error":0})
         );
     }
 }

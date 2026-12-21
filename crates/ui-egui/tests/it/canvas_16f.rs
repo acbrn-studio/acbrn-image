@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! 16/32-bit documents get an `Rgba16Float` canvas texture (#46): smooth gradients keep more than
 //! 256 levels, 32-bit values above 1.0 survive for View › 32-bit Preview Options, and 8-bit
 //! documents keep their `Rgba8Unorm` texture byte for byte. Skips when there is no GPU adapter or
@@ -28,7 +28,7 @@ fn canvas() -> Option<(GpuCanvas, RenderState)> {
         eprintln!("skipping: no GPU adapter");
         return None;
     };
-    if !gpu_canvas::supports_f16_canvas(&rs.adapter) || std::env::var("MOST_IMAGE_CANVAS_F16").as_deref() == Ok("0") {
+    if !gpu_canvas::supports_f16_canvas(&rs.adapter) || std::env::var("ACBRN_IMAGE_CANVAS_F16").as_deref() == Ok("0") {
         eprintln!("skipping: adapter can't render/filter Rgba16Float");
         return None;
     }
@@ -141,7 +141,7 @@ fn format_follows_depth_and_budget() {
     assert_eq!(g.format_for(SampleType::U16, [7360, 4912]), TextureFormat::Rgba16Float);
     assert_eq!(g.format_for(SampleType::F32, [7360, 4912]), TextureFormat::Rgba16Float);
     // Over the budget (a 14000² 16-bit document): 8-bit, so it stays on the GPU.
-    if std::env::var_os("MOST_IMAGE_CANVAS_F16").is_none() {
+    if std::env::var_os("ACBRN_IMAGE_CANVAS_F16").is_none() {
         assert_eq!(g.format_for(SampleType::U16, [14000, 14000]), TextureFormat::Rgba8Unorm);
     }
 }
@@ -191,7 +191,7 @@ fn screen(doc: Document, setup: &[(&str, serde_json::Value)], name: &str) -> Opt
                 PhotocraftApp::setup_context(&cc.egui_ctx, Default::default());
                 let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), Default::default());
                 if let Some(rs) = cc.wgpu_render_state.as_ref() {
-                    ok2.store(gpu_canvas::supports_f16_canvas(&rs.adapter) && std::env::var("MOST_IMAGE_CANVAS_F16").as_deref() != Ok("0"), Ordering::SeqCst);
+                    ok2.store(gpu_canvas::supports_f16_canvas(&rs.adapter) && std::env::var("ACBRN_IMAGE_CANVAS_F16").as_deref() != Ok("0"), Ordering::SeqCst);
                     app.set_wgpu(rs.clone());
                 }
                 app.session.open_document(doc, None);
@@ -232,7 +232,7 @@ fn sixteen_bit_gradient_on_screen() {
     let _gpu = gpu_lock();
     // A 16-bit ramp drawn by the app's canvas: smooth, monotonic, no visible steps.
     let doc = gradient(SampleType::U16, 2048, 1024, 0.0, 1.0);
-    let Some(img) = screen(doc, &[], "most-image-canvas-16f-gradient.png") else { return };
+    let Some(img) = screen(doc, &[], "acbrn-image-canvas-16f-gradient.png") else { return };
     let (n, step) = screen_levels(&img, img.h / 2, 150, 600);
     assert!(n > 100 && step <= 3, "{n} levels, max step {step}");
 }
@@ -243,7 +243,7 @@ fn thirty_two_bit_preview_exposes_values_above_one() {
     // A dark 32-bit ramp brightened +4 stops by View › 32-bit Preview Options: with an 8-bit
     // canvas texture its 0..1/16 range has 16 codes (banding); the float texture keeps it smooth.
     let doc = gradient(SampleType::F32, 2048, 1024, 0.0, 1.0 / 16.0);
-    let Some(img) = screen(doc, &[("view.thirtyTwoBitPreviewOptions", json!({"exposure": 4.0, "gamma": 1.0}))], "most-image-canvas-16f-hdr-ramp.png") else {
+    let Some(img) = screen(doc, &[("view.thirtyTwoBitPreviewOptions", json!({"exposure": 4.0, "gamma": 1.0}))], "acbrn-image-canvas-16f-hdr-ramp.png") else {
         return;
     };
     let (n, _) = screen_levels(&img, img.h / 2, 150, 600);
@@ -254,7 +254,7 @@ fn thirty_two_bit_preview_exposes_values_above_one() {
     let mut s = Surface::new(PixelFormat::new(ColorMode::Rgb, SampleType::F32, true));
     s.fill_rect(Rect::new(0, 0, 512, 512), &[2.0, 2.0, 2.0, 1.0]);
     flat.layers.push(Layer::new("bright", LayerContent::Raster(s)));
-    let Some(img) = screen(flat, &[("view.thirtyTwoBitPreviewOptions", json!({"exposure": -3.0, "gamma": 1.0}))], "most-image-canvas-16f-hdr-flat.png") else {
+    let Some(img) = screen(flat, &[("view.thirtyTwoBitPreviewOptions", json!({"exposure": -3.0, "gamma": 1.0}))], "acbrn-image-canvas-16f-hdr-flat.png") else {
         return;
     };
     let got = img.green(img.w * 2 / 5, img.h / 2) as f32;

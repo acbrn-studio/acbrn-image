@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Photoshop's Distort filter steps (#10605): Pinch, Polar Coordinates, Shear, Spherize, Twirl, Wave and
 //! ZigZag, each key in recorded order with the limits and defaults Photoshop measures.
 
@@ -45,7 +45,7 @@ pub(super) enum Key {
     /// An integer clamped to `min..=max` on import, as Photoshop clamps it; `default` when the
     /// step leaves it out.
     Int { key: &'static str, param: &'static str, min: i32, max: i32, default: i32 },
-    /// An enumeration (`ty`, Photoshop ↔ Most Image values); `default` is Photoshop's value when
+    /// An enumeration (`ty`, Photoshop ↔ A.CBRN! Image values); `default` is Photoshop's value when
     /// the step leaves it out. An unknown value, or one of another type, keeps the step.
     Enum { key: &'static str, param: &'static str, ty: &'static str, table: &'static [(&'static str, &'static str)], default: &'static str },
 }

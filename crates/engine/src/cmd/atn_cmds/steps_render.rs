@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Recorded descriptors for the Render filters.
 
 use std::hash::BuildHasher;
@@ -44,7 +44,7 @@ pub(super) fn clouds_from(id: &str, d: &Descriptor) -> Mapped {
 }
 
 /// Explicit colors and layer references have no fields in these ATN events. A seed has none
-/// either, but `seed: 0` (what Most Image's dialog records) is what the imported empty step
+/// either, but `seed: 0` (what A.CBRN! Image's dialog records) is what the imported empty step
 /// plays as, so it is dropped; any other seed would play differently and is refused.
 pub(super) fn clouds_to(_: &str, p: &Value) -> Option<Descriptor> {
     let seed_replays = p.get("seed").is_none_or(|s| s.as_f64() == Some(0.0));

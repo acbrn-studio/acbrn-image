@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! EXIF / TIFF orientation (#285): files are opened upright, and every export
 //! writes Orientation = 1 so the upright pixels are never rotated twice.
 
@@ -504,7 +504,7 @@ fn upright_exif_keeps_every_other_byte() {
         let ifd_end = 8 + 2 + 4 * 12 + 4;
         let make_at = ifd_end as u32;
         let sub_at = make_at + 12;
-        let mut tail = b"Most ImageCo".to_vec();
+        let mut tail = b"A.CBRN! ImageCo".to_vec();
         // Sub-IFD: one DateTimeOriginal-ish SHORT entry, then next-IFD 0.
         tail.extend_from_slice(&if big { 1u16.to_be_bytes() } else { 1u16.to_le_bytes() });
         tail.extend_from_slice(&if big { 0x9000u16.to_be_bytes() } else { 0x9000u16.to_le_bytes() });
@@ -525,7 +525,7 @@ fn upright_exif_keeps_every_other_byte() {
         assert_eq!(&fixed[..value], &prefixed[..value]);
         assert_eq!(&fixed[value + 2..], &prefixed[value + 2..]);
         // The offset-based Make string and the inline Software tag are intact.
-        assert_eq!(&fixed[6 + make_at as usize..][..12], b"Most ImageCo");
+        assert_eq!(&fixed[6 + make_at as usize..][..12], b"A.CBRN! ImageCo");
         assert!(fixed.windows(4).any(|w| w == b"PC1\0"));
     }
 }

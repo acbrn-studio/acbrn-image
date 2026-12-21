@@ -1,16 +1,16 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Camera Raw Filter › Save Settings… / Load Settings… (#4274): Adobe Camera Raw settings files
 //! (`.xmp`), the `crs:` namespace (`http://ns.adobe.com/camera-raw-settings/1.0/`) on an
 //! `x:xmpmeta/rdf:RDF/rdf:Description`, as attributes or as child elements.
 //!
 //! Loading applies only the settings the file holds, over the current ones, as Camera Raw's
-//! Load Settings does; settings Most Image has no control for (lens corrections, geometry,
+//! Load Settings does; settings A.CBRN! Image has no control for (lens corrections, geometry,
 //! defringe, …) are ignored and named in the report. The same reader fills the dialog from a
 //! raw file's sidecar (`IMG_0001.xmp` beside `IMG_0001.CR2`), and the writer keeps it. Saving writes every supported
 //! control, so loading the file in Photoshop reproduces the dialog.
 //!
 //! White balance: a Camera Raw Filter on a rendered image uses the relative
-//! `IncrementalTemperature` / `IncrementalTint` (−100..=100), which are Most Image's Temperature
+//! `IncrementalTemperature` / `IncrementalTint` (−100..=100), which are A.CBRN! Image's Temperature
 //! and Tint. The absolute `Temperature` (kelvin) / `Tint` of raw-file settings have no
 //! counterpart and are ignored.
 
@@ -24,7 +24,7 @@ pub const MAX_XMP_BYTES: usize = 4 * 1024 * 1024;
 
 type Field = fn(&mut CameraRaw) -> &mut f32;
 
-/// `crs:` scalar name, Most Image field, and the slider range values are clamped to.
+/// `crs:` scalar name, A.CBRN! Image field, and the slider range values are clamped to.
 const SCALARS: &[(&str, Field, f32, f32)] = &[
     ("IncrementalTemperature", |p| &mut p.temperature, -100.0, 100.0),
     ("IncrementalTint", |p| &mut p.tint, -100.0, 100.0),
@@ -155,7 +155,7 @@ const METADATA: &[&str] = &[
 pub struct LoadReport {
     /// How many settings were applied.
     pub applied: usize,
-    /// `crs:` settings without a Most Image control (set to something other than their neutral
+    /// `crs:` settings without a A.CBRN! Image control (set to something other than their neutral
     /// value), or with an unusable value, in file order.
     pub ignored: Vec<String>,
 }
@@ -176,7 +176,7 @@ fn curve(node: roxmltree::Node<'_, '_>) -> Option<Vec<[f32; 2]>> {
         points.push([number(x)?, number(y)?]);
     }
     validate_curve(&points).ok()?;
-    // Camera Raw's linear curve is the identity's two end points; Most Image's is empty.
+    // Camera Raw's linear curve is the identity's two end points; A.CBRN! Image's is empty.
     if points == [[0.0, 0.0], [255.0, 255.0]] {
         points.clear();
     }
@@ -276,10 +276,10 @@ fn escape(s: &str) -> String {
 }
 
 /// The XMP toolkit [`save`] names on `x:xmpmeta`.
-const TOOLKIT: &str = "Most Image";
+const TOOLKIT: &str = "A.CBRN! Image";
 const META_NS: &str = "adobe:ns:meta/";
 
-/// Did [`save`] write this file? True when its `x:xmpmeta` names Most Image as the toolkit
+/// Did [`save`] write this file? True when its `x:xmpmeta` names A.CBRN! Image as the toolkit
 /// (`x:xmptk`). Lightroom, Bridge and Camera Raw put their own toolkit there when they write a
 /// file, so a sidecar another application touched since reads false. Never panics.
 pub fn is_photocraft_xmp(bytes: &[u8]) -> bool {
@@ -299,7 +299,7 @@ pub fn save(params: &CameraRaw) -> String {
     let mut p = params.clone();
     let wb = if p.temperature != 0.0 || p.tint != 0.0 { "Custom" } else { "As Shot" };
     let mut out = String::from(
-        "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"Most Image\">\n <rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n  <rdf:Description rdf:about=\"\"\n    xmlns:crs=\"http://ns.adobe.com/camera-raw-settings/1.0/\"\n",
+        "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"A.CBRN! Image\">\n <rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n  <rdf:Description rdf:about=\"\"\n    xmlns:crs=\"http://ns.adobe.com/camera-raw-settings/1.0/\"\n",
     );
     out.push_str("   crs:Version=\"18.4\"\n   crs:ProcessVersion=\"15.4\"\n");
     out.push_str(&format!("   crs:WhiteBalance=\"{wb}\"\n"));
@@ -381,7 +381,7 @@ mod tests {
         assert_eq!((p.hsl_hue[3], p.hsl_sat[3]), (25.0, 20.0));
         assert_eq!((p.sharpen_amount, p.noise_luminance, p.grain_amount), (15.0, 5.0, 10.0));
         assert_eq!(p.grade_blending, 50.0);
-        // The linear tone curve is Most Image's empty one; an element-form setting is read too.
+        // The linear tone curve is A.CBRN! Image's empty one; an element-form setting is read too.
         assert!(p.point_curve.is_empty());
         assert_eq!(p.point_curve_red, vec![[0.0, 0.0], [128.0, 140.0], [255.0, 255.0]]);
         assert_eq!(p.dehaze, 12.0);
@@ -472,9 +472,9 @@ mod tests {
             &b""[..],
             b"<x:xmpmeta",
             b"<x:xmpmeta xmlns:x=\"adobe:ns:meta/\"/>",
-            b"<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" xmptk=\"Most Image\"/>",
-            b"<x:xmpmeta xmlns:x=\"other:ns/\" x:xmptk=\"Most Image\"/>",
-            b"<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"Most Image 2\"/>",
+            b"<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" xmptk=\"A.CBRN! Image\"/>",
+            b"<x:xmpmeta xmlns:x=\"other:ns/\" x:xmptk=\"A.CBRN! Image\"/>",
+            b"<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"A.CBRN! Image 2\"/>",
             b"\xff\xfe",
         ] {
             assert!(!is_photocraft_xmp(other), "{}", String::from_utf8_lossy(other));

@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Synthetic existing preview workload, including proxy creation, command/history and CPU
 //! flattening. Excludes scheduling, egui frames, display conversion, GPU upload/presentation.
 use photocraft_color::{Color, ColorMode, SampleType};
@@ -10,11 +10,11 @@ use std::time::Instant;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let n = |key: &str, default| std::env::var(key).ok().and_then(|s| s.parse::<u32>().ok()).unwrap_or(default);
-    let (w, h, reps) = (n("MOST_IMAGE_UNSHARP_WIDTH", 6000), n("MOST_IMAGE_UNSHARP_HEIGHT", 4000), n("MOST_IMAGE_UNSHARP_REPS", 5));
+    let (w, h, reps) = (n("ACBRN_IMAGE_UNSHARP_WIDTH", 6000), n("ACBRN_IMAGE_UNSHARP_HEIGHT", 4000), n("ACBRN_IMAGE_UNSHARP_REPS", 5));
     if w == 0 || h == 0 || w > 8192 || h > 8192 || !(1..=15).contains(&reps) {
         return Err("invalid benchmark dimensions/reps".into());
     }
-    let depth = match n("MOST_IMAGE_UNSHARP_DEPTH", 8) {
+    let depth = match n("ACBRN_IMAGE_UNSHARP_DEPTH", 8) {
         8 => SampleType::U8,
         16 => SampleType::U16,
         32 => SampleType::F32,
@@ -31,7 +31,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         s.write_region(Rect::new(0, y, w as i32, y + 1), &data);
     }
     let cmd = "filter.sharpen.unsharpMask";
-    let cases = std::env::var("MOST_IMAGE_UNSHARP_CASES").unwrap_or_else(|_| "0.6:150:0,3:150:8,10:300:16,30:150:0".into());
+    let cases = std::env::var("ACBRN_IMAGE_UNSHARP_CASES").unwrap_or_else(|_| "0.6:150:0,3:150:8,10:300:16,30:150:0".into());
     for case in cases.split(',') {
         let v: Vec<f64> = case.split(':').map(str::parse).collect::<Result<_, _>>()?;
         let (&radius, &amount, &threshold) = (v.first().ok_or("radius")?, v.get(1).ok_or("amount")?, v.get(2).ok_or("threshold")?);
@@ -60,7 +60,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             sorted.sort_by(f64::total_cmp);
             println!(
                 "{}",
-                json!({"width":w,"height":h,"depth":n("MOST_IMAGE_UNSHARP_DEPTH",8),"radius":radius,"amount":amount,"threshold":threshold,"proxy_factor":k,"runs_ms":times,"median_ms":sorted.get(sorted.len()/2),"checksum":checksum,"workers":rayon::current_num_threads(),"scope":"existing preview_document + CPU flatten; excludes GUI and GPU"})
+                json!({"width":w,"height":h,"depth":n("ACBRN_IMAGE_UNSHARP_DEPTH",8),"radius":radius,"amount":amount,"threshold":threshold,"proxy_factor":k,"runs_ms":times,"median_ms":sorted.get(sorted.len()/2),"checksum":checksum,"workers":rayon::current_num_threads(),"scope":"existing preview_document + CPU flatten; excludes GUI and GPU"})
             );
         }
     }

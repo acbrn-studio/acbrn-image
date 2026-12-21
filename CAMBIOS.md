@@ -1,6 +1,6 @@
 # Cambios respecto a la obra original
 
-Most Image es una obra derivada de **PhotoCraft**, del equipo ArtCraft y
+A.CBRN! Image es una obra derivada de **PhotoCraft**, del equipo ArtCraft y
 su comunidad (https://github.com/storytold/photocraft), distribuida bajo Apache-2.0.
 
 Este archivo cumple la cláusula 4(b) de Apache-2.0, que obliga a declarar los
@@ -9,11 +9,11 @@ cambios. Los archivos que admiten comentarios lo dicen además en su cabecera.
 ## Qué se ha cambiado
 
 - **La marca.** Se ha retirado la de ArtCraft —nombre, wordmark, logo y marca
-  «A»— y puesto la de Grupo MOST, como exige `docs/brand/LICENSE-brand.txt`
+  «A»— y puesto la de A.CBRN! Creative Studio, como exige `docs/brand/LICENSE-brand.txt`
   de la obra original para toda versión modificada.
-- Nombre de producto: `PhotoCraft` → `Most Image`.
-- Identificador del paquete: `ai.storyteller.photocraft` → `com.grupomostmexico.mostimage`.
-- Extensión de archivo: `.photocraft` → `.mostimage`.
+- Nombre de producto: `PhotoCraft` → `A.CBRN! Image`.
+- Identificador del paquete: `ai.storyteller.photocraft` → `com.acbrn.image`.
+- Extensión de archivo: `.photocraft` → `.acbrnimage`.
 - Icono de la aplicación y marca de la interfaz, sustituidos por los nuestros.
 - Carpeta `docs/brand/` de la obra original, eliminada.
 
@@ -32,7 +32,7 @@ Su formato no admite comentarios:
 
 Se han retirado los workflows que llamaban a
 `storytold/craft-common-actions` y se ha puesto uno propio,
-`.github/workflows/most-macos.yml`, que invoca el
+`.github/workflows/acbrn-macos.yml`, que invoca el
 `packaging/macos/package.sh` de este mismo repositorio.
 
 El motivo no es preferencia: `craft-common-actions` es público pero **no
@@ -49,13 +49,13 @@ El remarcado inicial cambió el contenido de los archivos pero no sus
 nombres. Se han renombrado los que se instalan en la máquina del cliente o
 los que descarga:
 
-- `packaging/linux/ai.storyteller.photocraft.*` → `packaging/linux/com.grupomostmexico.mostimage.*`
+- `packaging/linux/ai.storyteller.photocraft.*` → `packaging/linux/com.acbrn.image.*`
   (AppStream y Flatpak exigen además que ese nombre sea el identificador de
   la aplicación).
-- `packaging/windows/photocraft.wxs` y `.en-us.wxl` → `most-image.*`.
-- Nombre de los artefactos: `photocraft-<versión>-<sistema>` → `most-image-…`.
+- `packaging/windows/photocraft.wxs` y `.en-us.wxl` → `acbrn-image.*`.
+- Nombre de los artefactos: `photocraft-<versión>-<sistema>` → `acbrn-image-…`.
 - Recursos del icono: `photocraft.icns`, `photocraft.ico`, `photocraft-*.png` →
-  `most-image.*`, que es como los escribe nuestro generador. El código los
+  `acbrn-image.*`, que es como los escribe nuestro generador. El código los
   incrusta por nombre con `include_bytes!`, así que mientras no coincidían
   el programa no compilaba.
 
@@ -91,7 +91,7 @@ han tocado.
   que su licencia de marca pide.
 - `CompanyName` en los metadatos del ejecutable de Windows era «ArtCraft».
 - El instalador de Windows creaba la carpeta `ArtCraft` en el disco del
-  cliente; ahora `Grupo MOST`. La política que lo comprueba va al día.
+  cliente; ahora `A.CBRN! Creative Studio`. La política que lo comprueba va al día.
 - El Flatpak pedía acceso de lectura a `xdg-data/ArtCraft/`.
 - Los paquetes de Linux listaban una dirección suya como mantenedor.
 - Los tipos MIME que se registran en el sistema.
@@ -113,8 +113,8 @@ terminal—, pero media renombrada de un esquema es peor que ninguna.
 
 ## Atribución
 
-> Most Image está basado en PhotoCraft, del equipo ArtCraft y su
-> comunidad (https://github.com/storytold/photocraft), bajo licencia Apache-2.0. Grupo MOST no está
+> A.CBRN! Image está basado en PhotoCraft, del equipo ArtCraft y su
+> comunidad (https://github.com/storytold/photocraft), bajo licencia Apache-2.0. A.CBRN! Creative Studio no está
 > asociado con el equipo ArtCraft, que no patrocina ni avala este producto.
 
 Total de archivos modificados: 521.

@@ -1,10 +1,10 @@
-# Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 # .deb and .rpm packages (nfpm: https://nfpm.goreleaser.com). Run by package.sh, which stages
 # the file tree, substitutes its path for ${STAGE} (nfpm doesn't expand env vars in `src`) and
 # exports VERSION and NFPM_ARCH.
 #
 #   nfpm package -f packaging/linux/nfpm.yaml -p deb -t dist/release/
-name: most-image
+name: acbrn-image
 arch: ${NFPM_ARCH}
 platform: linux
 version: ${VERSION}
@@ -13,14 +13,14 @@ version_schema: semver
 release: 1
 section: graphics
 priority: optional
-maintainer: ${MOST_IMAGE_MAINTAINER}
-vendor: Grupo MOST
+maintainer: ${ACBRN_IMAGE_MAINTAINER}
+vendor: A.CBRN! Creative Studio
 license: MIT OR Apache-2.0
 description: |-
   Open-source, native image editor with familiar, professional tools.
   Layers, masks, adjustment layers, layer styles, type and brushes; opens and
   saves layered PSD/PSB files; 8/16/32-bit documents; GPU compositing (wgpu).
-  Includes most-image-cli, a headless converter and command runner.
+  Includes acbrn-image-cli, a headless converter and command runner.
 
 # The binaries link only glibc and libgcc_s directly. Windowing (X11/Wayland, xkbcommon) and the
 # GPU (Vulkan, EGL/GL) are loaded at runtime with dlopen, so they aren't ELF NEEDED entries and
@@ -66,11 +66,11 @@ overrides:
       - xdg-desktop-portal
 
 contents:
-  - src: ${STAGE}/usr/bin/most-image
-    dst: /usr/bin/most-image
+  - src: ${STAGE}/usr/bin/acbrn-image
+    dst: /usr/bin/acbrn-image
     file_info: { mode: 0755 }
-  - src: ${STAGE}/usr/bin/most-image-cli
-    dst: /usr/bin/most-image-cli
+  - src: ${STAGE}/usr/bin/acbrn-image-cli
+    dst: /usr/bin/acbrn-image-cli
     file_info: { mode: 0755 }
   - src: ${STAGE}/usr/share/
     dst: /usr/share/

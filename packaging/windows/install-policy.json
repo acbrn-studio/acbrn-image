@@ -1,21 +1,21 @@
 {
-  "id": "most-image",
-  "name": "Most Image",
+  "id": "acbrn-image",
+  "name": "A.CBRN! Image",
   "upgradeCode": "D9660F32-2D0A-4ABE-B73D-17BE25F1542C",
   "sources": [
-    "most-image.wxs"
+    "acbrn-image.wxs"
   ],
-  "icon": "assets/app-icon/most-image.ico",
+  "icon": "assets/app-icon/acbrn-image.ico",
   "localization": [
-    "most-image.en-us.wxl"
+    "acbrn-image.en-us.wxl"
   ],
   "extensions": [
     "UI",
     "Util"
   ],
   "payloads": [
-    "most-image-cli.exe",
-    "most-image.exe"
+    "acbrn-image-cli.exe",
+    "acbrn-image.exe"
   ],
   "registry": [
     [
@@ -152,151 +152,151 @@
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe",
+      "Software\\Classes\\Applications\\acbrn-image.exe",
       "FriendlyAppName",
-      "Most Image"
+      "A.CBRN! Image"
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\shell\\open\\command",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\shell\\open\\command",
       "",
       "\"[#PhotocraftExe]\" \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".pcraft",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".psd",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".psb",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".pdn",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".ora",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".kra",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".krz",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".png",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".jpg",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".jpeg",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".tif",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".tiff",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".webp",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".gif",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".bmp",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".tga",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".exr",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".hdr",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".avif",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".qoi",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\most-image.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\acbrn-image.exe\\SupportedTypes",
       ".ico",
       ""
     ],
     [
       "-1",
-      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\most-image.exe",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\acbrn-image.exe",
       "",
       "[#PhotocraftExe]"
     ],
     [
       "-1",
-      "Software\\Most Image",
+      "Software\\A.CBRN! Image",
       "InstallDir",
       "[INSTALLFOLDER]"
     ]

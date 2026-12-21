@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
-//! Camera profiles measured by Most Image, for raw formats that carry no colour description of
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+//! Camera profiles measured by A.CBRN! Image, for raw formats that carry no colour description of
 //! their own (DNG does; Nikon NEF does not).
 //!
 //! Clean-room: every number here comes from our own measurements of the camera's output, never
