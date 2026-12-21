@@ -1,7 +1,7 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 # Rendering
 
-Most Image has two compositors with distinct roles:
+A.CBRN! Image has two compositors with distinct roles:
 
 - `photocraft-compose` is the CPU compositor and correctness oracle used by export and tests.
 - `photocraft-gpu` plans and executes supported canvas composition through wgpu.
@@ -19,6 +19,6 @@ cargo run -p photocraft-ui-egui --example snapshot
 cargo test -p photocraft-gpu
 ```
 
-Performance-sensitive work should avoid full-surface work per frame, operate per tile, skip empty tiles, and cache by revision. The current commands and benchmark entry points are listed in [`docs/development.md`](https://github.com/mapachstudio/most-image/blob/main/docs/development.md).
+Performance-sensitive work should avoid full-surface work per frame, operate per tile, skip empty tiles, and cache by revision. The current commands and benchmark entry points are listed in [`docs/development.md`](https://github.com/acbrn-studio/acbrn-image/blob/main/docs/development.md).
 
 GPU processing is not a security sandbox. Dimensions, decoded buffers, shaders, and command parameters must be validated before resource creation or dispatch.

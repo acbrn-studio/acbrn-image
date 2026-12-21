@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 use super::batch::op_words;
 use super::consts::{MAP16, MAP32};
 use super::kit::MapDraw;
@@ -258,13 +258,13 @@ impl Compositor {
     }
 }
 
-/// A start time when `MOST_IMAGE_FX_TRACE=1` (it prints the CPU time of effect shapes and
+/// A start time when `ACBRN_IMAGE_FX_TRACE=1` (it prints the CPU time of effect shapes and
 /// distance fields); never on wasm.
 fn web_time_now() -> Option<std::time::Instant> {
     #[cfg(not(target_arch = "wasm32"))]
     {
         static T: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        T.get_or_init(|| std::env::var_os("MOST_IMAGE_FX_TRACE").is_some()).then(std::time::Instant::now)
+        T.get_or_init(|| std::env::var_os("ACBRN_IMAGE_FX_TRACE").is_some()).then(std::time::Instant::now)
     }
     #[cfg(target_arch = "wasm32")]
     None

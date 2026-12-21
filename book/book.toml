@@ -1,10 +1,10 @@
-# Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 [book]
-authors = ["Most Image contributors"]
+authors = ["A.CBRN! Image contributors"]
 language = "en"
 multilingual = false
 src = "src"
-title = "Most Image Documentation"
+title = "A.CBRN! Image Documentation"
 
 [build]
 build-dir = "output"
@@ -12,8 +12,8 @@ create-missing = false
 
 [output.html]
 git-repository-icon = "fa-github"
-git-repository-url = "https://github.com/mapachstudio/most-image"
-edit-url-template = "https://github.com/mapachstudio/most-image/edit/main/book/{path}"
+git-repository-url = "https://github.com/acbrn-studio/acbrn-image"
+edit-url-template = "https://github.com/acbrn-studio/acbrn-image/edit/main/book/{path}"
 preferred-dark-theme = "navy"
 smart-punctuation = true
 

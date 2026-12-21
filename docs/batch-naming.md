@@ -1,4 +1,4 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 # Batch output naming
 
 Select a recorded action, then open **File > Automate > Batch**. Source can be a folder (with
@@ -26,7 +26,7 @@ inputs flat into the output folder in input order. A later same-name result repl
 one, as measured in Photoshop 2026. **Stop On Error** leaves later inputs unprocessed;
 **Error Log** writes a UTF-16 LE file with a BOM and CRLF line endings even when no file fails.
 It starts with `Batch Start`, records a `File` / `Error` pair per failure, and ends with
-`Batch End`. The wording is English because Most Image does not have Photoshop's numeric error
+`Batch End`. The wording is English because A.CBRN! Image does not have Photoshop's numeric error
 codes or German message catalog. Folder batches report progress per file and
 can be cancelled after the current file. A cancelled batch returns `cancelled: true`, its
 completed `files`, and `skipped` inputs. Background job status is `cancelled` and retains
@@ -65,7 +65,7 @@ The [Photoshop 2026 Batch measurements](https://github.com/davidmann4/photocraft
 record flat subfolder output, last-result-wins collisions, and extension components that add a
 dot only at the end. `batch_include_all_subfolders`,
 `batch_naming_later_result_replaces_the_earlier_one`, and
-`extension_component_only_adds_a_dot_at_the_end` check those cases. Most Image deliberately
+`extension_component_only_adds_a_dot_at_the_end` check those cases. A.CBRN! Image deliberately
 rejects a plan that would replace another input file before it is read, to prevent data loss.
 The desktop Batch follows the measured flow: it shows no progress in the status bar, previews each
 input read-only on the canvas, and Esc asks whether to continue or stop. Headless control clients

@@ -1,10 +1,10 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 # Building
 
-Most Image uses the Rust workspace at the repository root. Install the stable Rust toolchain, clone the repository, and run commands from that root.
+A.CBRN! Image uses the Rust workspace at the repository root. Install the stable Rust toolchain, clone the repository, and run commands from that root.
 
 On Linux, install the windowing, GL and GTK development packages first. The development guide's
-[Prerequisites](https://github.com/mapachstudio/most-image/blob/main/docs/development.md#prerequisites)
+[Prerequisites](https://github.com/acbrn-studio/acbrn-image/blob/main/docs/development.md#prerequisites)
 list them for Debian/Ubuntu, Fedora, Arch and openSUSE.
 
 ```sh
@@ -23,7 +23,7 @@ cargo xtask layers
 cargo xtask wasm
 ```
 
-`cargo xtask wasm` requires the `wasm32-unknown-unknown` target. UI work should also be checked using the offscreen snapshot example described in the [development guide](https://github.com/mapachstudio/most-image/blob/main/docs/development.md).
+`cargo xtask wasm` requires the `wasm32-unknown-unknown` target. UI work should also be checked using the offscreen snapshot example described in the [development guide](https://github.com/acbrn-studio/acbrn-image/blob/main/docs/development.md).
 
 ## Build the documentation
 

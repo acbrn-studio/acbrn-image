@@ -15,7 +15,7 @@
 # pensel, justering, kanal, bane, historikk, alternativer, forvalg, strek, sløring, hurtigtaster …).
 # Clean-room: written from the plain meaning of the English labels; no proprietary localisation
 # resource was consulted or copied. Labels use sentence case, commands are imperatives and the
-# user is addressed as "du". Product, format and technology names (Most Image, ArtCraft, OpenType,
+# user is addressed as "du". Product, format and technology names (A.CBRN! Image, ArtCraft, OpenType,
 # CMYK, Lab …) and key caps keep their spelling; the trailing "…" of dialog commands is kept.
 # Decimal commas and a space before % follow Norwegian typography. Plural rule: one|other
 # (n != 1 -> other); nouns like "lag" (layer) have the same form in singular and plural.
@@ -544,9 +544,9 @@
 	Hide All	Skjul alt
 
 # Help
-	About Most Image	Om Most Image
-	Most Image Website	Most Images nettsted
-	Most Image on GitHub	Most Image på GitHub
+	About A.CBRN! Image	Om A.CBRN! Image
+	A.CBRN! Image Website	A.CBRN! Images nettsted
+	A.CBRN! Image on GitHub	A.CBRN! Image på GitHub
 	Report an Issue…	Rapporter et problem…
 	ArtCraft Website	ArtCraft-nettstedet
 	Join the ArtCraft Discord…	Bli med i ArtCraft-Discord…
@@ -627,11 +627,11 @@
 	Import Shortcuts…	Importer hurtigtaster…
 	Load a keyboard shortcut set saved as .kys	Last inn et hurtigtastsett lagret som .kys
 	Imported {n} shortcuts from {file}. Click OK to keep them.	Importerte {n} hurtigtaster fra {file}. Klikk OK for å beholde dem.
-	{n} commands are not in Most Image.	{n} kommandoer finnes ikke i Most Image.
+	{n} commands are not in A.CBRN! Image.	{n} kommandoer finnes ikke i A.CBRN! Image.
 	Keyboard shortcuts imported	Hurtigtaster importert
 	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	Hurtigtastsettet ditt {set} er i bruk her: {n} hurtigtaster avviker fra standard. Rediger › Hurtigtaster viser dem; Tilbakestill alle til standard angrer dette.
 	Import keyboard shortcuts?	Importere hurtigtaster?
-	Most Image found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from Most Image's. Import it?	Most Image fant hurtigtastsettet {set} fra et annet bilderedigeringsprogram på denne datamaskinen: {n} av hurtigtastene avviker fra Most Images. Importere det?
+	A.CBRN! Image found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from A.CBRN! Image's. Import it?	A.CBRN! Image fant hurtigtastsettet {set} fra et annet bilderedigeringsprogram på denne datamaskinen: {n} av hurtigtastene avviker fra A.CBRN! Images. Importere det?
 	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	Rediger › Hurtigtaster › Tilbakestill alle til standard angrer en import.
 	Don't Import	Ikke importer
 	The keyboard shortcut set was not imported: {error}	Hurtigtastsettet ble ikke importert: {error}
@@ -935,7 +935,7 @@
 	Embed Color Profile	Bygg inn fargeprofil
 	Assign Profile…	Tilordne profil…
 	Convert to Profile…	Konverter til profil…
-	Most Image Manages Colors	Most Image styrer farger
+	A.CBRN! Image Manages Colors	A.CBRN! Image styrer farger
 	Printer Manages Colors	Skriveren styrer farger
 	(print to the printer)	(skriv ut på skriveren)
 	Absolute Colorimetric	Absolutt kolorimetrisk
@@ -1538,15 +1538,15 @@
 	Use File › Open, or paste a copied image with {paste}.	Bruk Fil › Åpne, eller lim inn et kopiert bilde med {paste}.
 	Native file drag-and-drop is unavailable	Innebygd dra-og-slipp av filer er ikke tilgjengelig
 	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	Innebygd dra-og-slipp av filer støttes ikke på Wayland ennå. Bruk Fil › Åpne, eller kopier bildet i filbehandleren og lim det inn med {paste}.
-	To drop files, start Most Image under XWayland: `{command}`	For å slippe filer, start Most Image under XWayland: `{command}`
-	Or set Preferences › Performance › Linux display server to X11: Most Image then always starts under XWayland.	Eller sett Innstillinger › Ytelse › Linux-skjermtjener til X11: da starter Most Image alltid under XWayland.
+	To drop files, start A.CBRN! Image under XWayland: `{command}`	For å slippe filer, start A.CBRN! Image under XWayland: `{command}`
+	Or set Preferences › Performance › Linux display server to X11: A.CBRN! Image then always starts under XWayland.	Eller sett Innstillinger › Ytelse › Linux-skjermtjener til X11: da starter A.CBRN! Image alltid under XWayland.
 	Edit › Paste	Rediger › Lim inn
 	Photo	Foto
 	Print	Skriv ut
 	Art & Illustration	Kunst og illustrasjon
 	Mobile	Mobil
 	Film & Video	Film og video
-	Default Most Image Size	Standard Most Image-størrelse
+	Default A.CBRN! Image Size	Standard A.CBRN! Image-størrelse
 	Clipboard	Utklippstavle
 	Photo (2 × 3 in)	Foto (2 × 3 tommer)
 	Photo (4 × 6 in)	Foto (4 × 6 tommer)
@@ -1698,7 +1698,7 @@
 	Reverse	Snu rekkefølgen
 	Align with layer	Juster etter lag
 	Join us on Discord	Bli med oss på Discord
-	Most Image website	Most Images nettsted
+	A.CBRN! Image website	A.CBRN! Images nettsted
 	ArtCraft	ArtCraft
 	GitHub	GitHub
 	No character style	Ingen tegnstil
@@ -1724,9 +1724,9 @@
 	Don't Save	Ikke lagre
 	No	Nei
 	Yes	Ja
-	These settings aren't available in Most Image yet.	Disse innstillingene er ikke tilgjengelige i Most Image ennå.
+	These settings aren't available in A.CBRN! Image yet.	Disse innstillingene er ikke tilgjengelige i A.CBRN! Image ennå.
 	Shortcut removed.	Hurtigtasten er fjernet.
-	All shortcuts reset to Most Image defaults.	Alle hurtigtaster er tilbakestilt til Most Image-standard.
+	All shortcuts reset to A.CBRN! Image defaults.	Alle hurtigtaster er tilbakestilt til A.CBRN! Image-standard.
 	Add Shortcut	Legg til hurtigtast
 	Delete Shortcut	Slett hurtigtast
 	Press keys…	Trykk på taster…
@@ -2209,8 +2209,8 @@
 	Output:	Utdata:
 	Paint Overlay	Malingsoverlegg
 	Pattern Size	Mønsterstørrelse
-	Most Image	Most Image
-	Most Image — an open-source, native image editor written in Rust.	Most Image: et bilderedigeringsprogram med åpen kildekode, skrevet i Rust.
+	A.CBRN! Image	A.CBRN! Image
+	A.CBRN! Image — an open-source, native image editor written in Rust.	A.CBRN! Image: et bilderedigeringsprogram med åpen kildekode, skrevet i Rust.
 	Position and Size	Posisjon og størrelse
 	Preserve Details	Bevar detaljer
 	Preserve Luminosity	Bevar luminositet
@@ -2542,7 +2542,7 @@
 	Automatic uses GPU acceleration when available and falls back to CPU rendering on errors.	Automatisk bruker GPU-akselerasjon når det er tilgjengelig, og faller tilbake til CPU-gjengivelse ved feil.
 	Switched to CPU rendering	Byttet til CPU-gjengivelse
 	GPU acceleration could not continue. Your documents are unchanged.	GPU-akselerasjonen kunne ikke fortsette. Dokumentene dine er uendret.
-	Most Image is using the CPU image compositor. The window may still use your graphics adapter.	Most Image bruker CPU-bildekomposisjon. Vinduet kan fortsatt bruke grafikkortet ditt.
+	A.CBRN! Image is using the CPU image compositor. The window may still use your graphics adapter.	A.CBRN! Image bruker CPU-bildekomposisjon. Vinduet kan fortsatt bruke grafikkortet ditt.
 	Retry GPU requires a restart. Save your work first.	Prøv GPU på nytt krever omstart. Lagre arbeidet ditt først.
 	Retry GPU tries the graphics processor again now.	Prøv GPU på nytt prøver grafikkprosessoren igjen nå.
 	GPU acceleration resumed.	GPU-akselerasjon gjenopptatt.
@@ -2795,7 +2795,7 @@ fontWeight	Italic	Kursiv
 	Color to Alpha…	Farge til alfa…
 	Transparency Threshold	Gjennomsiktighetsterskel
 	Opacity Threshold	Dekkevneterskel
-	Most Image — Screen Color Picker	Most Image: skjermfargevelger
+	A.CBRN! Image — Screen Color Picker	A.CBRN! Image: skjermfargevelger
 
 	Rasterize svg groups deeper than	Rasteriser SVG-grupper dypere enn
 	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	0 slår av denne terskelen. SVG-grupper nestet dypere enn 100 nivåer rasteriseres alltid.
@@ -3179,7 +3179,7 @@ curves	Smooth	Jevn ut
 	{name} (Photoshop)	{name} (Photoshop)
 	{message} ({note})	{message} ({note})
 @plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	Lastet inn {n} handling fra {file}|Lastet inn {n} handlinger fra {file}
-@plural	{n} step has no Most Image equivalent yet|{n} steps have no Most Image equivalent yet	{n} trinn har ingen Most Image-ekvivalent ennå|{n} trinn har ingen Most Image-ekvivalent ennå
+@plural	{n} step has no A.CBRN! Image equivalent yet|{n} steps have no A.CBRN! Image equivalent yet	{n} trinn har ingen A.CBRN! Image-ekvivalent ennå|{n} trinn har ingen A.CBRN! Image-ekvivalent ennå
 @plural	Saved {n} action to {file}|Saved {n} actions to {file}	Lagret {n} handling til {file}|Lagret {n} handlinger til {file}
 @plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	{n} trinn uten Photoshop-ekvivalent ble utelatt|{n} trinn uten Photoshop-ekvivalent ble utelatt
 @plural	{n} action file loaded|{n} action files loaded	{n} handlingsfil lastet inn|{n} handlingsfiler lastet inn
@@ -3281,7 +3281,7 @@ curves	Smooth	Jevn ut
 	Shadow Mode	Skyggemodus
 	Shadow Color	Skyggefarge
 	Shadow Opacity	Skyggedekkevne
-# Most Image release checks.
+# A.CBRN! Image release checks.
 	Check for Updates…	Se etter oppdateringer…
 	Open the release page to choose an installer for your system.	Åpne utgivelsessiden for å velge et installasjonsprogram for systemet ditt.
 	Automatically Check for Updates	Se etter oppdateringer automatisk
@@ -3310,12 +3310,12 @@ curves	Smooth	Jevn ut
 	Bicubic Smoother	Bikubisk jevnere
 	Bicubic Sharper	Bikubisk skarpere
 	Pasting from other apps is unavailable	Innliming fra andre programmer er utilgjengelig
-	Most Image can't reach the system clipboard in this session. On Wayland, a Flatpak sandbox hides the protocol that images from other apps are read through.	Most Image får ikke tilgang til systemets utklippstavle i denne økten. På Wayland skjuler en Flatpak-sandkasse protokollen som bilder fra andre programmer leses gjennom.
-	To paste from other apps, start Most Image under XWayland: `{command}`	For å lime inn fra andre programmer, start Most Image under XWayland: `{command}`
-	Nothing to paste: Most Image can't read the system clipboard here	Ingenting å lime inn: Most Image kan ikke lese systemets utklippstavle her
+	A.CBRN! Image can't reach the system clipboard in this session. On Wayland, a Flatpak sandbox hides the protocol that images from other apps are read through.	A.CBRN! Image får ikke tilgang til systemets utklippstavle i denne økten. På Wayland skjuler en Flatpak-sandkasse protokollen som bilder fra andre programmer leses gjennom.
+	To paste from other apps, start A.CBRN! Image under XWayland: `{command}`	For å lime inn fra andre programmer, start A.CBRN! Image under XWayland: `{command}`
+	Nothing to paste: A.CBRN! Image can't read the system clipboard here	Ingenting å lime inn: A.CBRN! Image kan ikke lese systemets utklippstavle her
 	Delete this set	Slett dette settet
 	New Set…	Nytt sett…
-	Most Image Defaults	Most Image-standarder
+	A.CBRN! Image Defaults	A.CBRN! Image-standarder
 	Save a list of these shortcuts as a web page	Lagre en liste over disse hurtigtastene som en nettside
 	Save the changes to this set	Lagre endringene i dette settet
 	Save these shortcuts as a .kys file	Lagre disse hurtigtastene som en .kys-fil
@@ -4081,7 +4081,7 @@ curves	Smooth	Jevn ut
 	Multiple Flames Path Directions	Flere flammer etter banens retning
 	Multiple Flames Various Length	Flere flammer med ulik lengde
 	My Brushes	Mine pensler
-	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run Most Image under XWayland with `WAYLAND_DISPLAY= photocraft`.	Innebygd dra-og-slipp av filer støttes ikke på Wayland ennå. Bruk Fil › Åpne, eller kjør Most Image under XWayland med `WAYLAND_DISPLAY= photocraft`.
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run A.CBRN! Image under XWayland with `WAYLAND_DISPLAY= photocraft`.	Innebygd dra-og-slipp av filer støttes ikke på Wayland ennå. Bruk Fil › Åpne, eller kjør A.CBRN! Image under XWayland med `WAYLAND_DISPLAY= photocraft`.
 	Nearest	Nærmeste
 	Neon Glow	Neonglød
 	Neutralize	Nøytraliser
@@ -4168,7 +4168,7 @@ curves	Smooth	Jevn ut
 	Pentagon	Femkant
 	Percentage	Prosentdel
 	Permission denied	Tilgang nektet
-	Most Image keeps retrying; until a save succeeds, preference changes are lost when it closes.	Most Image prøver på nytt; til en lagring lykkes, går innstillingsendringer tapt når det lukkes.
+	A.CBRN! Image keeps retrying; until a save succeeds, preference changes are lost when it closes.	A.CBRN! Image prøver på nytt; til en lagring lykkes, går innstillingsendringer tapt når det lukkes.
 	Photomerge	Photomerge
 	Pick Color From Image	Velg farge fra bilde
 	Picture Frame	Bilderamme
@@ -4225,7 +4225,7 @@ curves	Smooth	Jevn ut
 	Pyramids	Pyramider
 	Quick Actions	Hurtighandlinger
 	Quit	Avslutt
-	Quit Most Image	Avslutt Most Image
+	Quit A.CBRN! Image	Avslutt A.CBRN! Image
 	Quit {app}	Avslutt {app}
 	R G B	R G B
 	R g b	R G B
@@ -4301,7 +4301,7 @@ curves	Smooth	Jevn ut
 	Save a Copy	Lagre en kopi
 	Save before closing?	Lagre før lukking?
 	Save for Web (Legacy)	Lagre for web (eldre)
-	Save your work and restart Most Image to retry GPU acceleration. CPU rendering remains active for this session.	Lagre arbeidet og start Most Image på nytt for å prøve GPU-akselerasjon igjen. CPU-gjengivelse er fortsatt aktiv i denne økten.
+	Save your work and restart A.CBRN! Image to retry GPU acceleration. CPU rendering remains active for this session.	Lagre arbeidet og start A.CBRN! Image på nytt for å prøve GPU-akselerasjon igjen. CPU-gjengivelse er fortsatt aktiv i denne økten.
 	Saved a copy as {path}	Lagret en kopi som {path}
 	Saved {path}; image assets: {n} in {dir}	Lagret {path}; bilderessurser: {n} i {dir}
 	Saving…	Lagrer…

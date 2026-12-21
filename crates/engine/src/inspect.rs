@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! JSON views of engine state for automation, tests and debugging.
 
 use std::collections::HashMap;
@@ -32,7 +32,7 @@ pub fn document(d: &DocState) -> Value {
 }
 
 /// [`document`] plus every text run and paragraph run, anti-aliasing and the full serialized
-/// layer-effect settings, for format round-trip checks (`most-image-cli info --detail`).
+/// layer-effect settings, for format round-trip checks (`acbrn-image-cli info --detail`).
 pub fn document_detail(d: &DocState) -> Value {
     document_with(d, true)
 }
@@ -84,7 +84,7 @@ pub fn layer(l: &Layer) -> Value {
 }
 
 /// [`layer`] plus every text run and paragraph run, anti-aliasing and the full serialized
-/// layer-effect settings, for format round-trip checks (`most-image-cli info --detail`).
+/// layer-effect settings, for format round-trip checks (`acbrn-image-cli info --detail`).
 pub fn layer_detail(l: &Layer) -> Value {
     layer_sel(l, &[], &smart_instances(std::slice::from_ref(l)), None, true)
 }
@@ -299,7 +299,7 @@ mod tests {
         assert!(!adj.to_string().contains('_'), "{adj}");
     }
 
-    /// #6541: an adjustment Most Image keeps but cannot render is reported as such, not as an Invert.
+    /// #6541: an adjustment A.CBRN! Image keeps but cannot render is reported as such, not as an Invert.
     #[test]
     fn an_unsupported_adjustment_layer_is_reported_as_kept_not_rendered() {
         let mut s = Session::new();

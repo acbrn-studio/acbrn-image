@@ -2,17 +2,17 @@
 <!-- AppStream metadata (software centres, Flathub). Template: package.sh and the Flatpak
      manifest substitute @VERSION@ and @DATE@ from Cargo.toml and the build date. -->
 <component type="desktop-application">
-  <id>com.grupomostmexico.mostimage</id>
+  <id>com.acbrn.image</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT OR Apache-2.0</project_license>
-  <name>Most Image</name>
+  <name>A.CBRN! Image</name>
   <summary>Edit photos and layered PSD documents</summary>
   <developer id="ai.storyteller">
-    <name>Grupo MOST</name>
+    <name>A.CBRN! Creative Studio</name>
   </developer>
   <description>
     <p>
-      Most Image is an open-source, native image editor with the familiar menus,
+      A.CBRN! Image is an open-source, native image editor with the familiar menus,
       shortcuts, panels and tools professionals expect: layers, masks, adjustment
       layers, layer styles, type and brushes.
     </p>
@@ -23,8 +23,8 @@
       <li>Every action is a command, scriptable from a CLI, a JSON control channel and an MCP server</li>
     </ul>
   </description>
-  <launchable type="desktop-id">com.grupomostmexico.mostimage.desktop</launchable>
-  <icon type="stock">com.grupomostmexico.mostimage</icon>
+  <launchable type="desktop-id">com.acbrn.image.desktop</launchable>
+  <icon type="stock">com.acbrn.image</icon>
   <!-- Only url types known to appstream 0.15 (Ubuntu 22.04, where CI validates): no vcs-browser. -->
   <categories>
     <category>Graphics</category>
@@ -40,7 +40,7 @@
   <screenshots>
     <screenshot type="default">
       <caption>Editing The Great Wave off Kanagawa with type layers and adjustment layers</caption>
-      <image>https://raw.githubusercontent.com/mapachstudio/most-image/main/docs/images/most-image-demo.jpg</image>
+      <image>https://raw.githubusercontent.com/acbrn-studio/acbrn-image/main/docs/images/acbrn-image-demo.jpg</image>
     </screenshot>
   </screenshots>
   <branding>
@@ -56,8 +56,8 @@
     <control>tablet</control>
   </supports>
   <provides>
-    <binary>most-image</binary>
-    <mediatype>application/x-most-image</mediatype>
+    <binary>acbrn-image</binary>
+    <mediatype>application/x-acbrn-image</mediatype>
     <mediatype>image/x-paintnet</mediatype>
     <mediatype>image/openraster</mediatype>
     <mediatype>application/x-krita</mediatype>

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 # AppImage CLI selection, argument boundaries, stdio and exit status (#3385, #3176).
 # No build or AppImage mount required; the bundled binaries are stand-ins.
 set -euo pipefail
@@ -7,17 +7,17 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 test_dir="$(mktemp -d)"
 trap 'rm -rf "$test_dir"' EXIT
-app_dir="$test_dir/Most Image test.AppDir"
+app_dir="$test_dir/A.CBRN! Image test.AppDir"
 mkdir -p "$app_dir/usr/bin" "$app_dir/usr/share/applications"
 cp "$HERE/AppRun" "$app_dir/AppRun"
-printf '[Desktop Entry]\nType=Application\nName=Most Image\nExec=most-image %%F\n' \
-  >"$app_dir/usr/share/applications/com.grupomostmexico.mostimage.desktop"
-cat >"$app_dir/usr/bin/most-image" <<'EOF'
+printf '[Desktop Entry]\nType=Application\nName=A.CBRN! Image\nExec=acbrn-image %%F\n' \
+  >"$app_dir/usr/share/applications/com.acbrn.image.desktop"
+cat >"$app_dir/usr/bin/acbrn-image" <<'EOF'
 #!/bin/sh
 printf 'gui\n'
 for arg do printf '<%s>\n' "$arg"; done
 EOF
-cat >"$app_dir/usr/bin/most-image-cli" <<'EOF'
+cat >"$app_dir/usr/bin/acbrn-image-cli" <<'EOF'
 #!/bin/sh
 case "${1:-}" in
   mcp)
@@ -32,8 +32,8 @@ case "${1:-}" in
     ;;
 esac
 EOF
-chmod +x "$app_dir/AppRun" "$app_dir/usr/bin/most-image" "$app_dir/usr/bin/most-image-cli"
-export APPIMAGE="$test_dir/Most Image test.AppImage"
+chmod +x "$app_dir/AppRun" "$app_dir/usr/bin/acbrn-image" "$app_dir/usr/bin/acbrn-image-cli"
+export APPIMAGE="$test_dir/A.CBRN! Image test.AppImage"
 : >"$APPIMAGE"
 export ARGV0="$APPIMAGE"
 export XDG_DATA_HOME="$test_dir/data"
@@ -46,11 +46,11 @@ expected=$'cli\n<convert>\n<input file.png>\n<>\n<*.psd>\n<--out>\n<output file.
 [ "$("$app_dir/AppRun" --cli)" = cli ] || fail "empty CLI invocation"
 
 # The AppImage runtime exposes the original symlink name through ARGV0.
-for argv0 in most-image-cli ./most-image-cli "$test_dir/with spaces/most-image-cli"; do
+for argv0 in acbrn-image-cli ./acbrn-image-cli "$test_dir/with spaces/acbrn-image-cli"; do
   out="$(ARGV0="$argv0" "$app_dir/AppRun" --version)"
   [ "$out" = $'cli\n<--version>' ] || fail "CLI symlink not selected: $argv0"
 done
-out="$(ARGV0=most-image-cli "$app_dir/AppRun" --cli --version)"
+out="$(ARGV0=acbrn-image-cli "$app_dir/AppRun" --cli --version)"
 [ "$out" = $'cli\n<--version>' ] || fail "CLI selector not removed with a symlink"
 
 request='{"jsonrpc":"2.0","id":1,"method":"initialize"}'
@@ -65,12 +65,12 @@ status=0
 # GUI invocations still forward all arguments; only a leading --cli is a selector.
 out="$("$app_dir/AppRun" 'input file.png' --cli)"
 [ "$out" = $'gui\n<input file.png>\n<--cli>' ] || fail "GUI arguments changed: $out"
-[ -f "$XDG_DATA_HOME/applications/com.grupomostmexico.mostimage.desktop" ] || fail "GUI integration lost"
-out="$(ARGV0=another-most-image-cli "$app_dir/AppRun" mcp)"
+[ -f "$XDG_DATA_HOME/applications/com.acbrn.image.desktop" ] || fail "GUI integration lost"
+out="$(ARGV0=another-acbrn-image-cli "$app_dir/AppRun" mcp)"
 [ "$out" = $'gui\n<mcp>' ] || fail "an unrelated filename selected CLI"
 
 # A broken package must fail visibly, rather than silently opening the GUI.
-rm "$app_dir/usr/bin/most-image-cli"
+rm "$app_dir/usr/bin/acbrn-image-cli"
 status=0
 "$app_dir/AppRun" --cli --version >"$test_dir/missing-out" 2>"$test_dir/missing-err" || status=$?
 [ "$status" != 0 ] || fail "missing CLI succeeded"

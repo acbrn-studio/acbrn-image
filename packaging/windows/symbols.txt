@@ -1,15 +1,15 @@
-Most Image debug symbols
+A.CBRN! Image debug symbols
 
-most-image.pdb and photocraft_cli.pdb are the debug symbols of most-image.exe and
-most-image-cli.exe from the release with the same version and architecture as this zip. They
+acbrn-image.pdb and photocraft_cli.pdb are the debug symbols of acbrn-image.exe and
+acbrn-image-cli.exe from the release with the same version and architecture as this zip. They
 were written by the same build as those exes, so they match only them: a PDB from a local build
 of the same commit doesn't.
 
-They hold Most Image's function names (release builds carry no source line tables), which is
-what a profiler needs to show where the time goes. Most Image doesn't need them to run.
+They hold A.CBRN! Image's function names (release builds carry no source line tables), which is
+what a profiler needs to show where the time goes. A.CBRN! Image doesn't need them to run.
 
-To use them, either copy both files next to most-image.exe (the installer's folder, by default
-C:\Program Files\Most Image), or add this folder to the profiler's symbol path:
+To use them, either copy both files next to acbrn-image.exe (the installer's folder, by default
+C:\Program Files\A.CBRN! Image), or add this folder to the profiler's symbol path:
 
   Windows Performance Analyzer: Trace > Configure Symbol Paths, add this folder, then
                                 Trace > Load Symbols.
@@ -17,5 +17,5 @@ C:\Program Files\Most Image), or add this folder to the profiler's symbol path:
   Visual Studio:                Tools > Options > Debugging > Symbols, add this folder.
   Any tool reading _NT_SYMBOL_PATH: set _NT_SYMBOL_PATH to this folder.
 
-When you share a profile in a Most Image issue, say which version and architecture you ran
+When you share a profile in a A.CBRN! Image issue, say which version and architecture you ran
 (Help > System Info).

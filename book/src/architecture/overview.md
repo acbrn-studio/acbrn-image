@@ -1,7 +1,7 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 # Architecture overview
 
-Most Image separates the document engine from presentation and transport. The desktop UI, CLI, JSON control channel, and MCP server reach editing behavior through the command registry rather than maintaining separate implementations.
+A.CBRN! Image separates the document engine from presentation and transport. The desktop UI, CLI, JSON control channel, and MCP server reach editing behavior through the command registry rather than maintaining separate implementations.
 
 ```text
 desktop UI       CLI       JSON control       MCP
@@ -19,7 +19,7 @@ desktop UI       CLI       JSON control       MCP
 
 The enforced dependency direction runs from format-independent foundation crates through the document and operation layers to composition, I/O, the engine, and finally UI/automation. `cargo xtask layers` checks this rule.
 
-The complete design narrative and dependency diagram remain in [`docs/architecture.md`](https://github.com/mapachstudio/most-image/blob/main/docs/architecture.md). That document contains historical design material as well as implemented architecture; confirm behavior in current source when security or compatibility depends on it.
+The complete design narrative and dependency diagram remain in [`docs/architecture.md`](https://github.com/acbrn-studio/acbrn-image/blob/main/docs/architecture.md). That document contains historical design material as well as implemented architecture; confirm behavior in current source when security or compatibility depends on it.
 
 ## Core properties
 

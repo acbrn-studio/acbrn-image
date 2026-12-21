@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Catalog metadata, strict tool envelopes and live resources.
 use super::{Arc, Backend, BatchParams, DocIndex, ListParams, McpError, Parameters, PhotocraftMcp, RunParams, ServerHandler, Value, json};
 use rmcp::RoleServer;
@@ -10,7 +10,7 @@ use rmcp::service::RequestContext;
 
 const DOCUMENT: &str = "photocraft://document";
 const COMMANDS: &str = "photocraft://commands";
-const INSTRUCTIONS: &str = "Most Image image editor. Start with doc_new/doc_open, discover ids and parameter docs with command_list, edit with command_run or command_batch (one history step per command). Inspect with doc_inspect and render_preview; doc_save writes native .pcraft or exports by extension. File paths are relative to the read/write roots granted at launch. ui_inspect/ui_screenshot and other ui_* tools require bridge mode. Read photocraft://document and photocraft://commands for live JSON state.";
+const INSTRUCTIONS: &str = "A.CBRN! Image image editor. Start with doc_new/doc_open, discover ids and parameter docs with command_list, edit with command_run or command_batch (one history step per command). Inspect with doc_inspect and render_preview; doc_save writes native .pcraft or exports by extension. File paths are relative to the read/write roots granted at launch. ui_inspect/ui_screenshot and other ui_* tools require bridge mode. Read photocraft://document and photocraft://commands for live JSON state.";
 
 fn annotated(mut tool: Tool) -> Tool {
     let words = tool.name.replace('_', " ");
@@ -34,10 +34,10 @@ impl ServerHandler for PhotocraftMcp {
     fn get_info(&self) -> ServerConfig {
         ServerConfig::new(ServerCapabilities::builder().enable_tools().enable_resources().build())
             // `name` is the protocol identifier a client's configuration may key on, so it
-            // stays; `title` is what a client DISPLAYS. Most Vector, Most Interface and Most
+            // stays; `title` is what a client DISPLAYS. A.CBRN! Vector, A.CBRN! Interface and Most
             // Anything all send both, and this was the only one of the four sending just the
             // name — so every MCP client showed the original brand as this program's identity.
-            .with_server_info(Implementation::new("photocraft", env!("CARGO_PKG_VERSION")).with_title("Most Image"))
+            .with_server_info(Implementation::new("photocraft", env!("CARGO_PKG_VERSION")).with_title("A.CBRN! Image"))
             .with_instructions(INSTRUCTIONS)
     }
 

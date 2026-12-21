@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Check the macOS release artifacts exactly as users download them:
 #
-#   $DIST/most-image-<version>-macos-<arch>.dmg       signed, notarized, ticket stapled
-#   $DIST/most-image-cli-<version>-macos-<arch>.zip   unpacked here; the binary inside must be
+#   $DIST/acbrn-image-<version>-macos-<arch>.dmg       signed, notarized, ticket stapled
+#   $DIST/acbrn-image-cli-<version>-macos-<arch>.zip   unpacked here; the binary inside must be
 #                                                    Developer ID signed with the hardened runtime,
 #                                                    timestamped and notarized
 #
@@ -37,8 +37,8 @@ case "$ARCH" in
   *) echo "unknown --arch $ARCH" >&2; exit 2 ;;
 esac
 
-DMG="$DIST/most-image-$VERSION-macos-$ARCH.dmg"
-CLI_ZIP="$DIST/most-image-cli-$VERSION-macos-$ARCH.zip"
+DMG="$DIST/acbrn-image-$VERSION-macos-$ARCH.dmg"
+CLI_ZIP="$DIST/acbrn-image-cli-$VERSION-macos-$ARCH.zip"
 IDENTITY="${MACOS_SIGN_IDENTITY:--}"
 STRICT=0
 if [[ "$IDENTITY" != "-" ]] && [[ -n "${APPLE_ID:-}" ]] && [[ -n "${APPLE_PASSWORD:-}" ]] && [[ -n "${APPLE_TEAM_ID:-}" ]]; then
@@ -88,15 +88,15 @@ for f in "$DMG" "$CLI_ZIP"; do
   fi
 done
 
-WORK="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/most-image-verify.XXXXXX")"
+WORK="$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/acbrn-image-verify.XXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
 
 # ---- CLI zip -----------------------------------------------------------------------------------
 echo "==> $(basename "$CLI_ZIP")"
 ditto -x -k "$CLI_ZIP" "$WORK/cli"
-CLI="$WORK/cli/most-image-cli-$VERSION-macos-$ARCH/most-image-cli"
+CLI="$WORK/cli/acbrn-image-cli-$VERSION-macos-$ARCH/acbrn-image-cli"
 if [[ ! -x "$CLI" ]]; then
-  echo "error: $(basename "$CLI_ZIP") has no executable most-image-cli-$VERSION-macos-$ARCH/most-image-cli" >&2
+  echo "error: $(basename "$CLI_ZIP") has no executable acbrn-image-cli-$VERSION-macos-$ARCH/acbrn-image-cli" >&2
   exit 1
 fi
 
@@ -104,7 +104,7 @@ archs="$(lipo -archs "$CLI")"
 for a in $WANT_ARCHS; do
   case " $archs " in
     *" $a "*) ;;
-    *) echo "error: most-image-cli lacks $a (has: $archs)" >&2; exit 1 ;;
+    *) echo "error: acbrn-image-cli lacks $a (has: $archs)" >&2; exit 1 ;;
   esac
 done
 
@@ -114,22 +114,22 @@ details="$(codesign -d --verbose=2 "$CLI" 2>&1)"
 printf '%s\n' "$details" | grep -E '^(Identifier|Format|CodeDirectory|Authority|Timestamp|TeamIdentifier)[= ]' || true
 
 printf '%s\n' "$details" | grep -Eq '^CodeDirectory .*flags=0x[0-9a-f]+\([^)]*runtime' \
-  || fail "most-image-cli is not signed with the hardened runtime"
+  || fail "acbrn-image-cli is not signed with the hardened runtime"
 printf '%s\n' "$details" | grep -q '^Authority=Developer ID Application:' \
-  || fail "most-image-cli is not signed with a Developer ID Application identity"
+  || fail "acbrn-image-cli is not signed with a Developer ID Application identity"
 printf '%s\n' "$details" | grep -q '^Timestamp=' \
-  || fail "most-image-cli signature has no secure timestamp"
+  || fail "acbrn-image-cli signature has no secure timestamp"
 if [[ -n "${APPLE_TEAM_ID:-}" ]]; then
   printf '%s\n' "$details" | grep -qx "TeamIdentifier=$APPLE_TEAM_ID" \
-    || fail "most-image-cli is signed by a different team"
+    || fail "acbrn-image-cli is signed by a different team"
 fi
 if gk="$(assess --assess --type install -vv "$CLI")"; then
   printf '%s\n' "$gk"
   printf '%s\n' "$gk" | grep -q 'source=Notarized Developer ID' \
-    || fail "Gatekeeper accepts most-image-cli but not as notarized"
+    || fail "Gatekeeper accepts acbrn-image-cli but not as notarized"
 else
   printf '%s\n' "$gk"
-  fail "Gatekeeper rejects most-image-cli (not notarized?)"
+  fail "Gatekeeper rejects acbrn-image-cli (not notarized?)"
 fi
 "$CLI" --version
 

@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 use super::export::{CELL_SIZE, blend_options, is_meta, pi, rgbc, whole};
 use super::placed::enumv;
 use super::{
@@ -8,7 +8,7 @@ use super::{
 
 // ---------- the filters we model ----------
 
-/// Photoshop filter → Most Image command, keyed by the `Fltr` class (and `filterID`).
+/// Photoshop filter → A.CBRN! Image command, keyed by the `Fltr` class (and `filterID`).
 pub(super) struct Known {
     pub(super) class: &'static str,
     pub(super) filter_id: i32,
@@ -107,7 +107,7 @@ pub(super) const NO_OPTIONS: [&str; 11] = ["Blr ", "BlrM", "Avrg", "Dspc", "FndE
 // Dust & Scratches (filterID DstS): DstS { Rds  long, Thsh long }
 // ```
 //
-// Most Image's Smart Sharpen removes a Gaussian blur, non-legacy: Lens Blur, Motion Blur, legacy
+// A.CBRN! Image's Smart Sharpen removes a Gaussian blur, non-legacy: Lens Blur, Motion Blur, legacy
 // mode, Shadow/Highlight settings or any other key keep the whole entry verbatim. `presetKind`
 // only names the dialog's preset: it is accepted on open but not kept (the engine takes no such
 // parameter) and not written (Photoshop leaves it out of entries with explicit values).
@@ -124,7 +124,7 @@ fn unit_in(d: &Descriptor, key: &str, u: &[u8; 4], lo: f64, hi: f64) -> Option<f
     }
 }
 
-/// `filter.sharpen.smartSharpen` params; `None` for a setting Most Image doesn't render.
+/// `filter.sharpen.smartSharpen` params; `None` for a setting A.CBRN! Image doesn't render.
 fn smart_sharpen_params(f: &Descriptor) -> Option<J> {
     if f.items.iter().any(|(k, _)| !SMART_SHARPEN_KEYS.iter().any(|x| k.is(x))) {
         return None;
@@ -146,7 +146,7 @@ fn smart_sharpen_params(f: &Descriptor) -> Option<J> {
     Some(J::Object(out))
 }
 
-/// Photoshop enum codes ↔ Most Image parameter values, per filter setting.
+/// Photoshop enum codes ↔ A.CBRN! Image parameter values, per filter setting.
 pub(super) const RIPPLE_SIZE: [(&[u8; 4], &str); 3] = [(b"Sml ", "small"), (b"Mdm ", "medium"), (b"Lrg ", "large")];
 
 pub(super) const SPHERIZE_MODE: [(&[u8; 4], &str); 3] = [(b"Nrml", "normal"), (b"HrzO", "horizontalOnly"), (b"VrtO", "verticalOnly")];
@@ -159,7 +159,7 @@ pub(super) const WAVE_TYPE: [(&[u8; 4], &str); 3] = [(b"WvSn", "sine"), (b"WvTr"
 
 pub(super) const UNDEFINED_AREAS: [(&[u8; 4], &str); 2] = [(b"WrpA", "wrap"), (b"RptE", "repeat")];
 
-/// The PSD filter record that Most Image's `command` is written as, if it has one.
+/// The PSD filter record that A.CBRN! Image's `command` is written as, if it has one.
 pub(super) fn known_by_command(command: &str) -> Option<&'static Known> {
     KNOWN.iter().find(|k| k.command == command)
 }
@@ -491,7 +491,7 @@ fn distort_filter_params(class: &str, f: &Descriptor) -> Option<J> {
             json!({"amount": int(f, "Amnt")?, "ridges": int(f, "NmbR")?, "style": enum_name(f, "ZZTy", "ZZTy", &ZIGZAG_STYLE)?})
         }
         ("Wave", Some(f)) if exact_keys(f, &WAVE_KEYS) => {
-            // Most Image's Wave has no Scale: a scaled wave stays verbatim rather than lose it. The
+            // A.CBRN! Image's Wave has no Scale: a scaled wave stays verbatim rather than lose it. The
             // same for more generators than the renderer models, which would draw fewer than
             // Photoshop did (and than the file asks for, once its cached pixels are re-rendered).
             let generators = int(f, "NmbG")?;

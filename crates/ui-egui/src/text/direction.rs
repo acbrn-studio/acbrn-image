@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Right-to-left shell layout (Arabic, Hebrew, Persian, Urdu).
 //!
 //! The direction follows the UI language ([`crate::i18n::Lang::dir`]). In a right-to-left
@@ -11,7 +11,7 @@
 //! Rows nested in a [`row`] follow it on their own: egui starts a `ui.horizontal*` row from the
 //! right when its parent layout runs right-to-left.
 //!
-//! `MOST_IMAGE_UI_DIRECTION=rtl` (or `ltr`) forces a direction whatever the language, so the
+//! `ACBRN_IMAGE_UI_DIRECTION=rtl` (or `ltr`) forces a direction whatever the language, so the
 //! mirrored layout can be checked before a right-to-left catalog is installed. It is read once
 //! per process; the web build has no environment and always follows the language.
 
@@ -56,7 +56,7 @@ pub fn direction_scope(dir: Dir) -> impl Drop {
 
 fn env_override() -> Option<Dir> {
     static ENV: OnceLock<Option<Dir>> = OnceLock::new();
-    *ENV.get_or_init(|| parse_dir(&std::env::var("MOST_IMAGE_UI_DIRECTION").ok()?))
+    *ENV.get_or_init(|| parse_dir(&std::env::var("ACBRN_IMAGE_UI_DIRECTION").ok()?))
 }
 
 /// `rtl` / `ltr`, any case; anything else (including empty) follows the language.

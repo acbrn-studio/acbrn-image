@@ -1,16 +1,16 @@
-# Valida el empaquetado de Most Image: segundos, sin compilar Rust.
+# Valida el empaquetado de A.CBRN! Image: segundos, sin compilar Rust.
 #
-# Escrito por Grupo MOST. NO llama a workflows de terceros: ver
+# Escrito por A.CBRN! Creative Studio. NO llama a workflows de terceros: ver
 # tools/flujo-empaquetado.py en el repositorio de la suite para el porqué.
 #
 # Lo que esto caza no lo ve leer el código. El `Info.plist` de macOS declaraba
-# la extensión del tipo nativo con un guion —`most-vector`, que no existe—, así
+# la extensión del tipo nativo con un guion —`acbrn-vector`, que no existe—, así
 # que un documento nuestro al doble clic no abría el programa. Estaba en el
 # .app que se distribuye y solo se vio ejecutando las pruebas del empaquetado.
 # Linux y Windows traen los mismos metadatos y nunca se habían validado.
 #
 # No usa ningún secreto.
-name: Most Image · Empaquetado
+name: A.CBRN! Image · Empaquetado
 
 on:
   workflow_dispatch:
@@ -55,7 +55,7 @@ jobs:
           shellcheck -S error "${archivos[@]}"
 
       - name: La entrada de escritorio
-        run: desktop-file-validate packaging/linux/com.grupomostmexico.mostimage.desktop
+        run: desktop-file-validate packaging/linux/com.acbrn.image.desktop
 
       # El metainfo es una plantilla: package.sh sustituye @VERSION@ y @DATE@.
       # Aquí se pone cualquier valor válido, porque lo que se valida es la
@@ -70,7 +70,7 @@ jobs:
         run: |
           set -uo pipefail
           sed -e 's/@VERSION@/9.9.9/g' -e 's/@DATE@/2026-01-01/g' \
-            packaging/linux/com.grupomostmexico.mostimage.metainfo.xml.in > "$RUNNER_TEMP/metainfo.xml"
+            packaging/linux/com.acbrn.image.metainfo.xml.in > "$RUNNER_TEMP/metainfo.xml"
           salida=$(appstreamcli validate --no-net --explain "$RUNNER_TEMP/metainfo.xml" 2>&1) || true
           echo "$salida"
           if grep -qE '^E:' <<<"$salida"; then
@@ -82,14 +82,14 @@ jobs:
           fi
 
       - name: Los tipos MIME
-        if: ${{ hashFiles('packaging/linux/com.grupomostmexico.mostimage.mime.xml') != '' }}
+        if: ${{ hashFiles('packaging/linux/com.acbrn.image.mime.xml') != '' }}
         run: |
-          python3 -c "import xml.etree.ElementTree as E; E.parse('packaging/linux/com.grupomostmexico.mostimage.mime.xml')"
+          python3 -c "import xml.etree.ElementTree as E; E.parse('packaging/linux/com.acbrn.image.mime.xml')"
           echo "globs declarados:"
-          grep -o 'glob pattern="[^"]*"' packaging/linux/com.grupomostmexico.mostimage.mime.xml
+          grep -o 'glob pattern="[^"]*"' packaging/linux/com.acbrn.image.mime.xml
 
       # La extensión que declara el empaquetado no puede llevar guion: el
-      # nombre del paquete es `most-vector`, la extensión es `mostvector`, y mi
+      # nombre del paquete es `acbrn-vector`, la extensión es `acbrnvector`, y mi
       # remarcado confundió las dos formas en dos programas de cuatro.
       - name: Ninguna extensión declarada con guion
         run: |

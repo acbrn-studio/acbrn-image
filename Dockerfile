@@ -41,10 +41,10 @@ ARG CARGO_PROFILE_WASM_RELEASE_LTO=thin
 ARG CARGO_BUILD_JOBS=1
 # Optional build provenance shown in About and `--version` (crates/engine/src/build_info.rs).
 # .git is not in the build context, so pass it in, e.g.
-#   --build-arg MOST_IMAGE_BUILD_SHA=$(git rev-parse HEAD) --build-arg MOST_IMAGE_BUILD_DATE=$(date -u +%F)
+#   --build-arg ACBRN_IMAGE_BUILD_SHA=$(git rev-parse HEAD) --build-arg ACBRN_IMAGE_BUILD_DATE=$(date -u +%F)
 # Left empty, the build reports itself as a dev build.
-ARG MOST_IMAGE_BUILD_SHA=
-ARG MOST_IMAGE_BUILD_DATE=
+ARG ACBRN_IMAGE_BUILD_SHA=
+ARG ACBRN_IMAGE_BUILD_DATE=
 # index.html selects the wasm-release profile, HEIF support and wasm-opt -Oz.
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=cache,target=/src/target \

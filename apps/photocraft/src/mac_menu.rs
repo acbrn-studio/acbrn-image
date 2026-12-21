@@ -1,6 +1,6 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! The macOS menu bar, through muda (a standalone native menu crate, not Tauri: no webview, just
-//! AppKit menus behind a safe API, no GTK on macOS). The menus themselves, their Mac layout and how their keys reach Most Image are in
+//! AppKit menus behind a safe API, no GTK on macOS). The menus themselves, their Mac layout and how their keys reach A.CBRN! Image are in
 //! `photocraft_ui_egui::native_menu`; this file only builds and updates the `NSMenu`s.
 //!
 //! - Item ids are command ids; a command in two menus (Keyboard Shortcuts is in Edit and Window)
@@ -11,7 +11,7 @@
 //!   menu (window tiling, the window list), so muda can't insert rows there by position.
 //! - A chosen item is a click or a key equivalent: AppKit's current event says which. Key
 //!   equivalents go back to egui as the key press that was made (the event's modifiers, not the
-//!   item's: AppKit may match ⌘R to a ⇧⌘R item), so Most Image's key rules still apply.
+//!   item's: AppKit may match ⌘R to a ⇧⌘R item), so A.CBRN! Image's key rules still apply.
 //! - Hide is a custom item calling `NSApplication hide:`, as the predefined one always takes ⌘H.
 
 use std::collections::{HashMap, HashSet};

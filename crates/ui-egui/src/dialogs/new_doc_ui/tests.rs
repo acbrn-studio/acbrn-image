@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 use super::*;
 
 /// #321: New Document offers the working space and the other profiles of the mode's space.
@@ -235,7 +235,7 @@ fn recent_category_lists_clipboard_then_created_documents_then_uncovered_default
             (CLIPBOARD, "20 x 30 px @ 72 ppi".to_string()),
             ("Custom", "800 x 600 px @ 72 ppi".to_string()),
             ("HDTV 1080p", "1920 x 1080 px @ 72 ppi".to_string()),
-            ("Default Most Image Size", "7 x 5 in @ 300 ppi".to_string()),
+            ("Default A.CBRN! Image Size", "7 x 5 in @ 300 ppi".to_string()),
         ]
     );
     assert!(holds(&f, &settings(20, 30, 72.0)) && !holds(&f, &settings(800, 600, 72.0)));
@@ -775,7 +775,7 @@ mod dialog {
         let heading = h.get_by_label_contains("BLANK DOCUMENT PRESETS").rect();
         // Pick the second card, then the first (Clipboard) again.
         click_at(&mut h, heading.left_bottom() + egui::vec2(80.0 + 172.0, 60.0));
-        assert_eq!(fields(&h).get("__preset").and_then(|v| v.as_str()), Some("Default Most Image Size"));
+        assert_eq!(fields(&h).get("__preset").and_then(|v| v.as_str()), Some("Default A.CBRN! Image Size"));
         click_at(&mut h, heading.left_bottom() + egui::vec2(80.0, 60.0));
         assert_eq!(fields(&h).get("__preset").and_then(|v| v.as_str()), Some(super::super::CLIPBOARD));
         enter(&mut h);

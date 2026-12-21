@@ -1,9 +1,9 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Camera Raw's Shadows, Highlights, Clarity, Texture and Dehaze on raw files, applied while
 //! developing (in linear light, before the tone curve), and its adaptive black point.
 //!
 //! Measured black-box from Photoshop 25.4 opening 29 Nikon D4 NEFs through Camera Raw (each slider
-//! at ±100 and +50, exposure ±1), against Most Image's own linear development of the same files:
+//! at ±100 and +50, exposure ±1), against A.CBRN! Image's own linear development of the same files:
 //!
 //! * The change is a gain in linear light: exposure −1 gives the same gains, so Camera Raw applies
 //!   it before its tone curve.

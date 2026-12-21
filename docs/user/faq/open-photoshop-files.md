@@ -1,17 +1,17 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 ---
-title: Can Most Image open my Photoshop files?
-description: Most Image opens and saves layered PSD and PSB files and keeps what it does not understand yet.
+title: Can A.CBRN! Image open my Photoshop files?
+description: A.CBRN! Image opens and saves layered PSD and PSB files and keeps what it does not understand yet.
 order: 20
 verified: 0.8.2
 ---
 
-Yes. Most Image opens, edits and saves layered PSD and PSB files, including 16-bit, 32-bit, CMYK and Lab documents.
+Yes. A.CBRN! Image opens, edits and saves layered PSD and PSB files, including 16-bit, 32-bit, CMYK and Lab documents.
 
-When it saves the file again, the picture renders the same for 307 of the 309 files in the psd-tools test set the project checks against. Parts Most Image does not model yet, such as raw blocks and descriptors, are carried over instead of being dropped. A re-saved file is not byte for byte the same as the original, because Most Image rewrites image resources, layer records and the composite.
+When it saves the file again, the picture renders the same for 307 of the 309 files in the psd-tools test set the project checks against. Parts A.CBRN! Image does not model yet, such as raw blocks and descriptors, are carried over instead of being dropped. A re-saved file is not byte for byte the same as the original, because A.CBRN! Image rewrites image resources, layer records and the composite.
 
 Text layers stay editable. In version 0.7.0 some of them moved when you started editing them; 0.8.2 fixes that, see [Text moves when I start editing a PSD text layer](../troubleshooting/text-moves-when-editing.md).
 
 Results vary from file to file. If a PSD does not open or looks wrong, search the issue tracker or report it with the file.
 
-Most Image also opens layered TIFF, Paint.NET, OpenRaster, SVG, Krita and Affinity files (Krita and Affinity read only), and many flat formats. The full list is in [Open and save files](../guides/open-and-save-files.md).
+A.CBRN! Image also opens layered TIFF, Paint.NET, OpenRaster, SVG, Krita and Affinity files (Krita and Affinity read only), and many flat formats. The full list is in [Open and save files](../guides/open-and-save-files.md).

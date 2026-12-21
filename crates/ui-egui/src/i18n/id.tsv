@@ -9,7 +9,7 @@
 # Clean-room: every entry was written from the plain meaning of the English label using ordinary
 # Indonesian computing vocabulary (layer, kuas, seleksi, kanvas ...). No proprietary localisation
 # resource, string table or product UI was consulted or copied; add entries the same way.
-# Product and technology names (Most Image, ArtCraft, OpenType, CMYK, Lab ...) stay in Latin
+# Product and technology names (A.CBRN! Image, ArtCraft, OpenType, CMYK, Lab ...) stay in Latin
 # letters; the trailing "…" of dialog commands is kept.
 
 # Layer Mask Display Options (the layer mask rubylith's colour and opacity)
@@ -83,7 +83,7 @@
 # Batch / Image Processor
 
 # Native Windows printing qualification
-# Most Image release checks.
+# A.CBRN! Image release checks.
 # History panel › History Brush source (#2966)
 # Bevel & Emboss shading controls.
 # Embedded Profile Mismatch: profile names beside the choices, Remember this choice
@@ -875,9 +875,9 @@
 	Timeline	Timeline
 	Tool Presets	Preset Alat
 	Tools	Alat
-	About Most Image	Tentang Most Image
-	Most Image Website	Situs Web Most Image
-	Most Image on GitHub	Most Image di GitHub
+	About A.CBRN! Image	Tentang A.CBRN! Image
+	A.CBRN! Image Website	Situs Web A.CBRN! Image
+	A.CBRN! Image on GitHub	A.CBRN! Image di GitHub
 	ArtCraft Website	Situs Web ArtCraft
 	Join the ArtCraft Discord…	Gabung ke Discord ArtCraft…
 	Report an Issue…	Laporkan Masalah…
@@ -948,7 +948,7 @@
 	All Caps	Huruf Kapital Semua
 	All Slices	Semua Slice
 	All User Slices	Semua Slice Pengguna
-	All shortcuts reset to Most Image defaults.	Semua pintasan direset ke default Most Image.
+	All shortcuts reset to A.CBRN! Image defaults.	Semua pintasan direset ke default A.CBRN! Image.
 	Alt	Alt
 	Alt-click to define a source point to clone from	Alt-klik untuk menentukan titik sumber yang mau di-clone
 	Always use pressure for opacity	Selalu pakai tekanan untuk opasitas
@@ -1445,9 +1445,9 @@
 	Perspective Warp is not active	Perspective Warp tidak aktif
 	Perspective Warp: draw planes along the image's perspective, then switch to Warp	Perspective Warp: gambar bidang mengikuti perspektif gambar, lalu pindah ke Warp
 	Photo Filter	Filter Foto
-	Most Image	Most Image
-	Most Image Manages Colors	Most Image Mengelola Warna
-	Most Image — an open-source, native image editor written in Rust.	Most Image — editor gambar native open-source yang ditulis dengan Rust.
+	A.CBRN! Image	A.CBRN! Image
+	A.CBRN! Image Manages Colors	A.CBRN! Image Mengelola Warna
+	A.CBRN! Image — an open-source, native image editor written in Rust.	A.CBRN! Image — editor gambar native open-source yang ditulis dengan Rust.
 	Pin Depth:	Kedalaman Pin:
 	Pixel Length:	Panjang Piksel:
 	Pixels/Centimeter	Piksel/Sentimeter
@@ -1523,11 +1523,11 @@
 	Import Shortcuts…	Impor Pintasan…
 	Load a keyboard shortcut set saved as .kys	Muat set pintasan keyboard yang disimpan sebagai .kys
 	Imported {n} shortcuts from {file}. Click OK to keep them.	{n} pintasan diimpor dari {file}. Klik OK untuk menyimpannya.
-	{n} commands are not in Most Image.	{n} perintah tidak ada di Most Image.
+	{n} commands are not in A.CBRN! Image.	{n} perintah tidak ada di A.CBRN! Image.
 	Keyboard shortcuts imported	Pintasan keyboard diimpor
 	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	Set pintasan keyboard Anda {set} dipakai di sini: {n} pintasan berbeda dari bawaan. Edit › Pintasan Keyboard menampilkannya; Setel Ulang Semua ke Bawaan membatalkannya.
 	Import keyboard shortcuts?	Impor pintasan keyboard?
-	Most Image found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from Most Image's. Import it?	Most Image menemukan set pintasan keyboard Anda {set} dari editor gambar lain di komputer ini: {n} pintasannya berbeda dari Most Image. Impor?
+	A.CBRN! Image found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from A.CBRN! Image's. Import it?	A.CBRN! Image menemukan set pintasan keyboard Anda {set} dari editor gambar lain di komputer ini: {n} pintasannya berbeda dari A.CBRN! Image. Impor?
 	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	Edit › Pintasan Keyboard › Setel Ulang Semua ke Bawaan membatalkan impor.
 	Don't Import	Jangan Impor
 	The keyboard shortcut set was not imported: {error}	Set pintasan keyboard tidak diimpor: {error}
@@ -1750,7 +1750,7 @@
 	Current Tool	Alat Saat Ini
 	Custom Shape Tool	Alat Bentuk Kustom
 	Cyans	Cyan
-	Default Most Image Size	Ukuran Default Most Image
+	Default A.CBRN! Image Size	Ukuran Default A.CBRN! Image
 	Delete Workspace	Hapus Ruang Kerja
 	Diamond	Diamond
 	Dimensions:	Dimensi:
@@ -1861,7 +1861,7 @@
 	Pen Tool	Alat Pen
 	Convert Point Tool	Alat Convert Point
 	Photo	Foto
-	Most Image website	Situs web Most Image
+	A.CBRN! Image website	Situs web A.CBRN! Image
 	Picas	Pica
 	Pillow Emboss	Pillow Emboss
 	Pixel Replacement	Penggantian Piksel
@@ -2190,7 +2190,7 @@
 	System Info	Info Sistem
 	More panels	Panel lainnya
 	More documents	Dokumen lainnya
-	These settings aren't available in Most Image yet.	Pengaturan ini belum tersedia di Most Image.
+	These settings aren't available in A.CBRN! Image yet.	Pengaturan ini belum tersedia di A.CBRN! Image.
 	Graphics	Grafis
 	Reset GPU Backend	Reset Backend GPU
 	Applies at next launch.	Berlaku saat dibuka berikutnya.
@@ -2777,8 +2777,8 @@
 	Overprint	Cetak Tindih
 	Native file drag-and-drop is unavailable	Seret dan lepas berkas native tidak tersedia
 	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	Seret dan lepas berkas native belum didukung di Wayland. Gunakan Berkas › Buka, atau salin gambar di pengelola berkas lalu tempel dengan {paste}.
-	To drop files, start Most Image under XWayland: `{command}`	Untuk menjatuhkan berkas, jalankan Most Image di XWayland: `{command}`
-	Or set Preferences › Performance › Linux display server to X11: Most Image then always starts under XWayland.	Atau atur Preferensi › Performa › Server tampilan Linux ke X11: Most Image lalu selalu berjalan di XWayland.
+	To drop files, start A.CBRN! Image under XWayland: `{command}`	Untuk menjatuhkan berkas, jalankan A.CBRN! Image di XWayland: `{command}`
+	Or set Preferences › Performance › Linux display server to X11: A.CBRN! Image then always starts under XWayland.	Atau atur Preferensi › Performa › Server tampilan Linux ke X11: A.CBRN! Image lalu selalu berjalan di XWayland.
 	Edit › Paste	Edit › Tempel
 	Use File › Open, or paste a copied image with {paste}.	Gunakan Berkas › Buka, atau tempel gambar yang disalin dengan {paste}.
 	Mixer Brush Tool	Alat Kuas Pencampur
@@ -2818,7 +2818,7 @@ cameraRaw	Blending	Pembauran
 	Automatic uses GPU acceleration when available and falls back to CPU rendering on errors.	Mode otomatis memakai akselerasi GPU bila tersedia dan beralih ke rendering CPU jika terjadi galat.
 	Switched to CPU rendering	Beralih ke rendering CPU
 	GPU acceleration could not continue. Your documents are unchanged.	Akselerasi GPU tidak dapat dilanjutkan. Dokumen Anda tidak berubah.
-	Most Image is using the CPU image compositor. The window may still use your graphics adapter.	Most Image menggunakan kompositor gambar CPU. Jendela mungkin masih menggunakan adaptor grafis Anda.
+	A.CBRN! Image is using the CPU image compositor. The window may still use your graphics adapter.	A.CBRN! Image menggunakan kompositor gambar CPU. Jendela mungkin masih menggunakan adaptor grafis Anda.
 	Retry GPU requires a restart. Save your work first.	Mencoba GPU lagi memerlukan mulai ulang. Simpan pekerjaan Anda terlebih dahulu.
 	Retry GPU tries the graphics processor again now.	Coba GPU Lagi mencoba prosesor grafis lagi sekarang.
 	GPU acceleration resumed.	Akselerasi GPU dilanjutkan.
@@ -3008,7 +3008,7 @@ fontWeight	Italic	Miring
 	Color to Alpha…	Warna ke Alpha…
 	Transparency Threshold	Ambang transparansi
 	Opacity Threshold	Ambang opasitas
-	Most Image — Screen Color Picker	Most Image — Pemilih Warna Layar
+	A.CBRN! Image — Screen Color Picker	A.CBRN! Image — Pemilih Warna Layar
 	Rasterize svg groups deeper than	Rasterisasi grup SVG yang lebih dalam dari ini
 	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	0 menonaktifkan ambang ini; grup SVG yang bersarang lebih dari 100 tingkat selalu dirasterisasi.
 	Rule of Thirds	Aturan Sepertiga
@@ -3276,7 +3276,7 @@ curves	Smooth	Haluskan
 	{name} (Photoshop)	{name} (Photoshop)
 	{message} ({note})	{message} ({note})
 @plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	{n} tindakan dimuat dari {file}
-@plural	{n} step has no Most Image equivalent yet|{n} steps have no Most Image equivalent yet	{n} langkah belum memiliki padanan di Most Image
+@plural	{n} step has no A.CBRN! Image equivalent yet|{n} steps have no A.CBRN! Image equivalent yet	{n} langkah belum memiliki padanan di A.CBRN! Image
 @plural	Saved {n} action to {file}|Saved {n} actions to {file}	{n} tindakan disimpan ke {file}
 @plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	{n} langkah tanpa padanan Photoshop dilewati
 @plural	{n} action file loaded|{n} action files loaded	{n} file tindakan dimuat
@@ -3376,12 +3376,12 @@ curves	Smooth	Haluskan
 	Bicubic Smoother	Bicubic lebih halus
 	Bicubic Sharper	Bicubic lebih tajam
 	Pasting from other apps is unavailable	Menempel dari aplikasi lain tidak tersedia
-	Most Image can't reach the system clipboard in this session. On Wayland, a Flatpak sandbox hides the protocol that images from other apps are read through.	Most Image tidak dapat mengakses papan klip sistem dalam sesi ini. Di Wayland, sandbox Flatpak menyembunyikan protokol yang digunakan untuk membaca gambar dari aplikasi lain.
-	To paste from other apps, start Most Image under XWayland: `{command}`	Untuk menempel dari aplikasi lain, jalankan Most Image di bawah XWayland: `{command}`
-	Nothing to paste: Most Image can't read the system clipboard here	Tidak ada yang ditempel: Most Image tidak dapat membaca papan klip sistem di sini
+	A.CBRN! Image can't reach the system clipboard in this session. On Wayland, a Flatpak sandbox hides the protocol that images from other apps are read through.	A.CBRN! Image tidak dapat mengakses papan klip sistem dalam sesi ini. Di Wayland, sandbox Flatpak menyembunyikan protokol yang digunakan untuk membaca gambar dari aplikasi lain.
+	To paste from other apps, start A.CBRN! Image under XWayland: `{command}`	Untuk menempel dari aplikasi lain, jalankan A.CBRN! Image di bawah XWayland: `{command}`
+	Nothing to paste: A.CBRN! Image can't read the system clipboard here	Tidak ada yang ditempel: A.CBRN! Image tidak dapat membaca papan klip sistem di sini
 	Delete this set	Hapus set ini
 	New Set…	Set Baru…
-	Most Image Defaults	Bawaan Most Image
+	A.CBRN! Image Defaults	Bawaan A.CBRN! Image
 	Save a list of these shortcuts as a web page	Simpan daftar pintasan ini sebagai halaman web
 	Save the changes to this set	Simpan perubahan ke set ini
 	Save these shortcuts as a .kys file	Simpan pintasan ini sebagai file .kys

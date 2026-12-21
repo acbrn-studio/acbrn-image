@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 use super::*;
 
 fn roots(name: &str) -> (PathBuf, PathBuf, AuthorizedWorkspace) {
@@ -233,7 +233,7 @@ fn write_keeps_the_replaced_files_extended_attributes() {
     #[cfg(target_os = "macos")]
     const TAG: &str = "com.apple.metadata:_kMDItemUserTags";
     #[cfg(not(target_os = "macos"))]
-    const TAG: &str = "user.mostimage.test";
+    const TAG: &str = "user.acbrnimage.test";
 
     let (inside, _, workspace) = roots("xattr");
     let path = inside.join("doc.psd");
@@ -551,7 +551,7 @@ fn registry_filesystem_path_params_are_classified() {
     let probe = serde_json::json!({
         "path": "/outside/photocraft-probe",
         "file": "/outside/photocraft-probe.icc",
-        "mapPath": "/outside/most-image-probe.png",
+        "mapPath": "/outside/acbrn-image-probe.png",
         "profile": "/outside/photocraft-probe.icc",
         "workingRgb": "/outside/photocraft-probe.icc",
         "workingCmyk": "/outside/photocraft-probe.icc",

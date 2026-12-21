@@ -1,7 +1,7 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 ---
 title: Get help with a problem
-description: How to ask for help or file a Most Image bug so it can be fixed, and what to include.
+description: How to ask for help or file a A.CBRN! Image bug so it can be fixed, and what to include.
 order: 30
 verified: 0.8.2
 ---
@@ -11,7 +11,7 @@ verified: 0.8.2
 
 1. What you did, step by step, and what you expected.
 2. What happened instead. A screenshot or a short video helps.
-3. Your system details. Choose **Help › System Info…**, click **Copy**, and paste the text into your message. It lists the Most Image version, your operating system and processor, and your graphics adapter.
+3. Your system details. Choose **Help › System Info…**, click **Copy**, and paste the text into your message. It lists the A.CBRN! Image version, your operating system and processor, and your graphics adapter.
 4. The file, if one file causes it. Zip a PSD or other file and attach it. Leave it out if it contains anything private.
 
 ## Before you post

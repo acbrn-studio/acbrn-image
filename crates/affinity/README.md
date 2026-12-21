@@ -1,4 +1,4 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 # photocraft-affinity
 
 An independent, bounded Rust reader for native Affinity documents: `.af` from Affinity 3 and
@@ -11,7 +11,7 @@ Affinity files.
 
 `photocraft-io` maps the model to an 8-bit RGB document at the Affinity document's resolution:
 
-| Affinity | Most Image |
+| Affinity | A.CBRN! Image |
 |---|---|
 | Pages, Publisher spreads | one artboard per spread, spreads side by side 64 px apart |
 | Artboards (legacy `ABEn`, or current `.af` `phrp`/`aprp` properties, including converted curves), with name, solid background, any transform | artboards (nested ones as groups with a vector mask; rotated/curved boards use their bounding rectangle) |
@@ -72,7 +72,7 @@ are rejected. The I/O adapter decodes it with a 128 MiB allocation limit.
 
 Affinity has no published file-format specification, so this reader is built only from a public
 description of the format and from public files, never from Affinity itself. This is how
-Most Image already treats formats that are only partly documented: `photocraft-psd` fills the gaps
+A.CBRN! Image already treats formats that are only partly documented: `photocraft-psd` fills the gaps
 in Adobe's specification from the MIT-licensed psd-tools and ag-psd, and `photocraft-raw` recovered
 Nikon's compression tables by black-box analysis of CC0 sample files (see their READMEs).
 
@@ -103,7 +103,7 @@ Nikon's compression tables by black-box analysis of CC0 sample files (see their 
 * **Read-only.** Nothing is written in Affinity's format; export waits until someone can check
   written files in Affinity itself.
 
-The same reader is shared, as an independent copy, with Most Vector's `vectorcraft-affinity`.
+The same reader is shared, as an independent copy, with A.CBRN! Vector's `vectorcraft-affinity`.
 
 ## Validation
 

@@ -1,7 +1,7 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 ---
 title: Select part of an image and mask it
-description: Make a selection with the marquee tools or Select Subject, soften its edge, and turn it into a layer mask in Most Image.
+description: Make a selection with the marquee tools or Select Subject, soften its edge, and turn it into a layer mask in A.CBRN! Image.
 order: 30
 verified: 0.8.2
 ---
@@ -14,7 +14,7 @@ Use one of these:
 
 - **Elliptical Marquee Tool** or **Rectangular Marquee Tool** for simple shapes. Drag on the canvas.
 - **Quick Selection Tool**, **Magic Wand Tool** or **Lasso Tool** to follow the edges of an object.
-- **Select › Subject** to let Most Image pick the main subject. The **Quick Selection Tool** and **Object Selection Tool** also have a **Select Subject** button in the options bar. If nothing is found, Most Image says "No subject found" and suggests the Object Selection or Lasso tool.
+- **Select › Subject** to let A.CBRN! Image pick the main subject. The **Quick Selection Tool** and **Object Selection Tool** also have a **Select Subject** button in the options bar. If nothing is found, A.CBRN! Image says "No subject found" and suggests the Object Selection or Lasso tool.
 
 Smart selection runs on your computer. It needs no account and no cloud.
 

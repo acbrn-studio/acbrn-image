@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Process-level tests of the `photocraft-cli` binary.
 
 use std::io::{BufRead, BufReader, Write};
@@ -16,7 +16,7 @@ fn bin() -> Command {
     cmd
 }
 
-const ENV_VARS: [&str; 4] = ["MOST_IMAGE_CONTROL_PORT", "MOST_IMAGE_CONTROL_TOKEN", "MOST_IMAGE_CONTROL_TOKEN_FILE", "MOST_IMAGE_GPU"];
+const ENV_VARS: [&str; 4] = ["ACBRN_IMAGE_CONTROL_PORT", "ACBRN_IMAGE_CONTROL_TOKEN", "ACBRN_IMAGE_CONTROL_TOKEN_FILE", "ACBRN_IMAGE_GPU"];
 
 fn tmp(name: &str) -> PathBuf {
     let d = std::env::temp_dir().join(format!("pc-cli-{}-{name}", std::process::id()));
@@ -154,7 +154,7 @@ fn unknown_flags_are_usage_errors() {
 }
 
 fn server_usage_error(args: &[&str], expected: &str) {
-    let o = bin().args(args).env_remove("MOST_IMAGE_CONTROL_TOKEN").env_remove("MOST_IMAGE_CONTROL_TOKEN_FILE").stdin(Stdio::null()).output().unwrap();
+    let o = bin().args(args).env_remove("ACBRN_IMAGE_CONTROL_TOKEN").env_remove("ACBRN_IMAGE_CONTROL_TOKEN_FILE").stdin(Stdio::null()).output().unwrap();
     let err = String::from_utf8_lossy(&o.stderr);
     assert_eq!(o.status.code(), Some(2), "{args:?}: {err}");
     assert!(o.stdout.is_empty(), "usage errors must leave protocol stdout empty: {args:?}");
@@ -199,8 +199,8 @@ fn server_validation_does_not_consume_stdio_or_create_files() {
             .current_dir(&d)
             .args(["serve", "--port", "0", &token_flag])
             .args(tail)
-            .env_remove("MOST_IMAGE_CONTROL_TOKEN")
-            .env_remove("MOST_IMAGE_CONTROL_TOKEN_FILE")
+            .env_remove("ACBRN_IMAGE_CONTROL_TOKEN")
+            .env_remove("ACBRN_IMAGE_CONTROL_TOKEN_FILE")
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
@@ -624,7 +624,7 @@ fn batch_naming_keeps_the_tree_order_and_the_selected_encoder() {
     std::fs::remove_dir_all(root).unwrap();
 }
 
-/// Without --format, a file Most Image only opens is saved as PSD, with or without --naming:
+/// Without --format, a file A.CBRN! Image only opens is saved as PSD, with or without --naming:
 /// the encoder gets the format the planned name uses, not the input's import-only extension.
 #[test]
 fn batch_saves_import_only_inputs_as_psd() {
@@ -1308,7 +1308,7 @@ fn a_non_unicode_path_is_taken_and_non_unicode_text_is_a_usage_error() {
 }
 
 /// `batch --actions set.atn`: a Photoshop Actions file plays like an Actions set, and its steps
-/// Most Image can't play are warned about up front.
+/// A.CBRN! Image can't play are warned about up front.
 #[test]
 fn batch_plays_a_photoshop_actions_file() {
     use photocraft_engine::actions_cmds::Action;
@@ -1593,39 +1593,39 @@ fn serve_tcp_stderr(cmd: &mut Command) -> String {
     err
 }
 
-/// #2491: `MOST_IMAGE_CONTROL_PORT` turns `serve` from stdio into a TCP listener and `mcp` from a
+/// #2491: `ACBRN_IMAGE_CONTROL_PORT` turns `serve` from stdio into a TCP listener and `mcp` from a
 /// headless engine into a bridge, and both say so on stderr. A flag wins, an empty value counts as
 /// unset, and a bad value is a usage error naming the variable.
 #[test]
 fn control_port_env_switches_modes_with_a_notice_and_flags_win() {
     let port = free_port();
-    let err = serve_tcp_stderr(bin().arg("serve").env("MOST_IMAGE_CONTROL_PORT", port.to_string()));
-    assert!(err.contains(&format!("MOST_IMAGE_CONTROL_PORT={port} is set; serving on TCP instead of stdio")), "{err}");
+    let err = serve_tcp_stderr(bin().arg("serve").env("ACBRN_IMAGE_CONTROL_PORT", port.to_string()));
+    assert!(err.contains(&format!("ACBRN_IMAGE_CONTROL_PORT={port} is set; serving on TCP instead of stdio")), "{err}");
     assert!(err.contains("unset it to serve stdio") && err.contains("photocraft-cli serving on"), "{err}");
 
     // No token is given, so the bridge fails after the notice.
-    let err = with_var(&["mcp"], "MOST_IMAGE_CONTROL_PORT", &port.to_string()).stderr;
-    assert!(err.contains(&format!("MOST_IMAGE_CONTROL_PORT is set; bridging to the app on 127.0.0.1:{port}")), "{err}");
+    let err = with_var(&["mcp"], "ACBRN_IMAGE_CONTROL_PORT", &port.to_string()).stderr;
+    assert!(err.contains(&format!("ACBRN_IMAGE_CONTROL_PORT is set; bridging to the app on 127.0.0.1:{port}")), "{err}");
     assert!(err.contains("unset it to run headless"), "{err}");
 
     // The flag wins, so the variable's bad value is never parsed.
-    let err = serve_tcp_stderr(bin().args(["serve", "--port"]).arg(port.to_string()).env("MOST_IMAGE_CONTROL_PORT", "not-a-port"));
-    assert!(err.contains("photocraft-cli serving on") && !err.contains("MOST_IMAGE_CONTROL_PORT"), "{err}");
+    let err = serve_tcp_stderr(bin().args(["serve", "--port"]).arg(port.to_string()).env("ACBRN_IMAGE_CONTROL_PORT", "not-a-port"));
+    assert!(err.contains("photocraft-cli serving on") && !err.contains("ACBRN_IMAGE_CONTROL_PORT"), "{err}");
 
     // Empty or blank counts as unset: `serve` reads stdio (at its end, so it exits at once) and
     // `mcp` stays headless.
     // A root on the command line is the headless engine's: the variable can't switch to a bridge
     // that would drop it.
     for root in ["--automation-read-root", "--automation-write-root"] {
-        let Exited { code, stderr: err } = with_var(&["mcp", root, "."], "MOST_IMAGE_CONTROL_PORT", &port.to_string());
+        let Exited { code, stderr: err } = with_var(&["mcp", root, "."], "ACBRN_IMAGE_CONTROL_PORT", &port.to_string());
         assert_eq!(code, Some(2), "{root}: {err}");
-        assert!(err.contains(root) && err.contains("cannot be used with 'MOST_IMAGE_CONTROL_PORT'") && !err.contains("bridging"), "{root}: {err}");
+        assert!(err.contains(root) && err.contains("cannot be used with 'ACBRN_IMAGE_CONTROL_PORT'") && !err.contains("bridging"), "{root}: {err}");
     }
 
     for empty in ["", "  "] {
-        let Exited { code, stderr: err } = with_var(&["serve"], "MOST_IMAGE_CONTROL_PORT", empty);
-        assert!(code == Some(0) && !err.contains("MOST_IMAGE_CONTROL_PORT"), "{empty:?}: {err}");
-        let err = with_var(&["mcp"], "MOST_IMAGE_CONTROL_PORT", empty).stderr;
+        let Exited { code, stderr: err } = with_var(&["serve"], "ACBRN_IMAGE_CONTROL_PORT", empty);
+        assert!(code == Some(0) && !err.contains("ACBRN_IMAGE_CONTROL_PORT"), "{empty:?}: {err}");
+        let err = with_var(&["mcp"], "ACBRN_IMAGE_CONTROL_PORT", empty).stderr;
         assert!(!err.contains("bridging"), "{empty:?}: {err}");
     }
 
@@ -1639,29 +1639,29 @@ fn control_port_env_switches_modes_with_a_notice_and_flags_win() {
         ("mcp", ":7878"),
         ("mcp", "bad:port"),
     ] {
-        let Exited { code, stderr: err } = with_var(&[sub], "MOST_IMAGE_CONTROL_PORT", bad);
+        let Exited { code, stderr: err } = with_var(&[sub], "ACBRN_IMAGE_CONTROL_PORT", bad);
         assert_eq!(code, Some(2), "{sub} {bad}: {err}");
-        assert!(err.contains(&format!("invalid value '{bad}' for 'MOST_IMAGE_CONTROL_PORT'")), "{sub} {bad}: {err}");
+        assert!(err.contains(&format!("invalid value '{bad}' for 'ACBRN_IMAGE_CONTROL_PORT'")), "{sub} {bad}: {err}");
     }
 }
 
-/// `--control-token` and `--control-token-file` fall back to `MOST_IMAGE_CONTROL_TOKEN` and
-/// `MOST_IMAGE_CONTROL_TOKEN_FILE`. One from the environment and the other as a flag is the
+/// `--control-token` and `--control-token-file` fall back to `ACBRN_IMAGE_CONTROL_TOKEN` and
+/// `ACBRN_IMAGE_CONTROL_TOKEN_FILE`. One from the environment and the other as a flag is the
 /// either/or usage error, naming the variable, when a token is used: a stale exported pair doesn't
 /// stop headless `mcp` or stdio `serve`. Help names the token's variable, never its value.
 #[test]
 fn control_token_env_vars_are_the_flags_fallbacks() {
     let token = "a".repeat(64);
     for mode in [["mcp", "--bridge", "1"], ["serve", "--port", "0"]] {
-        let Exited { code, stderr: err } = with_var(&[&mode[..], &["--control-token", token.as_str()][..]].concat(), "MOST_IMAGE_CONTROL_TOKEN_FILE", "token");
+        let Exited { code, stderr: err } = with_var(&[&mode[..], &["--control-token", token.as_str()][..]].concat(), "ACBRN_IMAGE_CONTROL_TOKEN_FILE", "token");
         assert_eq!(code, Some(2), "{mode:?}: {err}");
-        assert!(err.contains("MOST_IMAGE_CONTROL_TOKEN_FILE") && err.contains("cannot be used with"), "{mode:?}: {err}");
-        let Exited { code, stderr: err } = with_var(&[&mode[..], &["--control-token-file", "token"][..]].concat(), "MOST_IMAGE_CONTROL_TOKEN", &token);
+        assert!(err.contains("ACBRN_IMAGE_CONTROL_TOKEN_FILE") && err.contains("cannot be used with"), "{mode:?}: {err}");
+        let Exited { code, stderr: err } = with_var(&[&mode[..], &["--control-token-file", "token"][..]].concat(), "ACBRN_IMAGE_CONTROL_TOKEN", &token);
         assert_eq!(code, Some(2), "{mode:?}: {err}");
-        assert!(err.contains("MOST_IMAGE_CONTROL_TOKEN") && err.contains("cannot be used with") && !err.contains(&token), "{mode:?}: {err}");
+        assert!(err.contains("ACBRN_IMAGE_CONTROL_TOKEN") && err.contains("cannot be used with") && !err.contains(&token), "{mode:?}: {err}");
     }
     for sub in ["mcp", "serve"] {
-        let o = bin().arg(sub).env("MOST_IMAGE_CONTROL_TOKEN", &token).env("MOST_IMAGE_CONTROL_TOKEN_FILE", "token").stdin(Stdio::null()).output().unwrap();
+        let o = bin().arg(sub).env("ACBRN_IMAGE_CONTROL_TOKEN", &token).env("ACBRN_IMAGE_CONTROL_TOKEN_FILE", "token").stdin(Stdio::null()).output().unwrap();
         let err = String::from_utf8_lossy(&o.stderr);
         assert!(!err.contains("cannot be used with"), "{sub}: {err}");
         // stdio `serve` exits 0 at the end of its input; how headless `mcp` ends there isn't
@@ -1671,15 +1671,15 @@ fn control_token_env_vars_are_the_flags_fallbacks() {
         } else {
             assert_ne!(o.status.code(), Some(2), "{sub}: {err}");
         }
-        let o = bin().args([sub, "--help"]).env("MOST_IMAGE_CONTROL_TOKEN", &token).output().unwrap();
+        let o = bin().args([sub, "--help"]).env("ACBRN_IMAGE_CONTROL_TOKEN", &token).output().unwrap();
         let out = String::from_utf8_lossy(&o.stdout);
-        assert!(out.contains("[env: MOST_IMAGE_CONTROL_TOKEN]") && !out.contains(&token), "{sub}: {out}");
+        assert!(out.contains("[env: ACBRN_IMAGE_CONTROL_TOKEN]") && !out.contains(&token), "{sub}: {out}");
     }
     // The server takes the variable's token, so it neither generates nor prints one; an empty
     // variable counts as unset.
-    let err = serve_tcp_stderr(bin().args(["serve", "--port"]).arg(free_port().to_string()).env("MOST_IMAGE_CONTROL_TOKEN", &token));
+    let err = serve_tcp_stderr(bin().args(["serve", "--port"]).arg(free_port().to_string()).env("ACBRN_IMAGE_CONTROL_TOKEN", &token));
     assert!(err.contains("photocraft-cli serving on") && !err.contains("control token"), "{err}");
-    let err = serve_tcp_stderr(bin().args(["serve", "--port"]).arg(free_port().to_string()).env("MOST_IMAGE_CONTROL_TOKEN", ""));
+    let err = serve_tcp_stderr(bin().args(["serve", "--port"]).arg(free_port().to_string()).env("ACBRN_IMAGE_CONTROL_TOKEN", ""));
     assert!(err.contains("photocraft-cli serving on") && err.contains("photocraft-cli control token: "), "{err}");
 }
 

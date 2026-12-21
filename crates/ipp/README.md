@@ -1,8 +1,8 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 # photocraft-ipp
 
 A small IPP (Internet Printing Protocol, RFC 8010/8011) client for the local CUPS server, in pure
-Rust with no dependencies. It does in-process what `lp` does from the command line, so Most Image
+Rust with no dependencies. It does in-process what `lp` does from the command line, so A.CBRN! Image
 can print where there is no `lp` binary (a Flatpak sandbox with `--socket=cups`, a minimal
 container) and can read the printer list and the default printer first instead of handing
 CUPS's errors to the user.
@@ -19,5 +19,5 @@ domain socket (`/run/cups/cups.sock`, or `CUPS_SERVER` as a path) or TCP (`local
 parsed with bounds checks; an IPP error status becomes `Error::Status` with the server's own
 message. Tests run against an in-process fake server over TCP and a Unix socket.
 
-Standalone: it depends on no other Most Image crate. Used by `photocraft-engine`'s print
+Standalone: it depends on no other A.CBRN! Image crate. Used by `photocraft-engine`'s print
 commands on Unix; Windows printing lives in `photocraft-winprint`.

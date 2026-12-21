@@ -9,7 +9,7 @@
 # Clean-room: every entry was written from the plain meaning of the English label using ordinary
 # Italian computing vocabulary (livello, pennello, selezione, quadro ...). No proprietary localisation
 # resource, string table or product UI was consulted or copied; add entries the same way.
-# Product and technology names (Most Image, ArtCraft, OpenType, CMYK, Lab ...) stay in Latin
+# Product and technology names (A.CBRN! Image, ArtCraft, OpenType, CMYK, Lab ...) stay in Latin
 # letters; the trailing … of dialog commands is kept.
 
 # Layer Mask Display Options (the layer mask rubylith's colour and opacity)
@@ -104,7 +104,7 @@
 # Batch / Image Processor
 
 # Native Windows printing qualification
-# Most Image release checks.
+# A.CBRN! Image release checks.
 # History panel › History Brush source (#2966)
 # Bevel & Emboss shading controls.
 # Embedded Profile Mismatch: profile names beside the choices, Remember this choice
@@ -909,9 +909,9 @@
 	Timeline	Timeline
 	Tool Presets	Predefiniti strumento
 	Tools	Strumenti
-	About Most Image	Informazioni su Most Image
-	Most Image Website	Sito web Most Image
-	Most Image on GitHub	Most Image su GitHub
+	About A.CBRN! Image	Informazioni su A.CBRN! Image
+	A.CBRN! Image Website	Sito web A.CBRN! Image
+	A.CBRN! Image on GitHub	A.CBRN! Image su GitHub
 	ArtCraft Website	Sito web ArtCraft
 	Join the ArtCraft Discord…	Unisciti al Discord di ArtCraft…
 	Report an Issue…	Segnala un problema…
@@ -968,7 +968,7 @@
 	All Caps	Tutto maiuscolo
 	All Slices	Tutte le sezioni
 	All User Slices	Tutte le sezioni utente
-	All shortcuts reset to Most Image defaults.	Tutte le scorciatoie ripristinate ai predefiniti di Most Image.
+	All shortcuts reset to A.CBRN! Image defaults.	Tutte le scorciatoie ripristinate ai predefiniti di A.CBRN! Image.
 	Alt	Alt
 	Always use pressure for opacity	Usa sempre pressione per opacità
 	Always use pressure for size	Usa sempre pressione per dimensione
@@ -1221,8 +1221,8 @@
 	Drop an image or PSD anywhere to open it.	Trascina un'immagine o PSD ovunque per aprirlo.
 	Native file drag-and-drop is unavailable	Il drag-and-drop nativo file non è disponibile su Wayland
 	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	Il drag-and-drop nativo non è ancora supportato su Wayland. Usa File › Apri, oppure copia l'immagine nel file manager e incollala con {paste}.
-	To drop files, start Most Image under XWayland: `{command}`	Per trascinare file, avvia Most Image sotto XWayland: `{command}`
-	Or set Preferences › Performance › Linux display server to X11: Most Image then always starts under XWayland.	Oppure imposta Preferenze › Prestazioni › Server grafico Linux su X11: Most Image partirà sempre sotto XWayland.
+	To drop files, start A.CBRN! Image under XWayland: `{command}`	Per trascinare file, avvia A.CBRN! Image sotto XWayland: `{command}`
+	Or set Preferences › Performance › Linux display server to X11: A.CBRN! Image then always starts under XWayland.	Oppure imposta Preferenze › Prestazioni › Server grafico Linux su X11: A.CBRN! Image partirà sempre sotto XWayland.
 	Edit › Paste	Modifica › Incolla
 	Duplicate Layers…	Duplica livelli…
 	Duplicate style	Duplica stile
@@ -1472,9 +1472,9 @@
 	Perspective Warp is not active	Altera prospettiva non attiva
 	Perspective Warp: draw planes along the image's perspective, then switch to Warp	Altera prospettiva: disegna piani lungo la prospettiva immagine, poi passa ad Altera
 	Photo Filter	Filtro fotografico
-	Most Image	Most Image
-	Most Image Manages Colors	Most Image gestisce i colori
-	Most Image — an open-source, native image editor written in Rust.	Most Image — editor immagini nativo open-source scritto in Rust.
+	A.CBRN! Image	A.CBRN! Image
+	A.CBRN! Image Manages Colors	A.CBRN! Image gestisce i colori
+	A.CBRN! Image — an open-source, native image editor written in Rust.	A.CBRN! Image — editor immagini nativo open-source scritto in Rust.
 	Pin Depth:	Profondità pin:
 	Pixel Length:	Lunghezza pixel:
 	Pixels/Centimeter	Pixel/Centimetro
@@ -1550,11 +1550,11 @@
 	Import Shortcuts…	Importa scorciatoie…
 	Load a keyboard shortcut set saved as .kys	Carica un set di scorciatoie da tastiera salvato come .kys
 	Imported {n} shortcuts from {file}. Click OK to keep them.	Importate {n} scorciatoie da {file}. Fai clic su OK per conservarle.
-	{n} commands are not in Most Image.	{n} comandi non esistono in Most Image.
+	{n} commands are not in A.CBRN! Image.	{n} comandi non esistono in A.CBRN! Image.
 	Keyboard shortcuts imported	Scorciatoie da tastiera importate
 	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	Il tuo set di scorciatoie da tastiera {set} è in uso qui: {n} scorciatoie differiscono dai predefiniti. Modifica › Scorciatoie da tastiera le mostra; Ripristina tutto ai predefiniti annulla l'importazione.
 	Import keyboard shortcuts?	Importare le scorciatoie da tastiera?
-	Most Image found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from Most Image's. Import it?	Most Image ha trovato su questo computer il tuo set di scorciatoie da tastiera {set} di un altro editor di immagini: {n} delle sue scorciatoie differiscono da quelle di Most Image. Importarlo?
+	A.CBRN! Image found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from A.CBRN! Image's. Import it?	A.CBRN! Image ha trovato su questo computer il tuo set di scorciatoie da tastiera {set} di un altro editor di immagini: {n} delle sue scorciatoie differiscono da quelle di A.CBRN! Image. Importarlo?
 	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	Modifica › Scorciatoie da tastiera › Ripristina tutto ai predefiniti annulla un'importazione.
 	Don't Import	Non importare
 	The keyboard shortcut set was not imported: {error}	Il set di scorciatoie da tastiera non è stato importato: {error}
@@ -1779,7 +1779,7 @@
 	Current Tool	Strumento corrente
 	Custom Shape Tool	Strumento Forma personale
 	Cyans	Ciano
-	Default Most Image Size	Dimensione predefinita Most Image
+	Default A.CBRN! Image Size	Dimensione predefinita A.CBRN! Image
 	Delete Workspace	Elimina area di lavoro
 	Diamond	Diamante
 	Dimensions:	Dimensioni:
@@ -1890,7 +1890,7 @@
 	Pen Tool	Strumento Penna
 	Convert Point Tool	Strumento Converti punto
 	Photo	Foto
-	Most Image website	Sito web Most Image
+	A.CBRN! Image website	Sito web A.CBRN! Image
 	Picas	Pica
 	Pillow Emboss	Rilievo cuscino
 	Pixel Replacement	Sostituzione pixel
@@ -2224,7 +2224,7 @@
 	System Info	Info sistema
 	More panels	Altri pannelli
 	More documents	Altri documenti
-	These settings aren't available in Most Image yet.	Queste impostazioni non sono ancora disponibili in Most Image.
+	These settings aren't available in A.CBRN! Image yet.	Queste impostazioni non sono ancora disponibili in A.CBRN! Image.
 	Graphics	Grafica
 	Reset GPU Backend	Reimposta backend GPU
 	Applies at next launch.	Si applica al prossimo avvio.
@@ -2439,7 +2439,7 @@
 	Automatic uses GPU acceleration when available and falls back to CPU rendering on errors.	Automatico usa accelerazione GPU quando disponibile e ripiega su CPU in caso di errori.
 	Switched to CPU rendering	Passato a rendering CPU
 	GPU acceleration could not continue. Your documents are unchanged.	Accelerazione GPU non ha potuto continuare. I documenti sono invariati.
-	Most Image is using the CPU image compositor. The window may still use your graphics adapter.	Most Image sta componendo immagini su CPU. La finestra può ancora usare adattatore grafico.
+	A.CBRN! Image is using the CPU image compositor. The window may still use your graphics adapter.	A.CBRN! Image sta componendo immagini su CPU. La finestra può ancora usare adattatore grafico.
 	Retry GPU requires a restart. Save your work first.	Riprovare GPU richiede riavvio. Salva prima il lavoro.
 	Retry GPU tries the graphics processor again now.	Riprova GPU riprova subito il processore grafico.
 	GPU acceleration resumed.	Accelerazione GPU ripresa.
@@ -2657,7 +2657,7 @@ fontWeight	Italic	Corsivo
 	Color to Alpha…	Colore ad alfa…
 	Transparency Threshold	Soglia di trasparenza
 	Opacity Threshold	Soglia di opacità
-	Most Image — Screen Color Picker	Most Image — Selettore colore schermo
+	A.CBRN! Image — Screen Color Picker	A.CBRN! Image — Selettore colore schermo
 	Rasterize svg groups deeper than	Rasterizza i gruppi SVG oltre questa profondità
 	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	0 disattiva questa soglia; i gruppi SVG annidati oltre 100 livelli vengono sempre rasterizzati.
 	Rule of Thirds	Regola dei terzi
@@ -3445,7 +3445,7 @@ layerLabel	No Color	Nessun colore
 	Restart Required	Riavvio necessario
 	Restart	Riavvia
 	Quit	Esci
-	Quit Most Image	Esci da Most Image
+	Quit A.CBRN! Image	Esci da A.CBRN! Image
 	Close Window	Chiudi finestra
 	New Window	Nuova finestra
 	Open Image	Apri immagine
@@ -3949,7 +3949,7 @@ layerLabel	No Color	Nessun colore
 	Mezzotint	Mezzatinta
 	Mosaic	Mosaico
 	Motion Blur	Movimento sfocato
-	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run Most Image under XWayland with `WAYLAND_DISPLAY= photocraft`.	Il drag-and-drop nativo dei file non è ancora supportato su Wayland. Usa File › Apri, oppure avvia Most Image sotto XWayland con `WAYLAND_DISPLAY= photocraft`.
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run A.CBRN! Image under XWayland with `WAYLAND_DISPLAY= photocraft`.	Il drag-and-drop nativo dei file non è ancora supportato su Wayland. Usa File › Apri, oppure avvia A.CBRN! Image sotto XWayland con `WAYLAND_DISPLAY= photocraft`.
 	Neon Glow	Bagliore neon
 	New Guide Layout	Nuovo layout guide
 	New Video Layer from File	Nuovo livello video da file
@@ -4128,9 +4128,9 @@ layerLabel	No Color	Nessun colore
 	Saved {path}; image assets: {n} in {dir}	Salvato: {path}; risorse immagine: {n} in {dir}
 	{message} (notes: {n}; {warning})	{message} (note: {n}; {warning})
 	Preferences can't be saved	Impossibile salvare le preferenze
-	Most Image keeps retrying; until a save succeeds, preference changes are lost when it closes.	Most Image continua a riprovare; finché un salvataggio non riesce, le modifiche alle preferenze andranno perse alla chiusura.
+	A.CBRN! Image keeps retrying; until a save succeeds, preference changes are lost when it closes.	A.CBRN! Image continua a riprovare; finché un salvataggio non riesce, le modifiche alle preferenze andranno perse alla chiusura.
 	GPU retry scheduled	Nuovo tentativo GPU programmato
-	Save your work and restart Most Image to retry GPU acceleration. CPU rendering remains active for this session.	Salva il lavoro e riavvia Most Image per riprovare l'accelerazione GPU. Per questa sessione resta attivo il rendering su CPU.
+	Save your work and restart A.CBRN! Image to retry GPU acceleration. CPU rendering remains active for this session.	Salva il lavoro e riavvia A.CBRN! Image per riprovare l'accelerazione GPU. Per questa sessione resta attivo il rendering su CPU.
 	GPU device was lost; using the CPU renderer.	Dispositivo GPU perso; uso il rendering su CPU.
 	GPU error; using the CPU renderer.	Errore GPU; uso il rendering su CPU.
 	Couldn't open {name}: {error}	Impossibile aprire {name}: {error}
@@ -4228,7 +4228,7 @@ navigator	Zoom	Zoom
 	{name} (Photoshop)	{name} (Photoshop)
 	{message} ({note})	{message} ({note})
 @plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	Caricata {n} azione da {file}|Caricate {n} azioni da {file}
-@plural	{n} step has no Most Image equivalent yet|{n} steps have no Most Image equivalent yet	{n} passaggio non ha ancora un equivalente in Most Image|{n} passaggi non hanno ancora un equivalente in Most Image
+@plural	{n} step has no A.CBRN! Image equivalent yet|{n} steps have no A.CBRN! Image equivalent yet	{n} passaggio non ha ancora un equivalente in A.CBRN! Image|{n} passaggi non hanno ancora un equivalente in A.CBRN! Image
 @plural	Saved {n} action to {file}|Saved {n} actions to {file}	Salvata {n} azione in {file}|Salvate {n} azioni in {file}
 @plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	Omesso {n} passaggio senza equivalente in Photoshop|Omessi {n} passaggi senza equivalente in Photoshop
 @plural	{n} action file loaded|{n} action files loaded	Caricato {n} file di azioni|Caricati {n} file di azioni
@@ -4488,12 +4488,12 @@ shape	Appearance	Aspetto
 	Bicubic Smoother	Bicubica più morbida
 	Bicubic Sharper	Bicubica più nitida
 	Pasting from other apps is unavailable	Incollare da altre app non è disponibile
-	Most Image can't reach the system clipboard in this session. On Wayland, a Flatpak sandbox hides the protocol that images from other apps are read through.	Most Image non può accedere agli appunti di sistema in questa sessione. Su Wayland, la sandbox di Flatpak nasconde il protocollo con cui vengono lette le immagini delle altre app.
-	To paste from other apps, start Most Image under XWayland: `{command}`	Per incollare da altre app, avvia Most Image in XWayland: `{command}`
-	Nothing to paste: Most Image can't read the system clipboard here	Niente da incollare: qui Most Image non può leggere gli appunti di sistema
+	A.CBRN! Image can't reach the system clipboard in this session. On Wayland, a Flatpak sandbox hides the protocol that images from other apps are read through.	A.CBRN! Image non può accedere agli appunti di sistema in questa sessione. Su Wayland, la sandbox di Flatpak nasconde il protocollo con cui vengono lette le immagini delle altre app.
+	To paste from other apps, start A.CBRN! Image under XWayland: `{command}`	Per incollare da altre app, avvia A.CBRN! Image in XWayland: `{command}`
+	Nothing to paste: A.CBRN! Image can't read the system clipboard here	Niente da incollare: qui A.CBRN! Image non può leggere gli appunti di sistema
 	Delete this set	Elimina questo set
 	New Set…	Nuovo set…
-	Most Image Defaults	Predefiniti di Most Image
+	A.CBRN! Image Defaults	Predefiniti di A.CBRN! Image
 	Save a list of these shortcuts as a web page	Salva un elenco di queste scorciatoie come pagina web
 	Save the changes to this set	Salva le modifiche in questo set
 	Save these shortcuts as a .kys file	Salva queste scorciatoie come file .kys

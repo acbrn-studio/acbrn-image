@@ -1,7 +1,7 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! The app icon, everywhere Windows, macOS and Linux show one (#248).
 //!
-//! - **Executable:** `build.rs` embeds `assets/app-icon/most-image.ico` (16–256 px) as icon
+//! - **Executable:** `build.rs` embeds `assets/app-icon/acbrn-image.ico` (16–256 px) as icon
 //!   resource 1, which Explorer, Alt+Tab and an unpinned taskbar button fall back to.
 //! - **Window:** [`window_icon`] sets the title-bar and taskbar icon at runtime (`WM_SETICON` on
 //!   Windows, `_NET_WM_ICON` on X11, the Dock when running unbundled on macOS).
@@ -28,7 +28,7 @@ pub fn window_icon() -> egui::IconData {
 }
 
 /// Whether the window gets [`window_icon`] at runtime: everywhere except inside a macOS app
-/// bundle. There the Dock shows the bundle's `Most Image.icns` (`CFBundleIconFile`), which macOS
+/// bundle. There the Dock shows the bundle's `A.CBRN! Image.icns` (`CFBundleIconFile`), which macOS
 /// renders in its own style (Liquid Glass and its tinted and dark variants); a runtime PNG
 /// replaced it with a flat picture (#5849). `exe` is the running executable.
 pub fn sets_runtime_icon(exe: Option<&std::path::Path>) -> bool {
@@ -54,16 +54,16 @@ fn in_app_bundle(exe: &std::path::Path) -> bool {
 }
 
 #[cfg(target_os = "macos")]
-const PNG: &[u8] = include_bytes!("../../../assets/app-icon/most-image-1024.png");
+const PNG: &[u8] = include_bytes!("../../../assets/app-icon/acbrn-image-1024.png");
 #[cfg(not(target_os = "macos"))]
-const PNG: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/com.grupomostmexico.mostimage.png");
+const PNG: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/com.acbrn.image.png");
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    const ICO: &[u8] = include_bytes!("../../../assets/app-icon/most-image.ico");
-    const WXS: &str = include_str!("../../../packaging/windows/most-image.wxs");
+    const ICO: &[u8] = include_bytes!("../../../assets/app-icon/acbrn-image.ico");
+    const WXS: &str = include_str!("../../../packaging/windows/acbrn-image.wxs");
 
     fn u16_at(b: &[u8], i: usize) -> usize {
         u16::from_le_bytes([b[i], b[i + 1]]) as usize
@@ -77,22 +77,22 @@ mod tests {
     #[test]
     fn only_a_macos_app_bundle_skips_the_runtime_icon() {
         use std::path::Path;
-        assert!(in_app_bundle(Path::new("/Applications/Most Image.app/Contents/MacOS/most-image")));
-        assert!(in_app_bundle(Path::new("/Users/a/Downloads/Most Image Beta.APP/Contents/MacOS/most-image")));
+        assert!(in_app_bundle(Path::new("/Applications/A.CBRN! Image.app/Contents/MacOS/acbrn-image")));
+        assert!(in_app_bundle(Path::new("/Users/a/Downloads/A.CBRN! Image Beta.APP/Contents/MacOS/acbrn-image")));
         assert!(!in_app_bundle(Path::new("/Users/a/src/photocraft/target/release/photocraft")));
-        assert!(!in_app_bundle(Path::new("/opt/Contents/MacOS/most-image")), "not inside a .app");
-        assert!(!in_app_bundle(Path::new("/.app/Contents/MacOS/most-image")), "a bare `.app` is no bundle name");
+        assert!(!in_app_bundle(Path::new("/opt/Contents/MacOS/acbrn-image")), "not inside a .app");
+        assert!(!in_app_bundle(Path::new("/.app/Contents/MacOS/acbrn-image")), "a bare `.app` is no bundle name");
         assert!(!in_app_bundle(Path::new("photocraft")));
         assert!(sets_runtime_icon(None));
-        assert!(sets_runtime_icon(Some(Path::new("/usr/bin/most-image"))));
-        assert_eq!(sets_runtime_icon(Some(Path::new("/Applications/Most Image.app/Contents/MacOS/most-image"))), !cfg!(target_os = "macos"));
+        assert!(sets_runtime_icon(Some(Path::new("/usr/bin/acbrn-image"))));
+        assert_eq!(sets_runtime_icon(Some(Path::new("/Applications/A.CBRN! Image.app/Contents/MacOS/acbrn-image"))), !cfg!(target_os = "macos"));
     }
 
     /// #7253: omitting `with_icon` made eframe paint its default glyph on the Dock once the window loaded.
     #[test]
     fn viewport_icon_blocks_eframe_default_when_runtime_icon_is_skipped() {
         use std::path::Path;
-        let bundled = Some(Path::new("/Applications/Most Image.app/Contents/MacOS/most-image"));
+        let bundled = Some(Path::new("/Applications/A.CBRN! Image.app/Contents/MacOS/acbrn-image"));
         if sets_runtime_icon(bundled) {
             let icon = viewport_icon(bundled);
             assert!(icon.width >= 256 && icon.width == icon.height);
@@ -112,7 +112,7 @@ mod tests {
     #[test]
     fn windows_and_linux_icons_keep_the_round_corners() {
         // rx=112 of 512 leaves (10, 10) of a 256 px render transparent; the old crop filled it (#4478).
-        let png = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/com.grupomostmexico.mostimage.png");
+        let png = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/com.acbrn.image.png");
         let icon = eframe::icon_data::from_png_bytes(png).unwrap();
         assert_eq!(icon.width, 256);
         assert_eq!(icon.rgba[(10 * 256 + 10) * 4 + 3], 0, "corner is transparent");
@@ -143,7 +143,7 @@ mod tests {
             sizes.push(w);
         }
         for want in [16, 24, 32, 48, 64, 256] {
-            assert!(sizes.contains(&want), "most-image.ico lacks {want}px (has {sizes:?})");
+            assert!(sizes.contains(&want), "acbrn-image.ico lacks {want}px (has {sizes:?})");
         }
     }
 
@@ -175,7 +175,7 @@ mod tests {
             let icon = attr(s, "Icon").expect("shortcuts name their icon");
             assert!(icons.contains(&icon), "shortcut icon {icon} isn't an <Icon>");
             if attr(s, "Advertise") == Some("yes") {
-                // Every shortcut in the MSI targets most-image.exe.
+                // Every shortcut in the MSI targets acbrn-image.exe.
                 assert!(icon.ends_with(".exe"), "advertised shortcut icon {icon} must end in .exe like its target (ICE50)");
             }
         }

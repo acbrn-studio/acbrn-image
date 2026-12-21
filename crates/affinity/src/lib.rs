@@ -1,7 +1,7 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Reader for native Affinity documents (`.af`, and `.afdesign`/`.afphoto`/`.afpub` from
 //! Affinity 1 and 2): the archive container, the tagged object stream in `doc.dat`, and the
-//! subset of the document model Most Image imports.
+//! subset of the document model A.CBRN! Image imports.
 //!
 //! Layouts follow the MIT-licensed afread reference and were checked against public documents
 //! saved by Affinity 1.x to 3.x (container versions 8 to 12); see the crate README for provenance

@@ -1,8 +1,8 @@
-# Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 # Flatpak manifest for the single-file bundle attached to every GitHub release
-# (most-image-<version>-linux-<arch>.flatpak). Build it with packaging/linux/flatpak-bundle.sh.
+# (acbrn-image-<version>-linux-<arch>.flatpak). Build it with packaging/linux/flatpak-bundle.sh.
 #
-# It repackages the release's own Linux tarball (most-image-<version>-linux-<arch>.tar.gz,
+# It repackages the release's own Linux tarball (acbrn-image-<version>-linux-<arch>.tar.gz,
 # built on Ubuntu 22.04 by package.sh) instead of compiling Rust inside flatpak-builder: no
 # network and no vendored crate sources during the build, a few seconds instead of 20+ minutes,
 # and byte-for-byte the same binaries as the AppImage/deb/rpm. The script unpacks the tarball
@@ -10,15 +10,15 @@
 # Wayland, xkbcommon and Vulkan at runtime; the freedesktop runtime has all of them, and the
 # GPU driver comes from its org.freedesktop.Platform.GL extension.
 #
-# com.grupomostmexico.mostimage.yml (same directory) is the from-source manifest for Flathub. Keep
+# com.acbrn.image.yml (same directory) is the from-source manifest for Flathub. Keep
 # runtime-version and finish-args identical in both (packaging-lint checks this).
-id: com.grupomostmexico.mostimage
+id: com.acbrn.image
 runtime: org.freedesktop.Platform
 runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
-command: most-image
+command: acbrn-image
 finish-args:
-  - --filesystem=xdg-data/GrupoMOST/versions:ro
+  - --filesystem=xdg-data/ACBRN/versions:ro
   # Display: Wayland first; X11 only when no Wayland compositor is running.
   - --socket=wayland
   - --socket=fallback-x11
@@ -94,17 +94,17 @@ modules:
           - '  esac'
           - 'fi'
           - 'exec "/app/libexec/cups/${0##*/}" "$@"'
-  - name: most-image
+  - name: acbrn-image
     buildsystem: simple
     build-commands:
-      - install -Dm755 bin/most-image /app/bin/most-image
-      - install -Dm755 bin/most-image-cli /app/bin/most-image-cli
-      - install -Dm644 share/applications/com.grupomostmexico.mostimage.desktop /app/share/applications/com.grupomostmexico.mostimage.desktop
+      - install -Dm755 bin/acbrn-image /app/bin/acbrn-image
+      - install -Dm755 bin/acbrn-image-cli /app/bin/acbrn-image-cli
+      - install -Dm644 share/applications/com.acbrn.image.desktop /app/share/applications/com.acbrn.image.desktop
       # .pcraft, .psb and .qoi; the runtime's shared-mime-info already knows PSD and the rest.
-      - install -Dm644 share/mime/packages/com.grupomostmexico.mostimage.xml /app/share/mime/packages/com.grupomostmexico.mostimage.xml
+      - install -Dm644 share/mime/packages/com.acbrn.image.xml /app/share/mime/packages/com.acbrn.image.xml
       # Already has the release's version and date substituted by package.sh.
-      - install -Dm644 share/metainfo/com.grupomostmexico.mostimage.metainfo.xml /app/share/metainfo/com.grupomostmexico.mostimage.metainfo.xml
-      - mkdir -p /app/share/icons /app/share/doc && cp -R share/icons/hicolor /app/share/icons/ && cp -R share/doc/most-image /app/share/doc/
+      - install -Dm644 share/metainfo/com.acbrn.image.metainfo.xml /app/share/metainfo/com.acbrn.image.metainfo.xml
+      - mkdir -p /app/share/icons /app/share/doc && cp -R share/icons/hicolor /app/share/icons/ && cp -R share/doc/acbrn-image /app/share/doc/
     sources:
       - type: dir
         path: stage

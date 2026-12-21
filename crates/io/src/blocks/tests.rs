@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 use super::*;
 
 fn noise_gradient_fill(min: [i32; 4], max: [i32; 4], add_transparency: bool) -> Descriptor {
@@ -290,7 +290,7 @@ fn locks_and_labels() {
     for bits in [0u32, 1, 2, 4, 8, 0x0D, 0x8000_0000, 0x8000_000F] {
         assert_eq!(lspf_from_locks(&locks_from_lspf(bits)), bits);
     }
-    // Older Most Image files wrote the artboard lock at 0x10; it reads back as artboard
+    // Older A.CBRN! Image files wrote the artboard lock at 0x10; it reads back as artboard
     // and is rewritten at the reference value 0x08.
     assert!(locks_from_lspf(0x10).artboard);
     assert_eq!(lspf_from_locks(&locks_from_lspf(0x10)), 0x08);

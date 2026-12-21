@@ -1,25 +1,25 @@
-# Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
-# Flatpak manifest for Most Image, ready for a Flathub submission.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+# Flatpak manifest for A.CBRN! Image, ready for a Flathub submission.
 #
 # Flatpak builds run offline, so the crate sources must be vendored first. From the repo root:
 #
 #   curl -fsSLO https://raw.githubusercontent.com/flatpak/flatpak-builder-tools/master/cargo/flatpak-cargo-generator.py
 #   python3 flatpak-cargo-generator.py Cargo.lock -o packaging/linux/flatpak/cargo-sources.json
-#   flatpak-builder --user --install --force-clean build-flatpak packaging/linux/flatpak/com.grupomostmexico.mostimage.yml
-#   flatpak run com.grupomostmexico.mostimage
+#   flatpak-builder --user --install --force-clean build-flatpak packaging/linux/flatpak/com.acbrn.image.yml
+#   flatpak run com.acbrn.image
 #
 # For Flathub, replace the `dir` source with a `git` source pinned to a release tag and commit.
-# The single-file .flatpak attached to each release comes from com.grupomostmexico.mostimage.bundle.yml,
+# The single-file .flatpak attached to each release comes from com.acbrn.image.bundle.yml,
 # which repackages the prebuilt release binaries. Keep runtime-version and finish-args identical.
-id: com.grupomostmexico.mostimage
+id: com.acbrn.image
 runtime: org.freedesktop.Platform
 runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
-command: most-image
+command: acbrn-image
 finish-args:
-  - --filesystem=xdg-data/GrupoMOST/versions:ro
+  - --filesystem=xdg-data/ACBRN/versions:ro
   # Display: Wayland first; X11 only when no Wayland compositor is running.
   - --socket=wayland
   - --socket=fallback-x11
@@ -92,25 +92,25 @@ modules:
           - '  esac'
           - 'fi'
           - 'exec "/app/libexec/cups/${0##*/}" "$@"'
-  - name: most-image
+  - name: acbrn-image
     buildsystem: simple
     build-options:
       env:
-        CARGO_HOME: /run/build/most-image/cargo
+        CARGO_HOME: /run/build/acbrn-image/cargo
         CARGO_NET_OFFLINE: 'true'
     build-commands:
       - cargo --offline build --release --locked -p photocraft --features heif
-      - install -Dm755 target/release/most-image /app/bin/most-image
-      - install -Dm644 NOTICE /app/share/doc/most-image/NOTICE
-      - install -Dm644 ATTRIBUTION.md /app/share/doc/most-image/ATTRIBUTION.md
-      - install -Dm644 packaging/linux/com.grupomostmexico.mostimage.desktop /app/share/applications/com.grupomostmexico.mostimage.desktop
-      - install -Dm644 packaging/linux/com.grupomostmexico.mostimage.mime.xml /app/share/mime/packages/com.grupomostmexico.mostimage.xml
+      - install -Dm755 target/release/acbrn-image /app/bin/acbrn-image
+      - install -Dm644 NOTICE /app/share/doc/acbrn-image/NOTICE
+      - install -Dm644 ATTRIBUTION.md /app/share/doc/acbrn-image/ATTRIBUTION.md
+      - install -Dm644 packaging/linux/com.acbrn.image.desktop /app/share/applications/com.acbrn.image.desktop
+      - install -Dm644 packaging/linux/com.acbrn.image.mime.xml /app/share/mime/packages/com.acbrn.image.xml
       - mkdir -p /app/share/icons && cp -R assets/app-icon/hicolor /app/share/icons/
       - >-
         version=$(awk '/^\[/{p=($0=="[workspace.package]");next} p&&$1=="version"{gsub(/[" ]/,"",$3);print $3;exit}' Cargo.toml);
         install -d /app/share/metainfo;
         sed -e "s/@VERSION@/$version/" -e "s/@DATE@/$(date -u +%Y-%m-%d)/"
-        packaging/linux/com.grupomostmexico.mostimage.metainfo.xml.in > /app/share/metainfo/com.grupomostmexico.mostimage.metainfo.xml
+        packaging/linux/com.acbrn.image.metainfo.xml.in > /app/share/metainfo/com.acbrn.image.metainfo.xml
     sources:
       - type: dir
         path: ../../..

@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
-//! Most Image's first UI shell, built on egui/eframe.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+//! A.CBRN! Image's first UI shell, built on egui/eframe.
 //!
 //! This crate is deliberately thin. Every action goes through
 //! [`photocraft_engine::Session::execute`], and all UI state lives in [`state::UiState`] (plain
@@ -10,7 +10,7 @@
 #![recursion_limit = "256"]
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
-/// Most Image as craft-update knows it, with its 128 px icon and accent colour: the update
+/// A.CBRN! Image as craft-update knows it, with its 128 px icon and accent colour: the update
 /// prompt shows both, and an AppImage's menu entry gets the icon.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
@@ -18,22 +18,22 @@ pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
     //
     // Aquel descriptor es el SUYO: su nombre, «by ArtCraft» y, sobre todo,
     // `repo: "storytold/photocraft"`, que su propia documentación define como «el
-    // único repositorio del que se descargan releases». Con eso, Most Image
+    // único repositorio del que se descargan releases». Con eso, A.CBRN! Image
     // consultaba las versiones de ellos, enseñaba su marca en el aviso de
     // actualización y se ofrecía a instalar su binario encima del nuestro.
     // Visto al abrir el .dmg que compiló el CI, no leyendo código: los
     // textos venían de la respuesta del servidor.
-    id: "most-image",
-    name: "Most Image",
+    id: "acbrn-image",
+    name: "A.CBRN! Image",
     tagline: "Image editing",
-    repo: "mapachstudio/most-image",
+    repo: "acbrn-studio/acbrn-image",
     // Sin nombres anteriores: los artefactos de la obra original no son
     // nuestros y no se deben reclamar como versiones previas de esto.
     former_ids: &[],
     former_names: &[],
-    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.grupomostmexico.mostimage.png")),
+    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.acbrn.image.png")),
     accent: Some([0x1D, 0x4E, 0xD8]),
-    developer: "Grupo MOST",
+    developer: "A.CBRN! Creative Studio",
 };
 
 /// Translate a string literal into the current UI language: `tl!("Image Size…")`.
@@ -696,7 +696,7 @@ pub struct PhotocraftApp {
     started: Option<gpu_status::StartedHook>,
     /// Frame and canvas-upload timings (exposed via `ui.inspect`).
     pub perf: gpu_canvas::Perf,
-    /// Per-frame stroke timings for latency reports (`MOST_IMAGE_STROKE_TRACE`, see `stroke_trace`).
+    /// Per-frame stroke timings for latency reports (`ACBRN_IMAGE_STROKE_TRACE`, see `stroke_trace`).
     pub stroke_trace: stroke_trace::StrokeTrace,
     /// Why each document's view is drawn on the CPU, and the history of changes (`render_path`).
     pub render_path: render_path::RenderPath,

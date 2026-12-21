@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Release benchmark harness measuring cold rasterization, warm movement lookup, and painted fallback
 //! baseline for native Pen tool cursors (#9122).
 //!
@@ -487,7 +487,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     } else {
         println!("=================================================================================================================================");
-        println!("Most Image Issue #9122 Native Pen Cursor Benchmark Results");
+        println!("A.CBRN! Image Issue #9122 Native Pen Cursor Benchmark Results");
         println!("Harness: {} pointer moves across {} repetitions per scale/variant", moves, reps);
         println!("=================================================================================================================================");
         println!(

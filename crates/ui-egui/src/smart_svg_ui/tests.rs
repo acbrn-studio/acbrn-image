@@ -610,7 +610,7 @@ fn embedded_ai_link_table_handoff_preserves_source_until_saved_and_undo_restores
     let before = app.session.active().unwrap().doc.clone();
     let queue = saves.clone();
     app.services.open_external_svg = Some(Box::new(move |editor, source| {
-        assert_eq!(editor, ExternalSvgEditor::MostVector);
+        assert_eq!(editor, ExternalSvgEditor::AcbrnVector);
         assert_eq!(*source.bytes, original);
         assert_eq!(source.extension, "ai");
         Ok(Box::new(NativeTestSession(queue.clone())))
@@ -655,7 +655,7 @@ fn capture_embedded_vector_conversion_prompt() {
         app,
     );
     harness.run_steps(5);
-    harness.render().unwrap().save(directory.join("most-image-embedded-vector-editor-en.png")).unwrap();
+    harness.render().unwrap().save(directory.join("acbrn-image-embedded-vector-editor-en.png")).unwrap();
 }
 
 /// Filter Gallery owns a document preview even though `distort.active()` excludes it.

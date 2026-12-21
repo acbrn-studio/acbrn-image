@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Camera Raw Filter descriptors observed in real PSD files (filter version 18.4, process 6).
 //! Verified develop controls are editable. Other processing versions
 //! or settings retain the entire filter through the existing opaque-filter path.
@@ -72,7 +72,7 @@ const ARRAYS: &[(&str, &[&str])] = &[
 ];
 const CURVES: &[(&str, &str)] = &[("pointCurve", "Crv "), ("pointCurveRed", "CrvR"), ("pointCurveGreen", "CrvG"), ("pointCurveBlue", "CrvB")];
 
-// These controls have no Most Image counterpart yet. Their observed neutral values can be
+// These controls have no A.CBRN! Image counterpart yet. Their observed neutral values can be
 // retained in the template; active values must keep the entire filter opaque.
 const NEUTRAL_ONLY: &[(&str, i32)] = &[("LNRC", 0), ("CNRS", 50), ("MDis", 0), ("VigA", 0), ("VigM", 50), ("crfs", 100), ("TMMs", 0), ("PGTM", 0), ("RGBt", 0)];
 
@@ -223,7 +223,7 @@ fn write_number(d: &mut Descriptor, key: &str, value: &J) -> Result<(), String> 
     if !number_range(key).contains(&number) {
         return Err(format!("Camera Raw {key} is outside the supported range"));
     }
-    // PSD stores these as integer slider levels; Most Image's sliders are continuous. Rounding
+    // PSD stores these as integer slider levels; A.CBRN! Image's sliders are continuous. Rounding
     // (at most half a level) keeps the filter instead of leaving it out of the PSD.
     // Hue 360 is the same angle as 0.
     let value = match key {

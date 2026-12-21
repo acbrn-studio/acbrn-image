@@ -1,7 +1,7 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 # Krita documents
 
-Most Image opens Krita's native documents (`.kra`, and the `.krz` archive variant) with their
+A.CBRN! Image opens Krita's native documents (`.kra`, and the `.krz` archive variant) with their
 layers. File › Open, recent files, drops, the CLI (`convert`, `info`, `batch`) and automation
 (`doc.open`, MCP) all use the reader in `photocraft-io`; the browser build accepts them too. A
 file is recognised by its `mimetype` entry (`application/x-krita`). Krita files are import-only:
@@ -10,7 +10,7 @@ everything.
 
 ## What is read
 
-| Krita | Most Image |
+| Krita | A.CBRN! Image |
 |---|---|
 | Paint layers, 8 and 16-bit RGBA, 8 and 16-bit gray | pixel layers, at the document's depth (a gray layer in an RGB document is converted) |
 | Layer position (`x`, `y`), tiles anywhere, also off-canvas | kept |
@@ -60,7 +60,7 @@ it as OpenRaster. `crates/engine/tests/it/kra.rs` (opt-in) opens a Krita-authore
 session, checks it is read-only, edits with undo and saves as `.ora` and `.pcraft`.
 
 Real-file checks use the Krita-authored oracles in
-[photocraft-corpus](https://github.com/mapachstudio/most-image-corpus) (`krita/`, made by
+[photocraft-corpus](https://github.com/acbrn-studio/acbrn-image-corpus) (`krita/`, made by
 `tools/krita-oracles/generate.py`, which removes Krita's embedded third-party ICC profiles so
 the files are sRGB):
 

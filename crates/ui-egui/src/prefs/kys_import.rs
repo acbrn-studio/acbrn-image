@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Photoshop keyboard shortcut sets (`.kys`, Edit › Keyboard Shortcuts › Save Set) imported
 //! into Edit › Keyboard Shortcuts (#1163): the dialog's Import Shortcuts… button, File › Open
 //! and a drop on the window. Parsing and matching rows to commands are the engine's
@@ -34,7 +34,7 @@ pub fn plan(app: &PhotocraftApp, set: &KysSet) -> Plan {
 }
 
 /// The set's tool keys matched to our tools by name (Photoshop's names are ours): tool
-/// shortcut id (`tools.select.move`) → letter, and the tools Most Image doesn't have.
+/// shortcut id (`tools.select.move`) → letter, and the tools A.CBRN! Image doesn't have.
 pub fn plan_tools(set: &KysSet) -> (BTreeMap<String, String>, Vec<String>) {
     photocraft_engine::kys::plan_tools(photocraft_engine::shell_commands::TOOLS.iter().map(|t| (t.0, t.1)), set)
 }
@@ -87,7 +87,7 @@ pub fn import_text(app: &mut PhotocraftApp, file_name: &str, text: &str) -> Resu
     if !plan.unknown.is_empty() || !unknown_tools.is_empty() {
         let u = (plan.unknown.len() + unknown_tools.len()).to_string();
         message.push(' ');
-        message.push_str(&crate::i18n::fmt(tl!("{n} commands are not in Most Image."), &[("n", &u)]));
+        message.push_str(&crate::i18n::fmt(tl!("{n} commands are not in A.CBRN! Image."), &[("n", &u)]));
     }
     f.insert("tab".into(), json!(0));
     f.insert("overrides".into(), json!(overrides));
@@ -217,7 +217,7 @@ pub fn show_offer(app: &mut PhotocraftApp, ctx: &egui::Context) {
     let n = offer.changes.to_string();
     let line = crate::i18n::fmt(
         tl!(
-            "Most Image found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from Most Image's. Import it?"
+            "A.CBRN! Image found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from A.CBRN! Image's. Import it?"
         ),
         &[("set", &offer.set), ("n", &n)],
     );

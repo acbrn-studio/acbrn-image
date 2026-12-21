@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 use std::io::Write;
 use std::path::Path;
 
@@ -177,8 +177,8 @@ mod missing_font_warning_tests {
 
     #[test]
     fn missing_typeface_is_reported_by_run_info_and_convert() {
-        let family = "DefinitelyMissingMost ImageTypeface1251";
-        let folder = std::env::temp_dir().join(format!("most-image-cli-font-warnings-{}", std::process::id()));
+        let family = "DefinitelyMissingA.CBRN! ImageTypeface1251";
+        let folder = std::env::temp_dir().join(format!("acbrn-image-cli-font-warnings-{}", std::process::id()));
         std::fs::create_dir_all(&folder).unwrap();
         let native = folder.join("missing.pcraft");
         let png = folder.join("missing.png");
@@ -228,7 +228,7 @@ mod missing_font_warning_tests {
 
     #[test]
     fn convert_reads_and_writes_openraster() {
-        let folder = std::env::temp_dir().join(format!("most-image-cli-ora-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("acbrn-image-cli-ora-{}", std::process::id()));
         std::fs::create_dir_all(&folder).unwrap();
         let path = |name: &str| folder.join(name).to_string_lossy().to_string();
         let (native, ora, png) = (path("layers.pcraft"), path("layers.ora"), path("back.png"));
@@ -253,7 +253,7 @@ mod missing_font_warning_tests {
 
     #[test]
     fn no_type_layers_do_not_produce_missing_font_warnings() {
-        let folder = std::env::temp_dir().join(format!("most-image-cli-no-font-warning-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("acbrn-image-cli-no-font-warning-{}", std::process::id()));
         std::fs::create_dir_all(&folder).unwrap();
         let native = folder.join("blank.pcraft");
         let png = folder.join("blank.png");

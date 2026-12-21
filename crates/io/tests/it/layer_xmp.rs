@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! A layer's own XMP packet (`Layer::xmp`, PSD `shmd` › `cust` › `layerXMP`) survives every
 //! layered format and keeps the rest of a Photoshop `shmd` block as it was.
 
@@ -64,7 +64,7 @@ fn layer_xmp_round_trips_through_every_layered_format_and_depth() {
 fn photoshop_shmd_keeps_its_other_data() {
     let without = unhex(PS_WITHOUT_XMP);
     let with = put_layer_xmp(Some(&without), A).unwrap();
-    // A layer as an older Most Image kept it: Photoshop's block verbatim, no field.
+    // A layer as an older A.CBRN! Image kept it: Photoshop's block verbatim, no field.
     let mut doc = Document::new("PS", Size::new(2, 2), ColorMode::Rgb, SampleType::U8);
     let mut l = Layer::raster("L", doc.pixel_format());
     l.psd_blocks.push((*b"shmd", Arc::new(with.clone())));

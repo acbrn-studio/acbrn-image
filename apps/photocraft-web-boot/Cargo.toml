@@ -10,7 +10,7 @@ publish = false
 workspace = true
 
 [[bin]]
-name = "most-image-web-boot"
+name = "acbrn-image-web-boot"
 path = "src/main.rs"
 
 [dependencies]

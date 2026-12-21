@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
-//! Invert: a minimal Most Image filter plug-in (plug-in ABI v1, see `docs/plugins.md`).
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+//! Invert: a minimal A.CBRN! Image filter plug-in (plug-in ABI v1, see `docs/plugins.md`).
 //!
 //! `no_std`, no allocator, no imports: the host hands us an interleaved `f32` buffer and we
 //! invert the colour channels in place, leaving alpha (and fully transparent pixels) alone,
@@ -12,12 +12,12 @@ fn panic(_: &core::panic::PanicInfo) -> ! {
 }
 
 const MANIFEST: &str = r#"{
-  "id": "org.mostimage.example.invert",
+  "id": "org.acbrnimage.example.invert",
   "name": "Invert (WebAssembly)",
   "version": "1.0.0",
   "kind": "filter",
-  "author": "Most Image contributors",
-  "description": "Inverts the colour channels; an example of the Most Image plug-in ABI.",
+  "author": "A.CBRN! Image contributors",
+  "description": "Inverts the colour channels; an example of the A.CBRN! Image plug-in ABI.",
   "params": {}
 }"#;
 

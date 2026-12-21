@@ -1,13 +1,13 @@
-# Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 [package]
 name = "photocraft-plugin-invert"
-description = "Example Most Image WebAssembly filter plug-in: Invert"
+description = "Example A.CBRN! Image WebAssembly filter plug-in: Invert"
 version = "1.0.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 publish = false
 
-# Not a member of the Most Image workspace: it builds for wasm32-unknown-unknown only.
+# Not a member of the A.CBRN! Image workspace: it builds for wasm32-unknown-unknown only.
 [workspace]
 
 [lib]

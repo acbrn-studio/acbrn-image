@@ -1,6 +1,6 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 ---
-title: Install Most Image
+title: Install A.CBRN! Image
 order: 10
 verified: 0.8.2
 ---
@@ -8,9 +8,9 @@ verified: 0.8.2
 
 ## Windows
 
-Most Image needs Windows 10 or later. On Windows 7 and 8 the installer stops with "Most Image needs Windows 10 or later."
+A.CBRN! Image needs Windows 10 or later. On Windows 7 and 8 the installer stops with "A.CBRN! Image needs Windows 10 or later."
 
-1. Open the [latest release](https://github.com/mapachstudio/most-image/releases/latest).
+1. Open the [latest release](https://github.com/acbrn-studio/acbrn-image/releases/latest).
 2. Download `photocraft-<version>-windows-x64.msi`. It fits most PCs (64-bit Intel and AMD).
 3. Run the file and follow the installer.
 
@@ -27,7 +27,7 @@ The installers and executables are code-signed.
 ## macOS
 
 1. Download `photocraft-<version>-macos-universal.dmg`. It works on Apple silicon and Intel Macs, and is signed and notarized by Apple.
-2. Open it and drag Most Image to Applications.
+2. Open it and drag A.CBRN! Image to Applications.
 
 ## Linux
 
@@ -38,16 +38,16 @@ Pick one file from the release. Use `x86_64` for Intel and AMD, or `aarch64` for
 | AppImage            | `photocraft-<version>-linux-x86_64.AppImage` | Runs anywhere and needs no install.                                                |
 | Debian and Ubuntu   | `photocraft-<version>-linux-x86_64.deb`      |                                                                                    |
 | Fedora and openSUSE | `photocraft-<version>-linux-x86_64.rpm`      |                                                                                    |
-| Flatpak             | `photocraft-<version>-linux-x86_64.flatpak`  | Run `flatpak install --user <file>`, then `flatpak run com.grupomostmexico.mostimage`. |
+| Flatpak             | `photocraft-<version>-linux-x86_64.flatpak`  | Run `flatpak install --user <file>`, then `flatpak run com.acbrn.image`. |
 | Tarball             | `photocraft-<version>-linux-x86_64.tar.gz`   | Unpack it anywhere.                                                                |
 
-The first time you run the AppImage, it adds its icon and menu entry under `~/.local/share`. Set `MOST_IMAGE_NO_DESKTOP_INTEGRATION=1` to skip that. For RISC-V, take the `riscv64` file: `photocraft-<version>-linux-riscv64.tar.gz`, `.deb` or `.rpm`. The RISC-V tarball needs glibc 2.39 or newer.
+The first time you run the AppImage, it adds its icon and menu entry under `~/.local/share`. Set `ACBRN_IMAGE_NO_DESKTOP_INTEGRATION=1` to skip that. For RISC-V, take the `riscv64` file: `photocraft-<version>-linux-riscv64.tar.gz`, `.deb` or `.rpm`. The RISC-V tarball needs glibc 2.39 or newer.
 
-On a Wayland session, files dropped on the Most Image window do not open yet. Use **File › Open…** instead, or copy the image in your file manager and paste it with Ctrl+V. To drag and drop, start Most Image under XWayland with `WAYLAND_DISPLAY= photocraft`. Most Image shows the right command for your install in a notice until you dismiss it.
+On a Wayland session, files dropped on the A.CBRN! Image window do not open yet. Use **File › Open…** instead, or copy the image in your file manager and paste it with Ctrl+V. To drag and drop, start A.CBRN! Image under XWayland with `WAYLAND_DISPLAY= photocraft`. A.CBRN! Image shows the right command for your install in a notice until you dismiss it.
 
 ## FreeBSD and the web
 
-FreeBSD 14 (x86_64) has a tarball, `photocraft-<version>-freebsd-x86_64.tar.gz`, laid out like `/usr/local`. The web version comes as `most-image-web-<version>.zip`, a static site you host on any web server. It runs in a modern browser.
+FreeBSD 14 (x86_64) has a tarball, `photocraft-<version>-freebsd-x86_64.tar.gz`, laid out like `/usr/local`. The web version comes as `acbrn-image-web-<version>.zip`, a static site you host on any web server. It runs in a modern browser.
 
 ## Check your download
 

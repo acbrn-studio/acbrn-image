@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Icons embedded and tinted at runtime; sources and licences are listed in `ATTRIBUTION.md`.
 
 pub static ICONS: &[(&str, &[u8])] = &[
@@ -47,7 +47,7 @@ pub static ICONS: &[(&str, &[u8])] = &[
     ("cloud", include_bytes!("../../../assets/icons/cloud.svg")),
     ("compass", include_bytes!("../../../assets/icons/compass.svg")),
     ("contrast", include_bytes!("../../../assets/icons/contrast.svg")),
-    // Most Image original: the Convert Point tool glyph.
+    // A.CBRN! Image original: the Convert Point tool glyph.
     ("convert-point", include_bytes!("../../../assets/icons/convert-point.svg")),
     ("copy", include_bytes!("../../../assets/icons/copy.svg")),
     ("crop", include_bytes!("../../../assets/icons/crop.svg")),
@@ -78,7 +78,7 @@ pub static ICONS: &[(&str, &[u8])] = &[
     ("folder-plus", include_bytes!("../../../assets/icons/folder-plus.svg")),
     ("frame-placeholder", include_bytes!("../../../assets/icons/frame-placeholder.svg")),
     ("gauge", include_bytes!("../../../assets/icons/gauge.svg")),
-    // Most Image original: the Gradient tool glyph (a rectangle filled with a linear ramp).
+    // A.CBRN! Image original: the Gradient tool glyph (a rectangle filled with a linear ramp).
     ("gradient", include_bytes!("../../../assets/icons/gradient.svg")),
     ("grid-2x2", include_bytes!("../../../assets/icons/grid-2x2.svg")),
     ("grid-3x3", include_bytes!("../../../assets/icons/grid-3x3.svg")),
@@ -97,7 +97,7 @@ pub static ICONS: &[(&str, &[u8])] = &[
     ("lock", include_bytes!("../../../assets/icons/lock.svg")),
     ("lock-open", include_bytes!("../../../assets/icons/lock-open.svg")),
     ("lollipop", include_bytes!("../../../assets/icons/lollipop.svg")),
-    // Most Image originals: the Single Row / Single Column Marquee glyphs.
+    // A.CBRN! Image originals: the Single Row / Single Column Marquee glyphs.
     ("marquee-column", include_bytes!("../../../assets/icons/marquee-column.svg")),
     ("marquee-row", include_bytes!("../../../assets/icons/marquee-row.svg")),
     ("maximize-2", include_bytes!("../../../assets/icons/maximize-2.svg")),
@@ -159,7 +159,7 @@ pub static ICONS: &[(&str, &[u8])] = &[
     ("stamp", include_bytes!("../../../assets/icons/stamp.svg")),
     ("star", include_bytes!("../../../assets/icons/star.svg")),
     ("star-filled", include_bytes!("../../../assets/icons/star-filled.svg")),
-    // Most Image originals: the font menu's Show Similar Fonts and Show Variable Fonts filters.
+    // A.CBRN! Image originals: the font menu's Show Similar Fonts and Show Variable Fonts filters.
     ("font-similar", include_bytes!("../../../assets/icons/font-similar.svg")),
     ("font-variable", include_bytes!("../../../assets/icons/font-variable.svg")),
     ("sun", include_bytes!("../../../assets/icons/sun.svg")),

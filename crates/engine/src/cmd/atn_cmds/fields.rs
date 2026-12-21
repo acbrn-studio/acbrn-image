@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 use super::descriptors::{ang, color_desc, color_hex, enm, get_bool, get_enum, get_num, get_obj, long, pct, px};
 use super::tables::{blend_label, blend_ps, lookup, lookup_back};
 use super::{D, Descriptor, Map, Value, json};
@@ -15,7 +15,7 @@ pub(super) enum Kind {
     ExactLong,
     Dbl,
     Bool,
-    /// An enumeration: its type id and the Photoshop ↔ Most Image value pairs.
+    /// An enumeration: its type id and the Photoshop ↔ A.CBRN! Image value pairs.
     Enum(&'static str, &'static [(&'static str, &'static str)]),
     /// A blend mode (`BlnM`).
     Blend,
@@ -95,9 +95,9 @@ pub(super) fn fields_to(p: &Value, fields: &[F], mut d: Descriptor) -> Option<De
 
 /// What one Photoshop step maps to.
 pub(super) enum Mapped {
-    /// One or more Most Image steps (a `make` with a name becomes new layer + rename).
+    /// One or more A.CBRN! Image steps (a `make` with a name becomes new layer + rename).
     Steps(Vec<(String, Value)>),
-    /// No Most Image equivalent; `harmless` steps (tool selections…) are imported switched off.
+    /// No A.CBRN! Image equivalent; `harmless` steps (tool selections…) are imported switched off.
     Unsupported { harmless: bool },
 }
 

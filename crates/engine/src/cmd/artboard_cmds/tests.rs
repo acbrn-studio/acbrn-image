@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 use super::*;
 use photocraft_geom::Rect;
 
@@ -619,7 +619,7 @@ fn moving_an_artboard_past_the_canvas_keeps_its_shapes_whole() {
 }
 
 /// A type layer as a PSD import leaves it: Photoshop's rendering as the cache (deliberately not
-/// what Most Image would draw, a solid block, so a re-render shows) and Photoshop's `TySh`.
+/// what A.CBRN! Image would draw, a solid block, so a re-render shows) and Photoshop's `TySh`.
 fn add_imported_type(s: &mut Session, block: Rect) -> LayerId {
     s.edit("type", |doc, active| {
         let mut t = photocraft_doc::TextLayer { text: "Hello!".into(), font_family: "No Such Font".into(), size_pt: 26.0, ..Default::default() };

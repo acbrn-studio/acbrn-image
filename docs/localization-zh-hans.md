@@ -1,10 +1,10 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 # Simplified Chinese catalog
 
 The `zh-hans` catalog is registered as **简体中文** in the shared i18n foundation
-introduced by [Most Image PR #169](https://github.com/mapachstudio/most-image/pull/169).
+introduced by [A.CBRN! Image PR #169](https://github.com/acbrn-studio/acbrn-image/pull/169).
 Simplified Chinese support landed in
-[PR #282](https://github.com/mapachstudio/most-image/pull/282), after the v0.2.0 release.
+[PR #282](https://github.com/acbrn-studio/acbrn-image/pull/282), after the v0.2.0 release.
 That release does not contain the language selector or this catalog; use a build
 that includes the localisation changes.
 
@@ -37,7 +37,7 @@ language manually there.
 Keep English source keys, contexts, command IDs, placeholders and escapes intact.
 Retain the trailing `…` on commands that open a dialog. Missing translations use
 the framework's English fallback. User-supplied names and document data are not
-translated. Product names and technology names such as Most Image, ArtCraft,
+translated. Product names and technology names such as A.CBRN! Image, ArtCraft,
 OpenType, RGB, CMYK and Lab retain their spelling. Status messages, errors and
 automation output remain English as described in [UI design](ui-design.md#localisation);
 complete catalog coverage does not claim those strings are translated.

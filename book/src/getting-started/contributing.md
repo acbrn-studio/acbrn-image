@@ -1,6 +1,6 @@
 # Contributing
 
-Read [`AGENTS.md`](https://github.com/mapachstudio/most-image/blob/main/AGENTS.md) and the existing [contribution guide](https://github.com/mapachstudio/most-image/blob/main/docs/contributing.md) before editing source. Those files define the clean-room policy, crate layering, command checklist, testing requirements, naming, and visual verification rules.
+Read [`AGENTS.md`](https://github.com/acbrn-studio/acbrn-image/blob/main/AGENTS.md) and the existing [contribution guide](https://github.com/acbrn-studio/acbrn-image/blob/main/docs/contributing.md) before editing source. Those files define the clean-room policy, crate layering, command checklist, testing requirements, naming, and visual verification rules.
 
 Important repository invariants include:
 

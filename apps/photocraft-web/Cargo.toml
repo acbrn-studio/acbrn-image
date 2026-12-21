@@ -1,7 +1,7 @@
-# Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 [package]
 name = "photocraft-web"
-description = "Most Image in the browser (eframe web runner, WebGPU with WebGL2 fallback)"
+description = "A.CBRN! Image in the browser (eframe web runner, WebGPU with WebGL2 fallback)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -16,7 +16,7 @@ heif = ["photocraft-codecs/heif"]
 workspace = true
 
 [[bin]]
-name = "most-image-web"
+name = "acbrn-image-web"
 path = "src/main.rs"
 
 [dependencies]

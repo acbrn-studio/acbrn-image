@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Canvas scrollbars (#300, #620) and Preferences › Tools › Overscroll.
 //!
 //! Like Photoshop's document window: a horizontal bar along the bottom of the view and a
@@ -78,7 +78,7 @@ impl Span {
 ///
 /// #1718 measured Photoshop 25.4 leaving a smaller image where zooming put it. Two reports of
 /// Photoshop itself say it stays centred with Overscroll off, which is what turning Overscroll off
-/// is asked for, so Most Image centres it; Overscroll on keeps the free view.
+/// is asked for, so A.CBRN! Image centres it; Overscroll on keeps the free view.
 pub fn clamp_axis(center: f32, len: f32, size: f32, zoom: f32) -> f32 {
     if !(zoom.is_finite() && zoom > 0.0 && len.is_finite() && len > 0.0 && size.is_finite() && size > 0.0) {
         return center;

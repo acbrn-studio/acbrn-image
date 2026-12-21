@@ -1,7 +1,7 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 # Contributors in the About window
 
-**About ▸ Contributors** credits everyone who contributed to Most Image, and **About ▸ Models** credits
+**About ▸ Contributors** credits everyone who contributed to A.CBRN! Image, and **About ▸ Models** credits
 the AI models named in `Co-Authored-By` trailers.
 
 ## Decision
@@ -21,9 +21,9 @@ the AI models named in `Co-Authored-By` trailers.
   first or last commit date. The name toggle cycles **Username → Display name → Real name**; a
   missing name falls back to `@username`. Alphabetical sorting is case-insensitive and ignores the `@`.
 
-## In Most Image
+## In A.CBRN! Image
 
-- The About window is `DialogKind::About` in `crates/ui-egui/src/dialogs.rs` (Help ▸ About Most Image).
+- The About window is `DialogKind::About` in `crates/ui-egui/src/dialogs.rs` (Help ▸ About A.CBRN! Image).
   Its tab is the dialog field `tab` (`about`, `contributors`, `models`), so agents can switch it with
   `ui.dialog.set`. Labels are translated like the rest of the shell (`tl!` + `crates/ui-egui/src/i18n/*.tsv`).
 

@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! glibc malloc tuning for the native binaries (#8743).
 //!
 //! With glibc's defaults, the memory of a closed document stays with the process: freeing a large
@@ -15,7 +15,7 @@
 //! needs `unsafe` (and comes too late), so [`apply`] re-executes the binary with the variable set:
 //! the same process (PID), arguments, `argv[0]` and environment, on Linux with glibc only. A value
 //! the user or a package already set, for this or another malloc tunable, is left alone, so setting
-//! `MALLOC_TRIM_THRESHOLD_` to anything opts out. Programs Most Image starts inherit the variable.
+//! `MALLOC_TRIM_THRESHOLD_` to anything opts out. Programs A.CBRN! Image starts inherit the variable.
 
 use std::ffi::OsString;
 
@@ -54,7 +54,7 @@ pub fn apply() {
     }
     // `exec` replaces the process and only returns on failure.
     let err = cmd.args(args).env(TRIM_THRESHOLD_VAR, TRIM_THRESHOLD).exec();
-    eprintln!("Most Image: could not restart with {TRIM_THRESHOLD_VAR} set ({err}); memory of closed documents may not be returned to the system");
+    eprintln!("A.CBRN! Image: could not restart with {TRIM_THRESHOLD_VAR} set ({err}); memory of closed documents may not be returned to the system");
 }
 
 /// Nothing to tune off glibc.

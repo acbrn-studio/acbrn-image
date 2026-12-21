@@ -1,11 +1,11 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Long test sweeps spread over several days.
 
 use std::time::{SystemTime, UNIX_EPOCH};
 
 /// The cases of a long sweep that this run covers. By default a run takes one of `parts` slices,
 /// chosen by the UTC date, so every case runs at least once every `parts` days.
-/// `MOST_IMAGE_FULL_SWEEP=1` runs every case, and `MOST_IMAGE_SWEEP_PART=<n>` replays slice `n`;
+/// `ACBRN_IMAGE_FULL_SWEEP=1` runs every case, and `ACBRN_IMAGE_SWEEP_PART=<n>` replays slice `n`;
 /// [`Sweep::new`] prints the slice it picked.
 #[derive(Debug, Clone, Copy)]
 pub struct Sweep {
@@ -15,20 +15,20 @@ pub struct Sweep {
 
 impl Sweep {
     pub fn new(parts: u64) -> Self {
-        if std::env::var_os("MOST_IMAGE_FULL_SWEEP").is_some_and(|v| v == "1") {
-            eprintln!("full sweep (MOST_IMAGE_FULL_SWEEP=1)");
+        if std::env::var_os("ACBRN_IMAGE_FULL_SWEEP").is_some_and(|v| v == "1") {
+            eprintln!("full sweep (ACBRN_IMAGE_FULL_SWEEP=1)");
             return Self { part: 0, parts: 1 };
         }
         let parts = parts.max(1);
-        let part = match std::env::var("MOST_IMAGE_SWEEP_PART") {
+        let part = match std::env::var("ACBRN_IMAGE_SWEEP_PART") {
             Ok(v) => {
                 let p = v.parse::<u64>().unwrap_or(u64::MAX);
-                assert!(p < parts, "MOST_IMAGE_SWEEP_PART={v:?} is not a part number below {parts}");
+                assert!(p < parts, "ACBRN_IMAGE_SWEEP_PART={v:?} is not a part number below {parts}");
                 p
             }
             Err(_) => SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() / 86_400).unwrap_or_default() % parts,
         };
-        eprintln!("sweep part {part} of {parts}: replay with MOST_IMAGE_SWEEP_PART={part}, run every part with MOST_IMAGE_FULL_SWEEP=1");
+        eprintln!("sweep part {part} of {parts}: replay with ACBRN_IMAGE_SWEEP_PART={part}, run every part with ACBRN_IMAGE_FULL_SWEEP=1");
         Self { part, parts }
     }
 

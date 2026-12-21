@@ -1,12 +1,12 @@
-# Compila Most Studio para macOS y publica el instalador.
+# Compila A.CBRN! Media para macOS y publica el instalador.
 #
-# Escrito por Grupo MOST. NO llama a workflows de terceros: ver
+# Escrito por A.CBRN! Creative Studio. NO llama a workflows de terceros: ver
 # tools/flujo-macos.mjs en el repositorio de la suite para el porqué.
 #
 # No usa ningún secreto. La firma es ad-hoc, que sirve para comprobar que
 # compila y para probar el .dmg en esta misma máquina; Gatekeeper lo
 # rechazará en otros Macs hasta que se firme con la identidad de Apple.
-name: Most Image · macOS
+name: A.CBRN! Image · macOS
 
 on:
   workflow_dispatch:
@@ -147,6 +147,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: most-image-macos
+          name: acbrn-image-macos
           path: dist/release/*
           if-no-files-found: error

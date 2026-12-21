@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
-# Regenerate every app icon from assets/app-icon/most-image.svg (the canonical master).
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+# Regenerate every app icon from assets/app-icon/acbrn-image.svg (the canonical master).
 #
 # Needs: resvg (brew install resvg / cargo install resvg). On macOS, iconutil also writes the
 # .icns. The outputs are committed, so packaging never needs these tools.
@@ -9,7 +9,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DIR="$ROOT/assets/app-icon"
-SVG="$DIR/most-image.svg"
+SVG="$DIR/acbrn-image.svg"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -24,16 +24,16 @@ sed 's/viewBox="0 0 512 512"/viewBox="-62 -62 636 636"/' "$SVG" >"$MAC"
 
 render() { resvg -w "$2" -h "$2" "$1" "$3" </dev/null; }
 
-render "$MAC" 1024 "$DIR/most-image-1024.png"
+render "$MAC" 1024 "$DIR/acbrn-image-1024.png"
 
 # Linux hicolor theme.
 for s in 16 24 32 48 64 128 256 512; do
   mkdir -p "$DIR/hicolor/${s}x${s}/apps"
-  render "$SVG" "$s" "$DIR/hicolor/${s}x${s}/apps/com.grupomostmexico.mostimage.png"
+  render "$SVG" "$s" "$DIR/hicolor/${s}x${s}/apps/com.acbrn.image.png"
 done
 mkdir -p "$DIR/hicolor/scalable/apps"
-# The lighter trace (most-image-small.svg) keeps the scalable theme icon cheap to render.
-cp "$DIR/most-image-small.svg" "$DIR/hicolor/scalable/apps/com.grupomostmexico.mostimage.svg"
+# The lighter trace (acbrn-image-small.svg) keeps the scalable theme icon cheap to render.
+cp "$DIR/acbrn-image-small.svg" "$DIR/hicolor/scalable/apps/com.acbrn.image.svg"
 
 # Windows .ico.
 ICO_PNGS=()
@@ -41,18 +41,18 @@ for s in 16 20 24 32 40 48 64 128 256; do
   render "$SVG" "$s" "$TMP/ico-$s.png"
   ICO_PNGS+=("$TMP/ico-$s.png")
 done
-(cd "$ROOT" && cargo run -q -p xtask -- ico "$DIR/most-image.ico" "${ICO_PNGS[@]}")
+(cd "$ROOT" && cargo run -q -p xtask -- ico "$DIR/acbrn-image.ico" "${ICO_PNGS[@]}")
 
 # macOS .icns.
 if command -v iconutil >/dev/null; then
-  SET="$TMP/most-image.iconset"
+  SET="$TMP/acbrn-image.iconset"
   mkdir -p "$SET"
   for s in 16 32 128 256 512; do
     render "$MAC" "$s" "$SET/icon_${s}x${s}.png"
     render "$MAC" $((s * 2)) "$SET/icon_${s}x${s}@2x.png"
   done
-  iconutil -c icns -o "$DIR/most-image.icns" "$SET"
+  iconutil -c icns -o "$DIR/acbrn-image.icns" "$SET"
 else
-  echo "warning: iconutil not found (macOS only); most-image.icns not regenerated" >&2
+  echo "warning: iconutil not found (macOS only); acbrn-image.icns not regenerated" >&2
 fi
 echo "icons written to $DIR"

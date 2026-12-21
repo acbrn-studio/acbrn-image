@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 //! Edit › Keyboard Shortcuts › Set: named shortcut sets, as in Photoshop. The bindings in use
 //! stay in [`Preferences::shortcuts`] / [`Preferences::alternate_shortcuts`] (what dispatch
 //! reads); a set is a saved copy of them, `Preferences::shortcut_sets` keyed by name, and
@@ -19,7 +19,7 @@ use serde_json::{Value, json};
 use crate::prefs::{Preferences, alternate_keys, normalize_shortcut};
 
 /// The built-in set's name: the default bindings.
-pub const DEFAULTS_NAME: &str = "Most Image Defaults";
+pub const DEFAULTS_NAME: &str = "A.CBRN! Image Defaults";
 /// Saved sets are small; the cap keeps a hostile settings file or call bounded.
 pub const MAX_SETS: usize = 64;
 /// Longest set name, in characters.
@@ -376,7 +376,7 @@ mod tests {
     #[test]
     fn bad_names_sets_and_params_are_errors() {
         let mut p = prefs();
-        for name in ["", "   ", "Most Image defaults", "a\u{7}b", &"x".repeat(65)] {
+        for name in ["", "   ", "A.CBRN! Image defaults", "a\u{7}b", &"x".repeat(65)] {
             assert!(store(&mut p, &json!({"saveSet": name})).is_err(), "{name:?}");
         }
         assert!(load(&mut p, &json!({"useSet": "Nope"})).is_err());
@@ -405,7 +405,7 @@ mod tests {
         assert!(modified(&p), "activeSet names the set; it doesn't load it");
         load(&mut p, &json!({"useSet": "A"})).unwrap();
         assert!(!modified(&p));
-        store(&mut p, &json!({"activeSet": "Most Image Defaults"})).unwrap();
+        store(&mut p, &json!({"activeSet": "A.CBRN! Image Defaults"})).unwrap();
         assert_eq!(p.shortcut_set, "");
     }
 

@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0.
 use super::*;
 
 fn document(width: u32, height: u32) -> Document {
@@ -35,7 +35,7 @@ fn a_background_is_written_without_a_transparency_channel() {
 }
 
 /// A flat 1-bit Bitmap file (no layers) opens in Photoshop as its Background; so does it in
-/// Most Image, and it is written back as one (no transparency channel).
+/// A.CBRN! Image, and it is written back as one (no transparency channel).
 #[test]
 fn a_flat_bitmap_file_opens_and_saves_as_a_background() {
     let file = photocraft_psd::testgen::merged_only(Version::Psd, PsdMode::Bitmap, 1, Compression::Raw, 8, 4);

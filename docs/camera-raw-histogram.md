@@ -1,4 +1,4 @@
-<!-- Modificado por Grupo MOST para Most Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Image. Obra original: PhotoCraft del equipo ArtCraft (https://github.com/storytold/photocraft), Apache-2.0. -->
 # Camera Raw histogram and scopes
 
 A clean-room implementation of Camera Raw's SDR histogram interaction and vectorscope,
@@ -34,7 +34,7 @@ Light, Texture/Clarity/Dehaze/Vibrance/Saturation, the parametric curve, four po
 all eight HSL bands, all four Color Grading wheels and Blending/Balance, sharpening,
 noise amounts/detail, grain and the numeric post-crop vignette controls. Point curves contain
 2–16 points with integer Input/Output levels; resetting one writes the linear endpoints.
-PSD stores slider levels and curve coordinates as integers while Most Image's sliders are
+PSD stores slider levels and curve coordinates as integers while A.CBRN! Image's sliders are
 continuous: PSD export rounds them to the nearest level (hues of 360° are written as 0°),
 so a re-opened PSD shows whole numbers. Exposure and sharpening radius stay fractional.
 The mapping comes from two revisions of a user-supplied Photoshop PSD written by Camera Raw
@@ -45,7 +45,7 @@ Imported filters keep their original descriptor in `params.__cameraRawPsd`. Unch
 including the exact stored exposure double, are preserved; editing patches only changed mapped
 fields. The template survives `.pcraft`, undo and reopening the Camera Raw dialog. Descriptors
 with unrecognized processing fields remain `psd.unsupportedFilter`: their data survives a PSD
-save, but their settings cannot be edited or re-rendered by Most Image. Non-default Most Image
+save, but their settings cannot be edited or re-rendered by A.CBRN! Image. Non-default A.CBRN! Image
 settings without a verified PSD mapping cause the existing export warning and omission of that
 filter; they are never silently written as default Camera Raw settings.
 
@@ -58,8 +58,8 @@ survive PSD and `.pcraft` saves. Its supported controls are also checked as a de
 projection with those three fields removed; that projection does not replace the source filter.
 
 Matching settings does not
-claim matching pixels: Most Image uses its own develop pipeline. PSD round trips and descriptor
-patching are checked locally; reopening Most Image-generated exports in Photoshop is a separate
+claim matching pixels: A.CBRN! Image uses its own develop pipeline. PSD round trips and descriptor
+patching are checked locally; reopening A.CBRN! Image-generated exports in Photoshop is a separate
 acceptance check.
 
 ## Layering and bounds
